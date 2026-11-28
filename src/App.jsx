@@ -68,9 +68,75 @@ const signIn = async () => {
 };
 
 const signOut=async()=>{await supabase.auth.signOut();setTeacher(null);setMode('home')};
-const createEvent=async()=>{if(!teacher)return msg('Silakan login guru.');let code=eventForm.code.trim().toUpperCase()||Math.random().toString(36).slice(2,8).toUpperCase();let{data,error}=await supabase.from('racing_events').insert({title:eventForm.title,code,class_name:eventForm.class_name,teacher_id:teacher.id,status:'waiting',game_mode:eventForm.game_mode||'strategy',total_duration_minutes:Number(eventForm.total_duration_minutes)||10,turbo_quota:Number(eventForm.turbo_quota)||0,atraksi_quota:Number(eventForm.atraksi_quota)||0,kecepatan_quota:Number(eventForm.kecepatan_quota)||0,turbo_time_limit_seconds:Number(eventForm.turbo_time_limit_seconds)||30,atraksi_time_limit_seconds:Number(eventForm.atraksi_time_limit_seconds)||45,kecepatan_time_limit_seconds:Number(eventForm.kecepatan_time_limit_seconds)||60,question_time_limit_seconds:Number(eventForm.question_time_limit_seconds)||60,anti_cheat_enabled:true,strict_mode:true,require_fullscreen:true,log_focus_changes:true}).select().single();if(error)return msg(error.message);data.code=code; // code generated separately below if required
-if(!eventForm.code){let{data:updated,error:err}=await supabase.from('racing_events').update({code}).eq('id',data.id).select().single();if(err)return msg(err.message);data=updated;}
-setEvent(data);setMode('manage');await loadEvents();msg('Event dibuat. Tambahkan soal lalu bagikan kode.');};
+const createEvent = async () => {
+  if (busy) return;
+  if (!supabase) return msg('Koneksi Supabase belum tersedia.');
+  if (!teacher?.id) return msg('Sesi guru tidak ditemukan. Silakan keluar lalu login kembali.');
+
+  const title = String(eventForm.title || '').trim();
+  if (!title) return msg('Nama event wajib diisi.');
+
+  const code = (String(eventForm.code || '').trim() || Math.random().toString(36).slice(2, 8))
+    .toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  if (!code) return msg('Kode balapan tidak valid.');
+
+  const duration = Number(eventForm.total_duration_minutes);
+  const turboQuota = Number(eventForm.turbo_quota);
+  const atraksiQuota = Number(eventForm.atraksi_quota);
+  const kecepatanQuota = Number(eventForm.kecepatan_quota);
+  const turboTime = Number(eventForm.turbo_time_limit_seconds);
+  const atraksiTime = Number(eventForm.atraksi_time_limit_seconds);
+  const kecepatanTime = Number(eventForm.kecepatan_time_limit_seconds);
+  const questionTime = Number(eventForm.question_time_limit_seconds || 60);
+
+  if (![duration, turboQuota, atraksiQuota, kecepatanQuota, turboTime, atraksiTime, kecepatanTime, questionTime].every(Number.isFinite) || duration < 1 || [turboQuota, atraksiQuota, kecepatanQuota].some(v => v < 0) || [turboTime, atraksiTime, kecepatanTime].some(v => v < 1) || questionTime < 10 || questionTime > 600) {
+    return msg('Periksa kembali durasi, kuota, dan waktu soal. Ada nilai yang tidak valid.');
+  }
+
+  setBusy(true);
+  msg('Menyimpan event ke Supabase…');
+  try {
+    const payload = {
+      title,
+      code,
+      class_name: String(eventForm.class_name || '').trim(),
+      teacher_id: teacher.id,
+      status: 'waiting',
+      game_mode: eventForm.game_mode || 'strategy',
+      total_duration_minutes: duration,
+      turbo_quota: turboQuota,
+      atraksi_quota: atraksiQuota,
+      kecepatan_quota: kecepatanQuota,
+      turbo_time_limit_seconds: turboTime,
+      atraksi_time_limit_seconds: atraksiTime,
+      kecepatan_time_limit_seconds: kecepatanTime,
+      question_time_limit_seconds: questionTime,
+      anti_cheat_enabled: true,
+      strict_mode: true,
+      require_fullscreen: true,
+      log_focus_changes: true
+    };
+
+    const { data, error } = await supabase
+      .from('racing_events')
+      .insert(payload)
+      .select('*')
+      .single();
+
+    if (error) throw error;
+    if (!data?.id) throw new Error('Supabase tidak mengembalikan data event.');
+
+    setEvent(data);
+    await loadEvents();
+    setMode('manage');
+    msg(`Event berhasil dibuat. Kode balapan: ${data.code}`);
+  } catch (error) {
+    console.error('CREATE_EVENT_ERROR:', error);
+    msg(`Gagal membuat event: ${error?.message || 'Kesalahan tidak diketahui'}`);
+  } finally {
+    setBusy(false);
+  }
+};
 const resetQuestionForm=()=>{setNewQuestion({prompt:'',choices:'',correct:'0',difficulty:'turbo'});setEditingQuestionId(null);};
 const editQ=q=>{if(event?.status==='active')return msg('Soal tidak dapat diedit saat race aktif.');setEditingQuestionId(q.id);setNewQuestion({prompt:q.prompt||'',choices:Array.isArray(q.choices)?q.choices.join('\n'):'',correct:String(q.correct_index??0),difficulty:q.difficulty||'turbo'});window.scrollTo({top:0,behavior:'smooth'});};
 const saveQ=async()=>{if(!event)return;if(event.status==='active')return msg('Soal tidak dapat diubah saat race aktif.');const prompt=newQuestion.prompt.trim();const choices=newQuestion.choices.split('\n').map(s=>s.trim()).filter(Boolean);const correct=Number(newQuestion.correct);if(!prompt)return msg('Pertanyaan tidak boleh kosong.');if(choices.length<2)return msg('Isi minimal dua pilihan jawaban, satu per baris.');if(!Number.isInteger(correct)||correct<0||correct>=choices.length)return msg('Indeks jawaban benar harus sesuai jumlah pilihan.');let result;if(editingQuestionId){result=await supabase.from('race_questions').update({prompt,choices,correct_index:correct,difficulty:newQuestion.difficulty||'turbo'}).eq('id',editingQuestionId).eq('event_id',event.id);}else{result=await supabase.from('race_questions').insert({event_id:event.id,prompt,choices,correct_index:correct,difficulty:newQuestion.difficulty||'turbo',position:questions.length+1});}if(result.error)return msg('Gagal menyimpan soal: '+result.error.message);resetQuestionForm();await loadLive(event.id);msg(editingQuestionId?'Perubahan soal berhasil disimpan.':'Soal berhasil ditambahkan.');};
@@ -96,7 +162,7 @@ return <div className="wrap"><header><div><div className="brand">🏁 MATH <span
 {mode==='home'&&<main className="hero"><div className="heroText"><p className="eyebrow">LEARN · RACE · WIN</p><h1>Jadilah juara<br/><span>di lintasan matematika!</span></h1><p>Jawab soal, nyalakan turbo, dan salip teman-temanmu!</p><div className="actions"><button onClick={()=>setMode('student')}>🏍️ Gabung Race</button><button className="secondary" onClick={()=>setMode('login')}>👨‍🏫 Login Guru</button></div></div><div className="heroArt">🏍️<div className="speed">MATH<br/>RACE</div></div></main>}
 {mode==='login'&&<section className="panel narrow"><h2>Login Guru</h2><input placeholder="Email guru" value={email} onChange={e=>setEmail(e.target.value)}/><input type="password" placeholder="Password" value={pass} onChange={e=>setPass(e.target.value)}/><button onClick={signIn} disabled={busy}>Login</button><button className="secondary" onClick={()=>setMode('home')}>Kembali</button></section>}
 {mode==='student'&&<section className="panel narrow"><h2>🏍️ Masuk Arena</h2><input id="studentname" placeholder="Nama lengkap"/><input id="studentclass" placeholder="Kelas"/><input id="studentschool" placeholder="Asal sekolah"/><input id="joincode" placeholder="Kode Racing"/><button onClick={joinRace}>Gabung & Mulai</button><button className="secondary" onClick={()=>setMode('home')}>Kembali</button></section>}
-{mode==='teacher'&&<section><h2>Dashboard Guru</h2><div className="panel"><h3>Buat event baru</h3><input placeholder="Nama event" value={eventForm.title} onChange={e=>setEventForm({...eventForm,title:e.target.value})}/><input placeholder="Kelas (opsional)" value={eventForm.class_name} onChange={e=>setEventForm({...eventForm,class_name:e.target.value})}/><input placeholder="Kode racing (kosong = otomatis)" value={eventForm.code} onChange={e=>setEventForm({...eventForm,code:e.target.value})}/><label>Mode permainan</label><select value={eventForm.game_mode} onChange={e=>setEventForm({...eventForm,game_mode:e.target.value})}><option value="strategy">Strategy Mode</option><option value="classic">Classic Mode</option></select>{eventForm.game_mode==='strategy'&&<div className="strategySettings"><h3>Pengaturan Strategy Mode</h3><label>Durasi balapan (menit)</label><input type="number" min="1" value={eventForm.total_duration_minutes} onChange={e=>setEventForm({...eventForm,total_duration_minutes:e.target.value})}/><div className="grid"><div><b>Turbo · Mudah</b><input aria-label="Kuota Turbo" type="number" min="0" value={eventForm.turbo_quota} onChange={e=>setEventForm({...eventForm,turbo_quota:e.target.value})}/><input aria-label="Waktu Turbo" type="number" min="1" value={eventForm.turbo_time_limit_seconds} onChange={e=>setEventForm({...eventForm,turbo_time_limit_seconds:e.target.value})}/></div><div><b>Atraksi · Menengah</b><input aria-label="Kuota Atraksi" type="number" min="0" value={eventForm.atraksi_quota} onChange={e=>setEventForm({...eventForm,atraksi_quota:e.target.value})}/><input aria-label="Waktu Atraksi" type="number" min="1" value={eventForm.atraksi_time_limit_seconds} onChange={e=>setEventForm({...eventForm,atraksi_time_limit_seconds:e.target.value})}/></div><div><b>Kecepatan · HOTS</b><input aria-label="Kuota Kecepatan" type="number" min="0" value={eventForm.kecepatan_quota} onChange={e=>setEventForm({...eventForm,kecepatan_quota:e.target.value})}/><input aria-label="Waktu Kecepatan" type="number" min="1" value={eventForm.kecepatan_time_limit_seconds} onChange={e=>setEventForm({...eventForm,kecepatan_time_limit_seconds:e.target.value})}/></div></div><small>Isi kuota dan waktu (detik) untuk setiap kategori.</small></div>}<label>Waktu tiap soal (detik, 10–600)</label><input type="number" min="10" max="600" value={eventForm.question_time_limit_seconds} onChange={e=>setEventForm({...eventForm,question_time_limit_seconds:e.target.value})}/><p className="muted">Anti-cheat STRICT, fullscreen, dan pencatatan fokus otomatis aktif untuk setiap event.</p><button onClick={createEvent}>＋ Buat Race</button></div><h3>Event saya</h3>{events.map(e=><div className="event" key={e.id}><div><b>{e.title}</b><p>Kode: <strong>{e.code}</strong> · Status: {e.status}</p></div><button onClick={()=>selectEvent(e)}>Buka Dashboard</button></div>)}</section>}
+{mode==='teacher'&&<section><h2>Dashboard Guru</h2><div className="panel"><h3>Buat event baru</h3><input placeholder="Nama event" value={eventForm.title} onChange={e=>setEventForm({...eventForm,title:e.target.value})}/><input placeholder="Kelas (opsional)" value={eventForm.class_name} onChange={e=>setEventForm({...eventForm,class_name:e.target.value})}/><input placeholder="Kode racing (kosong = otomatis)" value={eventForm.code} onChange={e=>setEventForm({...eventForm,code:e.target.value})}/><label>Mode permainan</label><select value={eventForm.game_mode} onChange={e=>setEventForm({...eventForm,game_mode:e.target.value})}><option value="strategy">Strategy Mode</option><option value="classic">Classic Mode</option></select>{eventForm.game_mode==='strategy'&&<div className="strategySettings"><h3>Pengaturan Strategy Mode</h3><label>Durasi balapan (menit)</label><input type="number" min="1" value={eventForm.total_duration_minutes} onChange={e=>setEventForm({...eventForm,total_duration_minutes:e.target.value})}/><div className="grid"><div><b>Turbo · Mudah</b><input aria-label="Kuota Turbo" type="number" min="0" value={eventForm.turbo_quota} onChange={e=>setEventForm({...eventForm,turbo_quota:e.target.value})}/><input aria-label="Waktu Turbo" type="number" min="1" value={eventForm.turbo_time_limit_seconds} onChange={e=>setEventForm({...eventForm,turbo_time_limit_seconds:e.target.value})}/></div><div><b>Atraksi · Menengah</b><input aria-label="Kuota Atraksi" type="number" min="0" value={eventForm.atraksi_quota} onChange={e=>setEventForm({...eventForm,atraksi_quota:e.target.value})}/><input aria-label="Waktu Atraksi" type="number" min="1" value={eventForm.atraksi_time_limit_seconds} onChange={e=>setEventForm({...eventForm,atraksi_time_limit_seconds:e.target.value})}/></div><div><b>Kecepatan · HOTS</b><input aria-label="Kuota Kecepatan" type="number" min="0" value={eventForm.kecepatan_quota} onChange={e=>setEventForm({...eventForm,kecepatan_quota:e.target.value})}/><input aria-label="Waktu Kecepatan" type="number" min="1" value={eventForm.kecepatan_time_limit_seconds} onChange={e=>setEventForm({...eventForm,kecepatan_time_limit_seconds:e.target.value})}/></div></div><small>Isi kuota dan waktu (detik) untuk setiap kategori.</small></div>}<label>Waktu tiap soal (detik, 10–600)</label><input type="number" min="10" max="600" value={eventForm.question_time_limit_seconds} onChange={e=>setEventForm({...eventForm,question_time_limit_seconds:e.target.value})}/><p className="muted">Anti-cheat STRICT, fullscreen, dan pencatatan fokus otomatis aktif untuk setiap event.</p><button onClick={createEvent} disabled={busy}>{busy ? 'Menyimpan…' : '＋ Buat Race'}</button></div><h3>Event saya</h3>{events.map(e=><div className="event" key={e.id}><div><b>{e.title}</b><p>Kode: <strong>{e.code}</strong> · Status: {e.status}</p></div><button onClick={()=>selectEvent(e)}>Buka Dashboard</button></div>)}</section>}
 {mode==='manage'&&event&&<section className="panel"><h2>🏁 {event.title} · Kode {event.code}</h2><div className="actions"><button onClick={startEvent}>▶ Aktifkan Race</button><button className="secondary" onClick={()=>selectEvent(event)}>Dashboard Live</button><button className="secondary" onClick={()=>setMode('teacher')}>Kembali</button></div><h3>{editingQuestionId?'Edit soal':'Tambah soal'}</h3>{event.game_mode==='strategy'&&<><label>Kategori soal</label><select value={newQuestion.difficulty} onChange={e=>setNewQuestion({...newQuestion,difficulty:e.target.value})}><option value="turbo">Turbo · Mudah</option><option value="atraksi">Atraksi · Menengah</option><option value="kecepatan">Kecepatan · HOTS</option></select></>}<textarea placeholder="Pertanyaan" value={newQuestion.prompt} onChange={e=>setNewQuestion({...newQuestion,prompt:e.target.value})}/><textarea placeholder="Pilihan jawaban (satu per baris)" value={newQuestion.choices} onChange={e=>setNewQuestion({...newQuestion,choices:e.target.value})}/><label>Indeks jawaban benar (0=baris pertama)</label><input type="number" min="0" value={newQuestion.correct} onChange={e=>setNewQuestion({...newQuestion,correct:e.target.value})}/><div className="actions"><button onClick={saveQ}>{editingQuestionId?'Simpan perubahan':'Simpan soal'}</button>{editingQuestionId&&<button className="secondary" onClick={resetQuestionForm}>Batal edit</button>}</div><p>{questions.length} soal tersimpan</p><h3>Daftar soal</h3>{questions.length?questions.map((q,i)=><div className="event" key={q.id}><div><b>Soal {i+1}. {q.prompt}</b><p>{(q.choices||[]).map((c,j)=><span key={j} style={{display:'block'}}>{String.fromCharCode(65+j)}. {c}{j===Number(q.correct_index)&&' ✓'}</span>)}</p><small>Jawaban benar: {String.fromCharCode(65+Number(q.correct_index||0))}</small></div><div className="actions"><button className="secondary" disabled={event.status==='active'} onClick={()=>editQ(q)}>Edit</button><button className="secondary" disabled={event.status==='active'} onClick={()=>deleteQ(q)}>Hapus</button></div></div>):<p>Belum ada soal untuk event ini.</p>}{event.status==='active'&&<p className="muted">Pengelolaan soal dikunci selama race aktif. Nonaktifkan event terlebih dahulu sebelum mengubah soal.</p>}</section>}
 {mode==='live'&&event&&<section className="teacherDash">
   <div className="tdTop"><div><div className="tdBrand">🏁 MATH <b>RACING</b></div><div className="tdSub">DASHBOARD GURU · LIVE RACE</div></div><div className="tdEvent"><span className="liveDot"/>{event.title}<small>{event.class_name||'Semua kelas'} · Kode {event.code}</small></div><div className="tdActions">{event.status==='waiting'&&<button disabled={busy} onClick={startEvent}>▶ MULAI</button>}{event.status==='active'&&<button className="danger" disabled={busy} onClick={stopEvent}>Ⅱ HENTIKAN</button>}{event.status==='finished'&&<span className="finishedPill">BALAPAN SELESAI</span>}<button className="secondary" onClick={exportExcel}>⬇ Excel</button><button className="secondary" onClick={()=>setMode('manage')}>Kelola Soal</button><button className="secondary" onClick={()=>setMode('teacher')}>Kembali</button></div></div>
