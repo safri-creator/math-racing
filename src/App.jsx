@@ -140,6 +140,31 @@ const resetQuestionForm=()=>{setNewQuestion({prompt:'',choices:'',correct:'0',di
 const editQ=q=>{if(event?.status==='active')return msg('Soal tidak dapat diedit saat race aktif.');setEditingQuestionId(q.id);setNewQuestion({prompt:q.prompt||'',choices:Array.isArray(q.choices)?q.choices.join('\n'):'',correct:String(q.correct_index??0),difficulty:q.difficulty||'turbo'});window.scrollTo({top:0,behavior:'smooth'});};
 const saveQ=async()=>{if(!event)return;if(event.status==='active')return msg('Soal tidak dapat diubah saat race aktif.');const prompt=newQuestion.prompt.trim();const choices=newQuestion.choices.split('\n').map(s=>s.trim()).filter(Boolean);const correct=Number(newQuestion.correct);if(!prompt)return msg('Pertanyaan tidak boleh kosong.');if(choices.length<2)return msg('Isi minimal dua pilihan jawaban, satu per baris.');if(!Number.isInteger(correct)||correct<0||correct>=choices.length)return msg('Indeks jawaban benar harus sesuai jumlah pilihan.');let result;if(editingQuestionId){result=await supabase.from('race_questions').update({prompt,choices,correct_index:correct,difficulty:newQuestion.difficulty||'turbo'}).eq('id',editingQuestionId).eq('event_id',event.id);}else{result=await supabase.from('race_questions').insert({event_id:event.id,prompt,choices,correct_index:correct,difficulty:newQuestion.difficulty||'turbo',position:questions.length+1});}if(result.error)return msg('Gagal menyimpan soal: '+result.error.message);resetQuestionForm();await loadLive(event.id);msg(editingQuestionId?'Perubahan soal berhasil disimpan.':'Soal berhasil ditambahkan.');};
 const deleteQ=async q=>{if(!event)return;if(event.status==='active')return msg('Soal tidak dapat dihapus saat race aktif.');if(!window.confirm('Hapus soal ini secara permanen? Tindakan ini tidak dapat dibatalkan.'))return;const{error}=await supabase.from('race_questions').delete().eq('id',q.id).eq('event_id',event.id);if(error)return msg('Gagal menghapus soal: '+error.message);if(editingQuestionId===q.id)resetQuestionForm();await loadLive(event.id);msg('Soal berhasil dihapus.');};
+const stopEvent=async()=>{
+  if(!event||!teacher?.id)return msg('Event atau sesi guru tidak ditemukan.');
+  if(event.status!=='active')return msg('Hanya balapan aktif yang dapat dihentikan.');
+  if(!window.confirm('Hentikan balapan sekarang? Peserta tidak dapat melanjutkan event ini.'))return;
+  setBusy(true);
+  try{
+    const stoppedAt=new Date().toISOString();
+    const{data,error}=await supabase
+      .from('racing_events')
+      .update({status:'finished',race_ends_at:stoppedAt})
+      .eq('id',event.id)
+      .eq('teacher_id',teacher.id)
+      .select('*')
+      .single();
+    if(error)throw error;
+    setEvent(data);
+    msg('Balapan berhasil dihentikan oleh guru.');
+    await loadLive(event.id);
+  }catch(error){
+    console.error('STOP_EVENT_ERROR:',error);
+    msg('Gagal menghentikan balapan: '+(error?.message||'Kesalahan tidak diketahui'));
+  }finally{
+    setBusy(false);
+  }
+};
 const startEvent=async()=>{if(!event)return;setBusy(true);const{data,error}=await supabase.rpc('teacher_start_race',{p_event_id:event.id});setBusy(false);if(error)return msg('Gagal memulai balapan: '+error.message);const updated={...event,status:'active',race_started_at:data?.race_started_at,race_ends_at:data?.race_ends_at};setEvent(updated);msg('Balapan dimulai! Semua peserta memakai waktu server yang sama.');await loadLive(event.id);};
 const joinRace=async()=>{if(!supabase)return msg('Hubungkan Supabase terlebih dahulu.');let code=document.getElementById('joincode').value.trim().toUpperCase(),name=document.getElementById('studentname').value.trim(),cls=document.getElementById('studentclass').value.trim(),school=document.getElementById('studentschool').value.trim();if(!name||!cls||!school||!code)return msg('Lengkapi semua data.');let{data:joined,error:pe}=await supabase.rpc('join_race',{p_code:code,p_name:name,p_class:cls,p_school:school});if(pe)return msg(pe.message);let e=joined.event,p=joined.player;const{data:eventInfo}=await supabase.rpc('get_player_event_info',{p_player_id:p.id,p_session_token:joined.session_token});if(eventInfo)e={...e,...eventInfo};setEvent(e);setPlayer(p);setPlayerSessionToken(joined.session_token||'');sessionStorage.setItem('math-racing-session',JSON.stringify({playerId:p.id,token:joined.session_token,event:e}));setRaceArmed(false);violationSent.current=false;setAntiCheatStatus('ready');setQIndex(p.current_question_index||0);setAnswers([]);let{data:q}=await supabase.rpc('get_race_questions',{p_event_id:e.id});setQuestions(q||[]);setMode(e.status==='waiting'?'lobby':'play');};
 const requestStrategyQuestion=async(difficulty)=>{if(!player||!playerSessionToken)return;setStrategyDifficulty(difficulty);const{data,error}=await supabase.rpc('get_next_strategy_question',{p_player_id:player.id,p_session_token:playerSessionToken,p_difficulty:difficulty});if(error)return msg(error.message);if(data?.finished){setMode('result');return;}setStrategyQuestion(data.question);setStrategyDifficulty(data.question.difficulty||difficulty);setStrategyTimeLeft(Number(data.time_limit_seconds)||30);setRaceEndsAt(data.race_ends_at||event?.race_ends_at||null);setStrategyCounts({turbo:Number(player.turbo_answered)||0,atraksi:Number(player.atraksi_answered)||0,kecepatan:Number(player.kecepatan_answered)||0});};
