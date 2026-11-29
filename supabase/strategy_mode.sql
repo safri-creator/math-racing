@@ -173,6 +173,20 @@ begin
 
   if v_answered>=v_quota then raise exception 'Kuota kategori ini sudah terpenuhi'; end if;
 
+  -- Never reset the server-side timer by requesting another question repeatedly.
+  if p.strategy_question_id is not null and p.strategy_question_started_at is not null then
+    select * into q from public.race_questions where id=p.strategy_question_id and event_id=e.id;
+    if found then
+      v_limit:=case q.difficulty when 'turbo' then e.turbo_time_limit_seconds when 'atraksi' then e.atraksi_time_limit_seconds else e.kecepatan_time_limit_seconds end;
+      return jsonb_build_object(
+        'finished',false,
+        'question',jsonb_build_object('id',q.id,'prompt',q.prompt,'choices',q.choices,'difficulty',q.difficulty),
+        'time_limit_seconds',greatest(0,ceil(v_limit-(extract(epoch from (clock_timestamp()-p.strategy_question_started_at))))::integer),
+        'race_ends_at',e.race_ends_at
+      );
+    end if;
+  end if;
+
   select * into q from public.race_questions
     where event_id=e.id and difficulty=p_difficulty
       and not exists(select 1 from public.race_answers a where a.player_id=p.id and a.question_id=race_questions.id)
@@ -184,7 +198,7 @@ begin
 
   return jsonb_build_object(
     'finished',false,
-    'question',jsonb_build_object('id',q.id,'prompt',q.prompt,'choices',q.choices),
+    'question',jsonb_build_object('id',q.id,'prompt',q.prompt,'choices',q.choices,'difficulty',q.difficulty),
     'time_limit_seconds',v_limit,
     'race_ends_at',e.race_ends_at
   );
