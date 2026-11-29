@@ -1,74 +1,103 @@
-# MATH RACING (Starter MVP)
+# MATH RACING — 3D Mathematics Motorcycle Race
 
-React/Vite + Supabase realtime/polling + Excel export. This starter includes teacher login, event creation, question entry, student join by race code, answer submission through RPC, live track/leaderboard and Excel export.
+A React 18 + Vite + Three.js / React Three Fiber + Supabase application. The race arena is rendered as a real-time 3D scene with two parallel tracks, 3D motorcycles and riders, stadium geometry, lighting, shadows, and racer positions driven by Supabase participant progress.
 
-## 1. Create Supabase project
-1. Create a project at https://supabase.com.
-2. Open SQL Editor and run `supabase/schema.sql`.
-3. In Authentication > Providers, ensure Email is enabled.
-4. Create a teacher account via Authentication > Users (or sign-up temporarily then disable public sign-up). Teacher event ownership is tied to `auth.uid()`.
-5. Copy Project URL and anon/public key from Project Settings > API.
+## Locked product requirements
 
-## 2. Local development
-1. Install Node.js LTS.
-2. Clone/download the project.
-3. Create `.env.local` at project root:
-   ```
-   VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-   VITE_SUPABASE_ANON_KEY=YOUR_ANON_KEY
-   ```
-4. Run `npm install`, then `npm run dev`.
-5. Open the local URL printed by Vite.
+- **Visual: true 3D**, not 2.5D, emoji lanes, or a CSS-only race animation.
+- Two parallel racing tracks in a 3D stadium.
+- Teacher creates events, race codes, questions, and monitors participants.
+- Students join using name, class, school, and race code.
+- Participant progress from the database drives the 3D motorcycle positions.
+- Live teacher dashboard, leaderboard, violation monitoring, recovery audit, and Excel export.
+- Strict fullscreen / focus-event anti-cheat with server-side answer validation.
+- GitHub Pages frontend; Supabase database, authentication, realtime, and RPC.
 
-## 3. Teacher workflow
-- Login with teacher email/password.
-- Create event, optionally specify a code.
-- Open event manager and add questions. Choices: one per line. Correct answer index: 0 for first choice, 1 for second, etc.
-- Activate the event, then give the code to students.
-- Live dashboard and Excel export.
+## Stack
 
-## 4. Student workflow
-- Join using full name, class, school, and event code.
-- Select answer; the database RPC checks the answer and updates progress.
+- React 18, Vite 5
+- Three.js 0.170, @react-three/fiber 8, @react-three/drei 9
+- Supabase JS 2
+- SheetJS (xlsx) for Excel export
 
-## 5. GitHub Pages deployment (static build)
-GitHub Pages is static hosting. Set repo Settings > Pages > Build and deployment to GitHub Actions. Use this workflow or deploy the dist directory using an action that supports Vite. Supabase handles database and server RPCs.
+## Supabase setup
 
-For a quick deployment, use GitHub Actions with `npm ci`, `npm run build`, and deploy `dist`. Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as repository Actions variables, not secrets needed at build-time (the anon key is designed to be public, but security is enforced by policies/RPC). Use a Vite base path if deploying to a project subpath.
+Create a Supabase project, then run the SQL files in this exact order in SQL Editor:
 
-## Limitations / hardening before public classroom rollout
-- This is an MVP starter. Public participant listing and event metadata policies are permissive for demo convenience; replace them with private views or stricter access policies before a public/high-stakes deployment.
-- The SQL join function currently prevents duplicate names in a given event, and database answer submission prevents duplicate question attempts.
-- Progress is based on proportion of answered questions marked correct, so race progress may not update to 100% if questions are unanswered.
-- The race visual is a lightweight emoji-motor lane animation; Phaser-based richer assets and effects can be added in the next iteration.
-- Consider adding time-based scoring, rate limiting, session tokens, offline handling, QR join, image upload, and audit logs.
+1. `supabase/schema.sql` — base tables, policies, and core RPC functions.
+2. `supabase/anti_cheat.sql` — participant session tokens and violation reporting.
+3. `supabase/locked_exam.sql` — sequential server-timed questions and teacher recovery.
 
-## 6. Strict anti-cheat (required migration)
-1. Run the original `supabase/schema.sql` first on a fresh project.
-2. Then run `supabase/anti_cheat.sql` in Supabase SQL Editor.
-3. The student must press **MULAI RACE DALAM FULLSCREEN** after joining. Fullscreen requires a direct user gesture and browser support.
-4. A confirmed `visibilitychange` to `hidden`, `pagehide`, or fullscreen exit is recorded by the server and changes the participant status to `disqualified`. The client then shows the crash screen.
-5. Window `blur` is logged as an indication only; it does not automatically disqualify because notifications, keyboard actions, and OS overlays can also cause blur.
-6. The join RPC issues a random per-session token. The database stores only its SHA-256 hash; violation reports must present the token.
+Do not run the base schema repeatedly on a populated production database unless you have reviewed the migration effects. Back up the database before applying changes to an existing live project.
 
-### Important browser limitation
-A normal website cannot reliably detect every external app, AI use on a second device, or all operating-system overlays. Browser events can also be interrupted by force-closing the browser or losing connectivity. Treat this as a deterrent and audit trail, not a guaranteed secure exam kiosk. For high-stakes exams, use supervised devices or a managed kiosk/lockdown browser. Test on the exact Android browsers and devices used by students.
+Enable the `race_players` table in the `supabase_realtime` publication if the teacher dashboard should receive database change events. The dashboard also refreshes periodically as a fallback.
 
-## 7. Locked Exam Mode (strict)
-Run migrations in this exact order after the base schema:
-1. `supabase/schema.sql` (fresh project only)
-2. `supabase/anti_cheat.sql`
-3. `supabase/locked_exam.sql`
+Create the teacher account in Supabase Authentication. Keep public teacher sign-up disabled for production and ensure teacher data access is protected by RLS and teacher ownership checks.
 
-Locked Exam Mode adds:
-- Sequential questions only; the student UI has no previous-question navigation.
-- A per-question countdown (default 60 seconds, configurable per event in the database from 10 to 600 seconds).
-- Each accepted answer is committed immediately to Supabase; a timed-out question is stored as unanswered.
-- Server-side ordering, duplicate-answer prevention, and server-side elapsed-time validation.
-- A disconnected browser disables answer submission and retries the timer flow when connectivity returns. The student must stay on the page; a confirmed hidden/pagehide event can still trigger strict disqualification.
-- Teacher-only recovery via `teacher_recover_player`. The recovery reason is audited in `race_recovery_actions`; saved answers remain intact and the student resumes at the next unanswered question after re-entering fullscreen.
-- Live dashboard button `Pulihkan (guru)` appears for disqualified students.
+## Local development
 
-Default event policy columns: `anti_cheat_enabled=true`, `strict_mode=true`, `require_fullscreen=true`, `log_focus_changes=true`, `question_time_limit_seconds=60`.
+Install Node.js 20 or newer.
 
-Important: the browser cannot reliably detect AI use on a second device or prevent OS-level switching in every browser. A reload/navigation can trigger `pagehide`, but events may not reach the server if the device is offline or force-closed. Teacher recovery is intentionally an audited exception, not a student-controlled bypass. Use supervised devices or a managed kiosk/lockdown browser for high-stakes exams.
+Create `.env.local` in the repository root:
+
+```env
+VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+```
+
+Then run:
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. Never put a Supabase service-role key in frontend code, GitHub Pages variables, or any `VITE_*` variable. The anon/publishable key is intended for browser use; database security must be enforced by RLS and carefully scoped RPC functions.
+
+## GitHub Pages deployment
+
+The workflow at `.github/workflows/deploy.yml` builds the Vite app and deploys `dist` to GitHub Pages on every push to `main`.
+
+In repository **Settings → Secrets and variables → Actions**, add either repository Variables or Secrets:
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
+
+Then set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The workflow intentionally stops before deployment if either Supabase setting is missing.
+
+Vite is configured with `base: '/math-racing/'`, matching the project Pages URL:
+`https://safri-creator.github.io/math-racing/`.
+
+## 3D arena implementation
+
+`src/Race3D.jsx` contains the shared 3D arena used by both the student view and teacher dashboard. Motorcycles and riders are built from Three.js geometry, so the scene does not depend on a remote model download to render. Two track surfaces, barriers, stadium seating, finish line, lights, shadows, and name/progress labels are rendered in WebGL.
+
+The teacher dashboard passes the live `race_players` rows to the arena. The student view passes the authenticated participant state. Progress maps to the motorcycle's world-space position between start and finish. A disqualified rider is visually marked as DNF.
+
+For a visual-only smoke test, open the deployed app with `?race3d=1`. The normal application remains the default route.
+
+## Classroom acceptance test
+
+Before using this in a real class, test on the actual laptops/phones and browsers that students will use:
+
+1. Open the published URL and confirm the home page loads without a blank screen.
+2. Log in as a teacher; confirm only that teacher's events are visible.
+3. Create an event and add at least five questions.
+4. Open the event dashboard and verify the two 3D tracks and 3D motorcycles render.
+5. Join from two separate student browsers using the event code.
+6. Start the event as teacher; both students should leave the lobby.
+7. Submit correct and incorrect answers; verify the server saves them and the 3D bikes move according to updated progress.
+8. Verify leaderboard, student status, and Excel export.
+9. Test fullscreen exit and tab switching; verify the violation is recorded and the server changes participant status according to the configured strict policy.
+10. Test teacher recovery and confirm the recovery reason is audited and previously saved answers remain intact.
+11. Refresh the teacher dashboard and verify the records remain consistent.
+
+## Security and browser limitations
+
+Fullscreen and browser focus events are deterrents and audit signals, not an unbreakable lockdown. A normal website cannot reliably detect AI use on a second device, prevent every operating-system overlay, or guarantee that a final event reaches the server after a force-close or network loss. For high-stakes assessment, supervise devices or use a managed kiosk/lockdown browser.
+
+Never expose the Supabase service-role key in the browser. Review all RLS policies and SECURITY DEFINER RPC functions before public rollout. Test recovery, duplicate submission, unauthorized event access, and participant-token handling against the actual Supabase project.
+
+## Current implementation boundary
+
+The 3D arena is now connected to live participant progress in the existing application. This repository still requires a successful GitHub Actions build and the classroom acceptance tests above before it can honestly be called production-ready. A successful commit or a rendered 3D scene alone does not prove that every database policy, browser, device, and multiplayer workflow works correctly.
