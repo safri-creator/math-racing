@@ -510,7 +510,7 @@ function ArenaScene({ boost = false, players = [], ownPlayerId = null }) {
             progress={progress}
           />
         );
-      })
+      })}
     </>
   );
 }
