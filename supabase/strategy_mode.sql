@@ -69,6 +69,9 @@ begin
   if v_total_questions=0 then raise exception 'Tambahkan soal sebelum memulai balapan'; end if;
 
   if e.game_mode='strategy' then
+    if e.turbo_quota+e.atraksi_quota+e.kecepatan_quota<1 then
+      raise exception 'Total kuota soal harus lebih dari nol';
+    end if;
     if (select count(*) from public.race_questions where event_id=e.id and difficulty='turbo') < e.turbo_quota
       or (select count(*) from public.race_questions where event_id=e.id and difficulty='atraksi') < e.atraksi_quota
       or (select count(*) from public.race_questions where event_id=e.id and difficulty='kecepatan') < e.kecepatan_quota then
