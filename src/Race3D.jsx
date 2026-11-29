@@ -100,7 +100,9 @@ function Bike({
   color = "#e11d48",
   player = false,
   lane = 0,
-  speed = 1
+  speed = 1,
+  name = "",
+  progress = 0
 }) {
   const root = useRef();
   const rider = useRef();
@@ -186,6 +188,7 @@ function Bike({
       position={position}
       scale={player ? 1.08 : 0.82}
     >
+      {name && <Html position={[0, 2.15, 0]} center distanceFactor={11} style={{pointerEvents:'none'}}><div style={{whiteSpace:'nowrap',padding:'4px 9px',borderRadius:8,background:player?'#0b66c3':'#101d35',border:'1px solid #7dd3fc',color:'white',font:'800 11px Inter'}}>{name} · {Math.round(progress)}%</div></Html>}
       {/* 3D motorcycle */}
       <group
         rotation={[0, bikeModel.rotateY, 0]}
@@ -349,17 +352,18 @@ function ArenaScene({ boost = false, players = [], ownPlayerId = null }) {
   const camera = useRef();
   const glow = useRef();
 
-  const cameraTarget = useRef(
-    new THREE.Vector3(0, 1.15, -10)
-  );
+  const cameraTarget = useRef(new THREE.Vector3(0, 1.15, -10));
+  const cameraPosition = useRef(new THREE.Vector3(0, 4.25, 9.5));
 
   useFrame((state, delta) => {
     if (camera.current) {
-      camera.current.position.lerp(
-        new THREE.Vector3(0, 4.25, 9.5),
-        1 - Math.pow(0.001, delta)
-      );
-
+      const ownIndex = Math.max(0, players.findIndex((p) => p.id === ownPlayerId));
+      const own = players[ownIndex] || players[0] || { progress: 0 };
+      const laneX = [-5.8, -2, 2, 5.8][ownIndex % 4];
+      const ownZ = 2 - Math.max(0, Math.min(100, Number(own.progress || 0))) * 0.48;
+      cameraTarget.current.set(laneX, 1.15, ownZ - 8);
+      cameraPosition.current.set(laneX * 0.48, 4.25, ownZ + 9.5);
+      camera.current.position.lerp(cameraPosition.current, 1 - Math.pow(0.001, delta));
       camera.current.lookAt(cameraTarget.current);
     }
 
@@ -502,6 +506,8 @@ function ArenaScene({ boost = false, players = [], ownPlayerId = null }) {
             player={p.id === ownPlayerId || (!ownPlayerId && index === 0)}
             lane={index}
             speed={boost && (p.id === ownPlayerId || (!ownPlayerId && index === 0)) ? 1.8 : 1 + progress / 100}
+            name={p.name}
+            progress={progress}
           />
         );
       })
