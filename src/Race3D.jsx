@@ -345,7 +345,7 @@ function StadiumSide({ side = -1 }) {
 // ARENA SCENE
 // ======================================================
 
-function ArenaScene({ boost = false }) {
+function ArenaScene({ boost = false, players = [], ownPlayerId = null }) {
   const camera = useRef();
   const glow = useRef();
 
@@ -487,43 +487,24 @@ function ArenaScene({ boost = false }) {
         </mesh>
       </group>
 
-      {/* Opponent motorcycles */}
-      <Bike
-        position={[-5.8, 0, -16]}
-        color="#2563eb"
-        lane={1}
-        speed={1.1}
-      />
-
-      <Bike
-        position={[5.8, 0, -21]}
-        color="#f59e0b"
-        lane={2}
-        speed={1.18}
-      />
-
-      <Bike
-        position={[-2, 0, -31]}
-        color="#16a34a"
-        lane={3}
-        speed={1.06}
-      />
-
-      <Bike
-        position={[2, 0, -39]}
-        color="#a855f7"
-        lane={4}
-        speed={1.22}
-      />
-
-      {/* Player motorcycle */}
-      <Bike
-        position={[0, 0, 0.2]}
-        color="#ef4444"
-        player
-        lane={0}
-        speed={boost ? 1.8 : 1}
-      />
+      {/* Only real event participants are rendered; no NPC riders */}
+      {(players.length ? players : [{ id: "local-player", name: "Peserta", progress: 0 }]).map((p, index) => {
+        const laneIndex = index % 4;
+        const x = [-5.8, -2, 2, 5.8][laneIndex];
+        const progress = Math.max(0, Math.min(100, Number(p.progress || 0)));
+        const z = 2 - progress * 0.48;
+        const colors = ["#ef4444", "#2563eb", "#f59e0b", "#16a34a", "#a855f7", "#06b6d4"];
+        return (
+          <Bike
+            key={p.id || index}
+            position={[x, 0, z]}
+            color={colors[index % colors.length]}
+            player={p.id === ownPlayerId || (!ownPlayerId && index === 0)}
+            lane={index}
+            speed={boost && (p.id === ownPlayerId || (!ownPlayerId && index === 0)) ? 1.8 : 1 + progress / 100}
+          />
+        );
+      })
     </>
   );
 }
@@ -535,7 +516,9 @@ function ArenaScene({ boost = false }) {
 export default function Race3D({
   boost = false,
   height = "100%",
-  className = ""
+  className = "",
+  players = [],
+  ownPlayerId = null
 }) {
   return (
     <div
@@ -563,7 +546,7 @@ export default function Race3D({
         }}
       >
         <Suspense fallback={<ArenaLoading />}>
-          <ArenaScene boost={boost} />
+          <ArenaScene boost={boost} players={players} ownPlayerId={ownPlayerId} />
         </Suspense>
       </Canvas>
 
