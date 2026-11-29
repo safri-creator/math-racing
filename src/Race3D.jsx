@@ -144,9 +144,9 @@ function Stadium() {
 function Racer({ racer, index, isSelf, boost }) {
   const progress = Math.max(0, Math.min(100, Number(racer.progress) || 0));
   const stableKey = String(racer.id || racer.name || index);
-  const stableHash = Array.from(stableKey).reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  const stableHash = Array.from(stableKey).reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 7);
   const lane = stableHash % 2;
-  const offset = ((Math.floor(stableHash / 2) % 3) - 1) * 0.72;
+  const offset = ((stableHash % 10000) / 9999 - 0.5) * 3.4;
   const x = (lane === 0 ? -3.15 : 3.15) + offset;
   const z = 8 - progress * 0.64;
   const crashed = racer.status === "disqualified";
