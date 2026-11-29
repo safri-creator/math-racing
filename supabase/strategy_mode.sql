@@ -28,6 +28,14 @@ alter table public.race_answers
   alter column answer_index drop not null,
   add column if not exists elapsed_ms integer not null default 0;
 
+-- Backfill category counters for existing Strategy Mode participants.
+update public.race_players p set
+  turbo_answered=(select count(*) from public.race_answers a join public.race_questions q on q.id=a.question_id where a.player_id=p.id and q.difficulty='turbo'),
+  atraksi_answered=(select count(*) from public.race_answers a join public.race_questions q on q.id=a.question_id where a.player_id=p.id and q.difficulty='atraksi'),
+  kecepatan_answered=(select count(*) from public.race_answers a join public.race_questions q on q.id=a.question_id where a.player_id=p.id and q.difficulty='kecepatan')
+from public.racing_events e
+where e.id=p.event_id and e.game_mode='strategy';
+
 -- Keep values constrained even on older databases.
 do $$
 begin
