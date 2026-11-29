@@ -1,0 +1,26 @@
+-- MATH RACING V2: additive migration; keeps legacy events, questions and teacher accounts.
+begin;
+create table if not exists public.student_profiles(id uuid primary key references auth.users(id) on delete cascade,full_name text not null,username text not null unique,class_name text not null,school text not null,is_active boolean not null default true,created_at timestamptz not null default now(),updated_at timestamptz not null default now());
+alter table public.racing_events add column if not exists allowed_classes text[] not null default '{}';
+alter table public.racing_events add column if not exists pause_started_at timestamptz;
+alter table public.racing_events add column if not exists total_paused_seconds integer not null default 0;
+alter table public.race_players add column if not exists student_id uuid references public.student_profiles(id);
+alter table public.race_players add column if not exists total_answer_time_ms bigint not null default 0;
+alter table public.race_questions add column if not exists question_type text not null default 'single_choice';
+alter table public.race_questions add column if not exists answer_key jsonb;
+alter table public.race_questions add column if not exists explanation text not null default '';
+alter table public.race_questions add column if not exists time_limit_seconds integer not null default 60;
+alter table public.race_questions add column if not exists image_url text;
+alter table public.race_answers add column if not exists answer_payload jsonb;
+alter table public.race_answers add column if not exists question_snapshot jsonb;
+alter table public.race_answers add column if not exists explanation_snapshot text;
+create table if not exists public.student_event_history(id uuid primary key default gen_random_uuid(),student_id uuid not null references public.student_profiles(id) on delete cascade,event_id uuid not null references public.racing_events(id) on delete restrict,player_id uuid references public.race_players(id) on delete set null,teacher_id uuid references auth.users(id) on delete set null,event_title text not null,event_date timestamptz not null default now(),class_name text not null,correct_count integer not null default 0,wrong_count integer not null default 0,unanswered_count integer not null default 0,final_rank integer,final_status text not null default 'finished',unique(student_id,event_id));
+create table if not exists public.race_question_versions(id uuid primary key default gen_random_uuid(),question_id uuid not null references public.race_questions(id) on delete cascade,event_id uuid not null references public.racing_events(id) on delete cascade,version_no integer not null,snapshot jsonb not null,created_at timestamptz not null default now(),unique(question_id,version_no));
+create table if not exists public.race_certificates(id uuid primary key default gen_random_uuid(),student_id uuid not null references public.student_profiles(id) on delete cascade,event_id uuid not null references public.racing_events(id) on delete cascade,player_id uuid references public.race_players(id) on delete set null,certificate_type text not null default 'participation',rank integer,certificate_code text not null unique,issued_at timestamptz not null default now(),unique(student_id,event_id,certificate_type));
+alter table public.student_profiles enable row level security;alter table public.student_event_history enable row level security;alter table public.race_question_versions enable row level security;alter table public.race_certificates enable row level security;
+drop policy if exists student_profiles_self_read on public.student_profiles;create policy student_profiles_self_read on public.student_profiles for select to authenticated using(id=auth.uid());
+drop policy if exists student_history_self_read on public.student_event_history;create policy student_history_self_read on public.student_event_history for select to authenticated using(student_id=auth.uid());
+drop policy if exists student_certificates_self_read on public.race_certificates;create policy student_certificates_self_read on public.race_certificates for select to authenticated using(student_id=auth.uid());
+drop policy if exists teacher_view_student_profiles on public.student_profiles;create policy teacher_view_student_profiles on public.student_profiles for select to authenticated using(exists(select 1 from public.race_players p join public.racing_events e on e.id=p.event_id where p.student_id=student_profiles.id and e.teacher_id=auth.uid()));
+drop policy if exists teacher_view_student_history on public.student_event_history;create policy teacher_view_student_history on public.student_event_history for select to authenticated using(teacher_id=auth.uid());
+commit;
