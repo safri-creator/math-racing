@@ -37,7 +37,7 @@ function Motorcycle({ color = "#f97316", boost = false, crashed = false }) {
   return <group ref={bike}>
     <Wheel position={[0, 0.36, -0.72]} spin={boost ? 1 : 0} />
     <Wheel position={[0, 0.36, 0.72]} spin={boost ? 1 : 0} />
-    <mesh position={[0, 0.66, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+    <mesh position={[0, 0.66, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
       <capsuleGeometry args={[0.17, 0.68, 5, 10]} />
       <meshStandardMaterial color={color} metalness={0.48} roughness={0.3} />
     </mesh>
@@ -143,8 +143,11 @@ function Stadium() {
 
 function Racer({ racer, index, isSelf, boost }) {
   const progress = Math.max(0, Math.min(100, Number(racer.progress) || 0));
-  const lane = index % 2;
-  const x = lane === 0 ? -3.15 : 3.15;
+  const stableKey = String(racer.id || racer.name || index);
+  const stableHash = Array.from(stableKey).reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  const lane = stableHash % 2;
+  const offset = ((Math.floor(stableHash / 2) % 3) - 1) * 0.72;
+  const x = (lane === 0 ? -3.15 : 3.15) + offset;
   const z = 8 - progress * 0.64;
   const crashed = racer.status === "disqualified";
   const color = racer.color || COLORS[index % COLORS.length];
@@ -161,7 +164,7 @@ function Racer({ racer, index, isSelf, boost }) {
 
 function Scene({ racers, playerId, boost }) {
   return <>
-    <PerspectiveCamera makeDefault position={[0, 14, 23]} fov={48} near={0.1} far={180} />
+    <PerspectiveCamera makeDefault position={[0, 18, 33]} rotation={[-0.3, 0, 0]} fov={48} near={0.1} far={180} />
     <color attach="background" args={["#071426"]} />
     <fog attach="fog" args={["#0b1b30", 55, 115]} />
     <ambientLight intensity={1.15} />
@@ -184,7 +187,7 @@ export default function Race3D({ boost = false, height = "100%", className = "",
       dpr={[1, 1.5]}
       shadows
       gl={{ antialias: true, powerPreference: "high-performance", alpha: false }}
-      camera={{ position: [0, 14, 23], fov: 48 }}
+      camera={{ position: [0, 18, 33], fov: 48 }}
       fallback={<div style={{ padding: 24, color: "white", textAlign: "center" }}>Perangkat ini tidak mendukung WebGL. Gunakan browser terbaru dengan akselerasi grafis aktif.</div>}
     >
       <Suspense fallback={null}>
