@@ -9,6 +9,8 @@ permissions:
 jobs:
   build-preview:
     runs-on: ubuntu-latest
+    environment:
+      name: staging
     steps:
       - name: Checkout V2 branch
         uses: actions/checkout@v4
@@ -16,9 +18,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
       - name: Install dependencies
-        run: npm install
-      - name: Build V2 preview
+        run: npm ci
+      - name: Build V2 against staging Supabase
         run: npm run build
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
