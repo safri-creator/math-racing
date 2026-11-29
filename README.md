@@ -27,6 +27,7 @@ Create a Supabase project, then run the SQL files in this exact order in SQL Edi
 1. `supabase/schema.sql` — base tables, policies, and core RPC functions.
 2. `supabase/anti_cheat.sql` — participant session tokens and violation reporting.
 3. `supabase/locked_exam.sql` — sequential server-timed questions and teacher recovery.
+4. `supabase/strategy_mode.sql` — Strategy Mode settings, quotas, server-timed category questions, teacher start, student event info, and teacher question review RPCs.
 
 Do not run the base schema repeatedly on a populated production database unless you have reviewed the migration effects. Back up the database before applying changes to an existing live project.
 
@@ -74,8 +75,6 @@ Vite is configured with `base: '/math-racing/'`, matching the project Pages URL:
 
 The teacher dashboard passes the live `race_players` rows to the arena. The student view passes the authenticated participant state. Progress maps to the motorcycle's world-space position between start and finish. A disqualified rider is visually marked as DNF.
 
-For a visual-only smoke test, open the deployed app with `?race3d=1`. The normal application remains the default route.
-
 ## Classroom acceptance test
 
 Before using this in a real class, test on the actual laptops/phones and browsers that students will use:
@@ -100,4 +99,4 @@ Never expose the Supabase service-role key in the browser. Review all RLS polici
 
 ## Current implementation boundary
 
-The 3D arena is now connected to live participant progress in the existing application. This repository still requires a successful GitHub Actions build and the classroom acceptance tests above before it can honestly be called production-ready. A successful commit or a rendered 3D scene alone does not prove that every database policy, browser, device, and multiplayer workflow works correctly.
+The 3D arena is connected to participant progress in the application. The latest GitHub Actions build and deployment passed. The actual Supabase migration sequence and classroom acceptance tests above must still be completed against the live project before it can honestly be called production-ready. A successful commit or a rendered 3D scene alone does not prove that every database policy, browser, device, and multiplayer workflow works correctly.
