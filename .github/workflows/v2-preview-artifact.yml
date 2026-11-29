@@ -1,0 +1,32 @@
+name: MATH RACING V2 preview artifact
+on:
+  push:
+    branches:
+      - math-racing-v2
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout V2 branch
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Build V2 preview
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+      - name: Upload preview build (not deployed to Pages)
+        uses: actions/upload-artifact@v4
+        with:
+          name: math-racing-v2-preview
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
