@@ -124,7 +124,7 @@ export default function LivePageClient() {
       <div className="flex flex-wrap items-center gap-2">
         <span className="mr-meta">🏆 {event?.title || "Pilih Event"}</span>
         <span className="mr-meta">♟ {event?.class_name || "Semua Kelas"}</span>
-        <span className={`mr-live-pill ${competition?.status === "active" ? "active" : ""}">● {competition?.status === "active" ? "LIVE" : competition?.status?.toUpperCase() || "MENUNGGU"}</span>
+        <span className={"mr-live-pill " + (competition?.status === "active" ? "active" : "")}>● {competition?.status === "active" ? "LIVE" : competition?.status?.toUpperCase() || "MENUNGGU"}</span>
       </div>
     </header>
 
@@ -156,7 +156,7 @@ export default function LivePageClient() {
       <aside className="space-y-3">
         <article className="mr-neon-panel">
           <div className="mr-section-head"><h2>🏆 PERINGKAT LIVE</h2><span>TOP 10</span></div>
-          {rank.slice(0,10).map((p,i)=><div className="mr-rank-row" key={p.id}><b className="mr-rank-no">{i+1}</b><span>{p.display_name}<small>{p.status==="playing"?"● BERMAIN":p.status.toUpperCase()}</small></span><strong>{p.score} PTS</strong><div className="mr-progress"><i style={{width:`${Math.min(100,Math.max(0,Number(p.progress)||0))}%`}}/></div></div>)}
+          {rank.slice(0,10).map((p,i)=><div className="mr-rank-row" key={p.id}><b className="mr-rank-no">{i+1}</b><span>{p.display_name}<small>{p.status==="playing"?"● BERMAIN":p.status.toUpperCase()}</small></span><strong>{p.score} PTS</strong><div className="mr-progress"><i style={{width:String(Math.min(100,Math.max(0,Number(p.progress)||0)))+"%"}}/></div></div>)}
           {!rank.length&&<p className="text-xs text-blue-200/60">Peringkat muncul saat peserta bergabung.</p>}
         </article>
 
