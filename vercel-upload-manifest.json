@@ -33,5 +33,40 @@
     "file": "src/app/teacher/layout.tsx",
     "sha": "91767964b089e6d5f8aa3e8dd8f46f2a62be8810",
     "size": 2203
+  },
+  {
+    "file": "src/app/student/layout.tsx",
+    "sha": "eb286b52a5353bc4abff2ae5216001ac2a1f3b0b",
+    "size": 556
+  },
+  {
+    "file": "src/app/admin/page.tsx",
+    "sha": "9fe147ca5a5a4b44eacba36da4629dd790aa1560",
+    "size": 2329
+  },
+  {
+    "file": "src/app/admin/layout.tsx",
+    "sha": "09dcb0ad927a912ff62260fd94d051bc19f1c8f9",
+    "size": 1208
+  },
+  {
+    "file": "src/app/student/page.tsx",
+    "sha": "bb04252dae8161ac9bfe96d18282830e1913d53c",
+    "size": 2247
+  },
+  {
+    "file": "src/app/student/history/page.tsx",
+    "sha": "14d0994e0d158f44381877dc9437a6d3c8480c5e",
+    "size": 1378
+  },
+  {
+    "file": "src/app/admin/events/page.tsx",
+    "sha": "f1eca1a373f41685238a748c6497a1b56ebf2786",
+    "size": 1067
+  },
+  {
+    "file": "src/app/auth/callback/route.ts",
+    "sha": "ae519d5fbc31fb142643e21d7ffbf629c646c63a",
+    "size": 482
   }
 ]
