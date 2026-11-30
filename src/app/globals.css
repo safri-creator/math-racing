@@ -10,3 +10,56 @@
 @media(max-width:1100px){.mr-game-grid{grid-template-columns:165px minmax(0,1fr)}.mr-question-side{grid-column:1/-1;min-height:300px}.mr-teacher-grid{grid-template-columns:minmax(0,1.4fr) minmax(250px,.8fr)}}
 @media(max-width:760px){.mr-stat-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.mr-teacher-grid{grid-template-columns:1fr}.mr-game-head{grid-template-columns:repeat(4,minmax(0,1fr))}.mr-logo{grid-column:1/-1}.mr-game-grid{grid-template-columns:1fr}.mr-game-rank{order:2}.mr-game-center{order:1}.mr-question-side{order:3;grid-column:auto}.mr-game-rank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.mr-game-rank h2,.mr-own-rider{grid-column:1/-1}.mr-game-levels{gap:5px}.mr-level{font-size:9px;padding:9px 2px}.mr-game-scene,.mr-game-scene .racing-canvas{min-height:280px}}
 @media(max-width:480px){.mr-stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.mr-game-head{grid-template-columns:repeat(3,minmax(0,1fr))}.mr-game-stat b{font-size:17px}.mr-game-grid{padding:6px}.mr-game-levels{grid-template-columns:1fr}.mr-game-rank{grid-template-columns:1fr}.mr-question-card>p{font-size:15px}.mr-question-card button{padding:9px 7px}}
+
+
+/* Immersive player cockpit: fixed viewport, stable touch controls, no page drift. */
+.racer-fallen{font:900 12px Orbitron;color:#fff;background:#a20f32;border:1px solid #ff8295;border-radius:8px;padding:7px 10px;white-space:nowrap;box-shadow:0 0 24px #ff174f99}
+.racer-finish{font:900 18px Orbitron;letter-spacing:5px;color:#fff;background:#101c3a;border:2px solid #ffd34d;padding:7px 18px;border-radius:7px;box-shadow:0 0 22px #ffc83d99}
+.mr-game{position:fixed;inset:0;z-index:40;width:100vw;height:100dvh;min-height:0;margin:0;border:0;border-radius:0;overflow:hidden;background:#050914}
+.mr-game-head{position:absolute;z-index:8;top:0;left:0;right:0;height:68px;grid-template-columns:minmax(160px,1fr) repeat(4,minmax(76px,125px));gap:7px;padding:7px 14px;background:linear-gradient(180deg,#050b19f5,#07152de8);border:0;border-bottom:1px solid #3274bb88;backdrop-filter:blur(12px)}
+.mr-logo{font-size:16px}.mr-logo small{font-size:7px}
+.mr-game-stat{padding:4px 7px;background:#091a31c9}.mr-game-stat small{font-size:8px}.mr-game-stat b{font-size:17px}
+.mr-game-grid{position:absolute;inset:68px 0 0;display:block;min-height:0;padding:0;overflow:hidden}
+.mr-game-rank{display:none}
+.mr-game-center{position:absolute;inset:0;display:block;min-height:0;overflow:hidden}
+.mr-game-title{position:absolute;z-index:4;top:12px;left:16px;right:16px;pointer-events:none;text-shadow:0 2px 8px #000}
+.mr-game-title h1{font-size:13px}.mr-game-title small{font-size:8px}
+.mr-live-pill{padding:5px 10px;background:#152b49dd;border:1px solid #4d91d0}
+.mr-game-scene,.mr-game-scene .racing-canvas{position:absolute;inset:0;width:100%;height:100%;min-height:0;border:0;border-radius:0;box-shadow:none}
+.mr-game-scene{background:radial-gradient(ellipse at 50% 45%,#162b4d 0,#080e1d 72%)}
+.mr-game-boost{position:absolute;z-index:5;top:55px;right:16px;width:min(290px,38vw);background:#07162dcc;backdrop-filter:blur(8px);border-color:#428bc788}
+.mr-game-levels{position:fixed;z-index:12;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(720px,calc(100vw - 28px));grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:10px;border:1px solid #65baff77;border-radius:17px;background:linear-gradient(180deg,#091a31e8,#050d1df5);box-shadow:0 12px 38px #000b,0 0 24px #167bff33;backdrop-filter:blur(12px)}
+.mr-level{min-height:66px;border-width:2px;border-radius:12px;padding:10px 8px;font-size:clamp(10px,1.4vw,14px);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.mr-level small{font-size:11px}
+.mr-level:active:not(:disabled){transform:scale(.97);filter:brightness(1.2)}
+.mr-question-side{position:fixed;z-index:11;left:50%;bottom:112px;transform:translateX(-50%);width:min(690px,calc(100vw - 28px));max-height:min(48vh,430px);overflow:auto;border:1px solid #63baff;border-radius:16px;background:linear-gradient(160deg,#102b52f5,#07152bf7);box-shadow:0 14px 50px #000d,0 0 30px #168cff44;padding:12px;backdrop-filter:blur(16px)}
+.mr-question-side:has(.mr-question-empty){display:none}
+.mr-question-head{padding-bottom:7px}.mr-question-head h2{font-size:11px}
+.mr-question-type{margin-top:7px;padding:6px 9px;font-size:9px}
+.mr-question-card{margin-top:7px;padding:10px 12px;background:#eaf2ff}
+.mr-question-card>p{margin-top:5px;font-size:clamp(14px,2vw,19px)}
+.mr-question-card button{min-height:42px;padding:8px 10px;touch-action:manipulation}
+.mr-question-card button:focus-visible,.mr-level:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mr-answer-result{margin-top:7px;padding:7px 9px}
+.mr-game-status{margin-top:7px;padding-top:6px;font-size:9px}
+.mr-game-center>.mr-game-status{display:none}
+.mr-game-center>.mr-game-levels{display:grid}
+.mr-game-center>.mr-question-side{display:flex}
+.mr-game-center>.mr-question-side:has(.mr-question-empty){display:none}
+@media(max-width:760px){
+  .mr-game-head{height:62px;grid-template-columns:minmax(105px,1fr) repeat(3,minmax(54px,.55fr));padding:5px 7px;gap:4px}
+  .mr-logo{font-size:12px;grid-column:auto}.mr-logo small{font-size:6px;letter-spacing:1px}
+  .mr-game-stat{padding:3px 4px}.mr-game-stat small{font-size:7px}.mr-game-stat b{font-size:13px}
+  .mr-game-grid{inset:62px 0 0}
+  .mr-game-title{top:8px;left:9px;right:9px}.mr-game-title h1{font-size:10px}
+  .mr-game-boost{top:48px;right:8px;width:145px;padding:5px 7px;gap:5px}.mr-game-boost>div:first-child b{font-size:12px}.mr-game-boost small{font-size:7px}
+  .mr-game-levels{bottom:max(8px,env(safe-area-inset-bottom));width:calc(100vw - 14px);gap:6px;padding:7px;border-radius:13px}
+  .mr-level{min-height:58px;padding:7px 3px;font-size:9px}.mr-level small{font-size:9px}
+  .mr-question-side{bottom:82px;width:calc(100vw - 14px);max-height:48vh;padding:8px;border-radius:12px}
+  .mr-question-card{padding:8px}.mr-question-card>p{font-size:14px}.mr-question-card button{min-height:38px;font-size:11px}
+}
+@media(max-width:420px){
+  .mr-game-head{grid-template-columns:minmax(95px,1fr) repeat(3,minmax(48px,.48fr))}
+  .mr-game-stat small{font-size:6px}.mr-game-stat b{font-size:11px}
+  .mr-level{font-size:8px}.mr-level small{font-size:8px}
+}
