@@ -6,8 +6,8 @@ import DownloadCertificate from "@/components/certificates/DownloadCertificate";
 
 export default function TeacherCertificates(){
  const [events,setEvents]=useState<any[]>([]),[eventId,setEventId]=useState(""),[competition,setCompetition]=useState<any>(null),[certs,setCerts]=useState<any[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
- const sb=createClient();
  async function load(){
+  const sb=createClient();
   const {data:{user}}=await sb.auth.getUser();if(!user)return;
   const {data:e,error:ee}=await sb.from("events").select("id,title,status").eq("teacher_id",user.id).order("created_at",{ascending:false});
   if(ee)throw ee;setEvents(e||[]);
@@ -26,7 +26,7 @@ export default function TeacherCertificates(){
  }
  useEffect(()=>{load().catch(e=>setError(e.message));},[]);
  useEffect(()=>{if(eventId)load().catch(e=>setError(e.message));},[eventId]);
- async function issue(){if(!competition?.id)return; if(!confirm("Terbitkan sertifikat untuk seluruh peserta yang tidak didiskualifikasi?"))return;setBusy(true);setError("");setNotice("");const{data,error}=await sb.rpc("issue_v2_certificates",{p_competition_id:competition.id});setBusy(false);if(error)setError(error.message);else{setNotice("Sertifikat diterbitkan: "+data.issued);await load();}}
+ async function issue(){if(!competition?.id)return; const sb=createClient(); if(!confirm("Terbitkan sertifikat untuk seluruh peserta yang tidak didiskualifikasi?"))return;setBusy(true);setError("");setNotice("");const{data,error}=await sb.rpc("issue_v2_certificates",{p_competition_id:competition.id});setBusy(false);if(error)setError(error.message);else{setNotice("Sertifikat diterbitkan: "+data.issued);await load();}}
  return <section className="glass space-y-5 p-5"><div><p className="stat-label">AWARD CENTER</p><h1 className="font-racing text-2xl">SERTIFIKAT DIGITAL</h1><p className="mt-2 text-sm text-blue-100/60">Terbitkan setelah hasil kompetisi dikunci. Setiap sertifikat memiliki nomor unik dan QR verifikasi.</p></div>
  <select className="input-neon max-w-xl" value={eventId} onChange={e=>setEventId(e.target.value)}><option value="">Pilih event</option>{events.map(e=><option key={e.id} value={e.id}>{e.title}</option>)}</select>
  {competition&&<div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-300/20 p-4"><div><b>{competition.title}</b><p className="text-xs text-blue-200/60">Status: {competition.status} · {competition.result_locked_at?"Hasil sudah dikunci":"Hasil belum disahkan"}</p></div><NeonButton tone="gold" disabled={busy||!competition.result_locked_at} onClick={issue}>{busy?"MENERBITKAN…":"TERBITKAN SERTIFIKAT"}</NeonButton></div>}
