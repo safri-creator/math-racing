@@ -17,7 +17,8 @@ const tiers = [
 export default function StudentRacePage() {
   const params=useParams<{eventId:string}>(); const router=useRouter(); const sb=useMemo(()=>createClient(),[]);
   const [session,setSession]=useState<any>(null),[event,setEvent]=useState<any>(null),[competition,setCompetition]=useState<any>(null),[player,setPlayer]=useState<any>(null),[rank,setRank]=useState<any[]>([]);
-  const timeoutHandled=useRef(false);\n  const [question,setQuestion]=useState<any>(null),[difficulty,setDifficulty]=useState("turbo"),[timeLeft,setTimeLeft]=useState(0),[questionDeadline,setQuestionDeadline]=useState<number|null>(null),[raceLeft,setRaceLeft]=useState(0),[message,setMessage]=useState("Memuat data pembalap…"),[busy,setBusy]=useState(false),[feedback,setFeedback]=useState<any>(null),[questionNo,setQuestionNo]=useState(0),[totalQuestions,setTotalQuestions]=useState(0);
+  const timeoutHandled=useRef(false);
+  const [question,setQuestion]=useState<any>(null),[difficulty,setDifficulty]=useState("turbo"),[timeLeft,setTimeLeft]=useState(0),[questionDeadline,setQuestionDeadline]=useState<number|null>(null),[raceLeft,setRaceLeft]=useState(0),[message,setMessage]=useState("Memuat data pembalap…"),[busy,setBusy]=useState(false),[feedback,setFeedback]=useState<any>(null),[questionNo,setQuestionNo]=useState(0),[totalQuestions,setTotalQuestions]=useState(0);
 
   useEffect(()=>{let cancelled=false;(async()=>{
     const {data:{user}}=await sb.auth.getUser();if(!user){router.replace("/login");return;}
