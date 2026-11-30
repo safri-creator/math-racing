@@ -274,3 +274,61 @@ end;
 $$;
 revoke all on function public.verify_v2_certificate(text) from public,anon;
 grant execute on function public.verify_v2_certificate(text) to anon,authenticated;
+
+
+-- Transactional bulk question import from Excel/CSV parsing in the browser.
+create or replace function public.import_v2_questions(p_event_id uuid,p_questions jsonb)
+returns jsonb
+language plpgsql
+security definer
+set search_path=public,auth,pg_temp
+as $$
+declare
+  v_uid uuid:=auth.uid();
+  e public.events;
+  item jsonb;
+  v_choices jsonb;
+  v_prompt text;
+  v_difficulty text;
+  v_category text;
+  v_correct integer;
+  v_points integer;
+  v_position integer;
+  v_question_id uuid;
+  v_count integer:=0;
+begin
+  if v_uid is null then raise exception 'Login diperlukan'; end if;
+  select * into e from public.events where id=p_event_id for update;
+  if not found then raise exception 'Event tidak ditemukan'; end if;
+  if e.teacher_id<>v_uid and not exists(select 1 from public.profiles where id=v_uid and role='super_admin') then
+    raise exception 'Tidak memiliki akses ke event ini';
+  end if;
+  if jsonb_typeof(p_questions)<>'array' or jsonb_array_length(p_questions)<1 or jsonb_array_length(p_questions)>500 then
+    raise exception 'Impor harus berisi 1 sampai 500 soal';
+  end if;
+  select coalesce(max(position),0) into v_position from public.event_questions where event_id=e.id;
+  for item in select value from jsonb_array_elements(p_questions) loop
+    v_prompt:=trim(coalesce(item->>'prompt',''));
+    v_category:=coalesce(nullif(trim(item->>'category'),''),'Aritmetika');
+    v_difficulty:=coalesce(nullif(trim(item->>'difficulty'),''),'turbo');
+    v_choices:=item->'choices';
+    v_correct:=coalesce((item->>'correct_index')::integer,-1);
+    v_points:=coalesce((item->>'points')::integer,case v_difficulty when 'turbo' then 10 when 'atraksi' then 20 else 30 end);
+    if v_prompt='' then raise exception 'Pertanyaan tidak boleh kosong'; end if;
+    if v_difficulty not in ('turbo','atraksi','kecepatan') then raise exception 'Tingkat soal tidak valid: %',v_difficulty; end if;
+    if jsonb_typeof(v_choices)<>'array' or jsonb_array_length(v_choices)<>4 then raise exception 'Setiap soal harus memiliki tepat empat pilihan'; end if;
+    if v_correct not between 0 and 3 then raise exception 'correct_index harus 0 sampai 3'; end if;
+    insert into public.questions(owner_id,category,difficulty,prompt,choices,correct_index,explanation,points)
+    values(v_uid,v_category,v_difficulty,v_prompt,v_choices,v_correct,nullif(trim(item->>'explanation'),''),greatest(0,v_points))
+    returning id into v_question_id;
+    v_position:=v_position+1;
+    insert into public.event_questions(event_id,question_id,position,points)
+    values(e.id,v_question_id,v_position,greatest(0,v_points));
+    v_count:=v_count+1;
+  end loop;
+  update public.events set question_count=(select count(*) from public.event_questions where event_id=e.id) where id=e.id;
+  return jsonb_build_object('imported',v_count,'event_id',e.id);
+end;
+$$;
+revoke all on function public.import_v2_questions(uuid,jsonb) from public,anon;
+grant execute on function public.import_v2_questions(uuid,jsonb) to authenticated;
