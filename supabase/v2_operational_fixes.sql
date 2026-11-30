@@ -155,7 +155,8 @@ begin
   if c.status<>'active' or p.status<>'playing' then raise exception 'Kompetisi belum aktif'; end if;
 
   if c.started_at is null or v_now>c.started_at+make_interval(mins=>e.duration_minutes) then
-    update public.competition_participants set status='finished',finished_at=coalesce(finished_at,v_now) where id=p.id;
+    delete from public.race_question_states where participant_id=p.id;
+    update public.competition_participants set status='finished',finished_at=coalesce(finished_at,v_now),current_question_id=null,question_started_at=null,question_deadline_at=null where id=p.id;
     return jsonb_build_object('finished',true,'reason','Waktu kompetisi berakhir');
   end if;
 
@@ -476,7 +477,8 @@ begin
   if c.status<>'active' or p.status<>'playing' then raise exception 'Kompetisi belum aktif'; end if;
 
   if c.started_at is null or v_now>c.started_at+make_interval(mins=>e.duration_minutes) then
-    update public.competition_participants set status='finished',finished_at=coalesce(finished_at,v_now) where id=p.id;
+    delete from public.race_question_states where participant_id=p.id;
+    update public.competition_participants set status='finished',finished_at=coalesce(finished_at,v_now),current_question_id=null,question_started_at=null,question_deadline_at=null where id=p.id;
     return jsonb_build_object('finished',true,'reason','Waktu kompetisi berakhir');
   end if;
 
@@ -811,6 +813,8 @@ begin
  if c.status not in ('active','paused','waiting') then raise exception 'Kompetisi sudah ditutup'; end if;
  if p_action='disqualify' and p.status in ('playing','waiting','disconnected') then
    update public.competition_participants set status='disqualified' where id=p.id returning * into p;
+   delete from public.race_question_states where participant_id=p.id;
+   update public.race_sessions set revoked_at=clock_timestamp() where participant_id=p.id and revoked_at is null;
  elsif p_action='restore' and p.status='disqualified' then
    update public.competition_participants set status='playing' where id=p.id returning * into p;
  else raise exception 'Tindakan peserta tidak diizinkan'; end if;
