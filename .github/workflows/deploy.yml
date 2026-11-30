@@ -1,4 +1,4 @@
-name: Build Next.js and deploy Vercel
+name: Build Next.js and deploy Vercel staging
 
 on:
   push:
@@ -31,29 +31,49 @@ jobs:
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
           NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
 
-  deploy-vercel:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.VERCEL_DEPLOY_ENABLED == 'true'
+  deploy-vercel-staging:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: validate
     runs-on: ubuntu-latest
     steps:
+      - name: Check Vercel deployment credential
+        id: credential
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Set repository secret VERCEL_TOKEN to enable Vercel staging deployment."
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: steps.credential.outputs.enabled == 'true'
       - uses: actions/setup-node@v4
+        if: steps.credential.outputs.enabled == 'true'
         with:
           node-version: 22
       - name: Install Vercel CLI
+        if: steps.credential.outputs.enabled == 'true'
         run: npm install --global vercel@latest
-      - name: Pull Vercel production environment
-        run: vercel pull --yes --environment=production --token="${{ secrets.VERCEL_TOKEN }}"
+      - name: Pull Vercel preview environment
+        if: steps.credential.outputs.enabled == 'true'
+        run: vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
         env:
-          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
-      - name: Build for Vercel production
-        run: vercel build --prod --token="${{ secrets.VERCEL_TOKEN }}"
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: team_86UKRBKUi16xTZzQ4aUSseaG
+          VERCEL_PROJECT_ID: prj_OLYpUqGkmaYFgzQeHhrnHrAGJPjR
+      - name: Build for Vercel preview
+        if: steps.credential.outputs.enabled == 'true'
+        run: vercel build --token="$VERCEL_TOKEN"
         env:
-          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
-      - name: Deploy to Vercel
-        run: vercel deploy --prebuilt --prod --token="${{ secrets.VERCEL_TOKEN }}"
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: team_86UKRBKUi16xTZzQ4aUSseaG
+          VERCEL_PROJECT_ID: prj_OLYpUqGkmaYFgzQeHhrnHrAGJPjR
+      - name: Deploy staging preview
+        if: steps.credential.outputs.enabled == 'true'
+        run: vercel deploy --prebuilt --token="$VERCEL_TOKEN"
         env:
-          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: team_86UKRBKUi16xTZzQ4aUSseaG
+          VERCEL_PROJECT_ID: prj_OLYpUqGkmaYFgzQeHhrnHrAGJPjR
