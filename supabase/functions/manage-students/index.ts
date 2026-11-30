@@ -99,6 +99,13 @@ Deno.serve(async (req) => {
     } else {
       userId = created.user.id;
     }
+    const { error: profileError } = await admin.from("profiles")
+      .update({ created_by:authData.user.id, school_name:student.school, class_name:student.class_name, full_name:student.name })
+      .eq("id",userId);
+    if (profileError) {
+      results.push({ ...student, status:"gagal", message:"Akun Auth dibuat tetapi profil gagal disiapkan: "+profileError.message, user_id:userId });
+      continue;
+    }
     results.push({ ...student, status:"berhasil", user_id:userId, password });
   }
   return reply({ action, created:results.filter(r=>r.status==="berhasil").length, results });
