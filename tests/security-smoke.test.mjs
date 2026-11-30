@@ -79,6 +79,7 @@ test("strict mode auto-disqualifies browser focus violations and revokes the rac
  const student=await read("src/app/student/race/[eventId]/page.tsx");
  const scene=await read("src/components/racing/RacingScene.tsx");
  has(sql,"e.config->>'strict_mode'");
+ has(sql,"and c.status='active'");
  has(sql,"e.config->>'require_fullscreen'");
  has(sql,"set status='disqualified'");
  has(sql,"set revoked_at=coalesce(revoked_at,now())");
