@@ -7,6 +7,17 @@ grant update(username,full_name,class_name,school_name,avatar_url) on public.pro
 
 
 drop policy if exists "profile scoped read" on public.profiles;
+create or replace function public.current_app_school_id() returns uuid
+language sql stable security definer set search_path=public,auth,pg_temp
+as $ select school_id from public.profiles where id=auth.uid(); $;
+create or replace function public.current_app_school_name() returns text
+language sql stable security definer set search_path=public,auth,pg_temp
+as $ select school_name from public.profiles where id=auth.uid(); $;
+revoke all on function public.current_app_school_id() from public,anon;
+revoke all on function public.current_app_school_name() from public,anon;
+grant execute on function public.current_app_school_id() to authenticated;
+grant execute on function public.current_app_school_name() to authenticated;
+
 create policy "profile scoped read" on public.profiles
 for select to authenticated
 using (
@@ -16,8 +27,8 @@ using (
    public.current_app_role()='teacher'
    and (
      created_by=auth.uid()
-     or (school_id is not null and school_id=(select p.school_id from public.profiles p where p.id=auth.uid()))
-     or (school_name is not null and school_name=(select p.school_name from public.profiles p where p.id=auth.uid()))
+     or (school_id is not null and school_id=public.current_app_school_id())
+     or (school_name is not null and school_name=public.current_app_school_name())
      or exists(select 1 from public.class_members cm join public.classes cl on cl.id=cm.class_id
                where cm.student_id=profiles.id and cl.homeroom_teacher_id=auth.uid())
    )
@@ -379,7 +390,7 @@ declare
 begin
  if v_uid is null then raise exception 'Login siswa diperlukan'; end if;
  select role into v_role from public.profiles where id=v_uid;
- if v_role<>'student' then raise exception 'Hanya akun siswa yang dapat bergabung'; end if;
+ if v_role is distinct from 'student' then raise exception 'Hanya akun siswa yang dapat bergabung'; end if;
  select * into e from public.events where code=upper(trim(p_event_code)) for update;
  if not found then raise exception 'Kode event tidak ditemukan'; end if;
  if e.status not in ('waiting','scheduled','active') then raise exception 'Event tidak menerima peserta'; end if;
