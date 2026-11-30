@@ -43,6 +43,8 @@ Deno.serve(async (req) => {
   let students: Array<{name:string,email:string,class_name:string,school:string}> = [];
 
   if (action === "seed_test_accounts") {
+    if (Deno.env.get("MATH_RACING_DEMO_MODE") !== "true")
+      return reply({ error: "Akun uji coba hanya boleh dibuat pada project staging dengan MATH_RACING_DEMO_MODE=true." },403);
     students = Array.from({length:5},(_,i)=>({
       name:`Siswa Uji ${String(i+1).padStart(2,"0")}`,
       email:`mathracing.test${String(i+1).padStart(2,"0")}@example.com`,
