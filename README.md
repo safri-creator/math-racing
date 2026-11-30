@@ -78,7 +78,7 @@ Open http://localhost:3000.
 
 ## First Super Admin bootstrap
 
-After applying all V2 migrations on staging, create or identify the trusted owner's Supabase Auth user, copy that user's Auth UUID from Authentication → Users, replace the placeholder in `supabase/v2_bootstrap_first_super_admin.sql`, and run it once in the staging SQL Editor. This explicit one-time action is the only initial role bootstrap. All later teacher promotions must use the authenticated Super Admin screen/RPC. Never accept `role` from public registration metadata.
+After applying all V2 migrations on staging, register and verify the trusted owner's email through `/register`. In `supabase/v2_bootstrap_first_super_admin.sql`, replace `REPLACE-WITH-OWNER-EMAIL` with that exact email, then run the script once in the staging SQL Editor. The script looks up the Auth UUID internally, refuses to run if a Super Admin already exists, and never exposes a privileged role selector through public registration. This explicit one-time action is the only initial role bootstrap. All later teacher promotions must use the authenticated Super Admin screen/RPC. Never accept `role` from public registration metadata.
 
 ## Deploy the Supabase Edge Function
 The teacher bulk account page uses `manage-students`. After linking the correct Supabase project with the Supabase CLI, deploy it and set secrets:
