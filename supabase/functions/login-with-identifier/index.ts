@@ -16,7 +16,7 @@ Deno.serve(async(req:Request)=>{
   let body:any;try{body=await req.json();}catch{return reply({error:"Permintaan tidak valid."},400);}
   const identifier=String(body?.identifier||"").trim().toLowerCase(),password=String(body?.password||"");
   if(!identifier||!password||identifier.length>254||password.length>256)return reply({error:"Username/email dan password wajib diisi."},400);
-  const ip=(req.headers.get("x-forwarded-for")||req.headers.get("cf-connecting-ip")||"unknown").split(",")[0].trim();
+  const ip=(req.headers.get("cf-connecting-ip")||req.headers.get("x-forwarded-for")||"unknown").split(",")[0].trim();
   const ipHash=await hash(ip),identifierHash=await hash(identifier);
   const admin=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
   const since=new Date(Date.now()-10*60*1000).toISOString();
