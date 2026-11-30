@@ -118,5 +118,45 @@
     "file": "src/app/student/StudentShell.tsx",
     "sha": "638be8e9d84f606a3ed9b1823e6ee0a9861414dd",
     "size": 1885
+  },
+  {
+    "file": "src/app/student/page.tsx",
+    "sha": "588132b897e8804e5052ab86fd2ab8ca39f6423c",
+    "size": 2241
+  },
+  {
+    "file": "src/app/student/events/page.tsx",
+    "sha": "84233226f92191749ca48a1ebc65c54f9dedf917",
+    "size": 2449
+  },
+  {
+    "file": "src/app/student/leaderboard/page.tsx",
+    "sha": "76236db46ee714bdc95496e13021e1d7bbcd50e8",
+    "size": 2737
+  },
+  {
+    "file": "src/app/student/history/page.tsx",
+    "sha": "554eb9da3295c88ae18d94e341fe2e14e1d9741c",
+    "size": 1372
+  },
+  {
+    "file": "src/app/student/profile/page.tsx",
+    "sha": "e623872fdc87a03a39d180c7011551b52316d7b5",
+    "size": 2655
+  },
+  {
+    "file": "src/app/student/certificates/page.tsx",
+    "sha": "ea48bd610cd635d7fe185f2d2d676be500a4dbce",
+    "size": 2495
+  },
+  {
+    "file": "src/app/student/race/[eventId]/page.tsx",
+    "sha": "795ae2deb7035a13cc58017369dc2fb6435ec023",
+    "size": 13149
+  },
+  {
+    "file": "src/components/racing/RacingScene.tsx",
+    "sha": "7ea903fc8f89679ba34721ac693bf7c7e6ee142a",
+    "size": 4883
   }
 ]
