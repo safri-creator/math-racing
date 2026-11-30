@@ -8,7 +8,7 @@ select expected.table_name,
 from (values
  ('profiles'),('schools'),('classes'),('class_members'),('questions'),
  ('events'),('event_questions'),('competitions'),('competition_participants'),
- ('answers'),('scores'),('race_sessions'),('activity_logs'),('anti_cheat_logs'),
+ ('answers'),('scores'),('race_sessions'),('race_question_states'),('activity_logs'),('anti_cheat_logs'),
  ('certificates'),('certificate_templates'),('notifications'),('app_settings'),
  ('auth_login_attempts')
 ) as expected(table_name)
@@ -48,7 +48,7 @@ from (values
  ('competition_participants','current_question_id'),
  ('competition_participants','question_deadline_at'),
  ('competition_participants','answered_question_count'),
- ('answers','timed_out'),('race_sessions','session_token_hash'),
+ ('answers','timed_out'),('race_sessions','session_token_hash'),('race_question_states','shuffled_choices'),('race_question_states','correct_shuffled_index'),
  ('certificates','qr_payload')
 ) as expected(table_name,column_name)
 left join pg_attribute a on a.attrelid=to_regclass('public.'||expected.table_name)
