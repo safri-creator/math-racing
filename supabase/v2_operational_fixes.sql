@@ -664,3 +664,40 @@ end;
 $$;
 revoke all on function public.report_v2_activity(uuid,text,text,jsonb) from public,anon;
 grant execute on function public.report_v2_activity(uuid,text,text,jsonb) to authenticated;
+
+
+-- Prevent starting a competition when configured difficulty quotas cannot be met.
+create or replace function public.start_v2_competition(p_competition_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path=public,auth,pg_temp
+as $$
+declare
+ c public.competitions;e public.events;v_uid uuid:=auth.uid();
+ v_count integer;v_turbo integer;v_atraksi integer;v_kecepatan integer;
+ v_turbo_quota integer;v_atraksi_quota integer;v_kecepatan_quota integer;
+begin
+ select * into c from public.competitions where id=p_competition_id for update;
+ if not found then raise exception 'Kompetisi tidak ditemukan'; end if;
+ select * into e from public.events where id=c.event_id;
+ if e.teacher_id<>v_uid and not exists(select 1 from public.profiles where id=v_uid and role='super_admin') then raise exception 'Tidak memiliki akses'; end if;
+ if c.status<>'waiting' then raise exception 'Kompetisi harus dalam status menunggu'; end if;
+ select count(*) into v_count from public.event_questions where event_id=e.id;
+ select count(*) into v_turbo from public.event_questions eq join public.questions q on q.id=eq.question_id where eq.event_id=e.id and q.difficulty='turbo';
+ select count(*) into v_atraksi from public.event_questions eq join public.questions q on q.id=eq.question_id where eq.event_id=e.id and q.difficulty='atraksi';
+ select count(*) into v_kecepatan from public.event_questions eq join public.questions q on q.id=eq.question_id where eq.event_id=e.id and q.difficulty='kecepatan';
+ v_turbo_quota:=coalesce((e.config->>'turbo_quota')::integer,v_turbo);
+ v_atraksi_quota:=coalesce((e.config->>'atraksi_quota')::integer,v_atraksi);
+ v_kecepatan_quota:=coalesce((e.config->>'kecepatan_quota')::integer,v_kecepatan);
+ if v_count=0 then raise exception 'Tambahkan soal terlebih dahulu'; end if;
+ if v_turbo<v_turbo_quota or v_atraksi<v_atraksi_quota or v_kecepatan<v_kecepatan_quota then
+   raise exception 'Jumlah soal belum memenuhi kuota. Turbo %/%, Atraksi %/%, Kecepatan %/%',v_turbo,v_turbo_quota,v_atraksi,v_atraksi_quota,v_kecepatan,v_kecepatan_quota;
+ end if;
+ update public.competitions set status='active',started_at=now(),paused_at=null where id=c.id returning * into c;
+ update public.events set status='active',starts_at=coalesce(starts_at,now()) where id=e.id;
+ return jsonb_build_object('competition_id',c.id,'status',c.status,'started_at',c.started_at,'duration_minutes',e.duration_minutes);
+end;
+$$;
+revoke all on function public.start_v2_competition(uuid) from public,anon;
+grant execute on function public.start_v2_competition(uuid) to authenticated;
