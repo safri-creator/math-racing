@@ -20,8 +20,9 @@ Deno.serve(async(req:Request)=>{
   const ipHash=await hash(ip),identifierHash=await hash(identifier);
   const admin=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
   const since=new Date(Date.now()-10*60*1000).toISOString();
+  await admin.from("login_attempts").delete().lt("created_at",new Date(Date.now()-24*60*60*1000).toISOString());
   const {count,error:rateError}=await admin.from("login_attempts").select("id",{count:"exact",head:true})
-    .eq("ip_hash",ipHash).eq("identifier_hash",identifierHash).gte("created_at",since);
+    .eq("ip_hash",ipHash).eq("identifier_hash",identifierHash).eq("succeeded",false).gte("created_at",since);
   if(rateError)return reply({error:"Layanan login sedang bermasalah. Coba lagi nanti."},503);
   if((count||0)>=8)return reply({error:"Terlalu banyak percobaan login. Coba lagi dalam 10 menit."},429);
   const {data:attempt,error:attemptError}=await admin.from("login_attempts").insert({ip_hash:ipHash,identifier_hash:identifierHash,succeeded:false}).select("id").single();
