@@ -40,8 +40,14 @@ Open http://localhost:3000.
 
 ## Database migration — important
 - Earlier racing_events, race_players, race_questions, race_answers tables are legacy V1 and are retained.
-- supabase/v2_core_schema.sql creates a separate V2 domain model: profiles, schools, classes, class_members, questions, events, competitions, competition_participants, answers, scores, race_sessions, activity logs, anti-cheat logs, certificates, templates, notifications and settings.
-- Do not run V2 migration against production until reviewed and tested on a Supabase branch or staging project.
+- Apply the V2 SQL files in this order on a **staging Supabase project first**:
+  1. `supabase/v2_core_schema.sql`
+  2. `supabase/v2_security_roles.sql`
+  3. `supabase/v2_competition_rpcs.sql`
+  4. `supabase/v2_question_timer.sql`
+  5. `supabase/v2_platform_hardening.sql` (event+competition atomic creation, profile scoping, student event discovery, safe leaderboard RPC)
+- V2 creates a separate domain model: profiles, schools, classes, class_members, questions, events, competitions, competition_participants, answers, scores, race_sessions, activity logs, anti-cheat logs, certificates, templates, notifications and settings.
+- Do not run V2 migrations against production until reviewed and tested on a Supabase branch or staging project. Back up before any production cutover. Legacy V1 tables are not dropped.
 - Existing legacy authentication metadata is not automatically promoted to teacher or super-admin. A trusted administrator must explicitly assign roles after validating accounts.
 - The V2 public signup trigger always creates a student role; public metadata cannot self-assign teacher or super_admin.
 - Existing V1 code remains in the repository until V2 workflows pass acceptance tests.
