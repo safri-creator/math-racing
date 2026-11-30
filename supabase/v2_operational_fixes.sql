@@ -614,7 +614,7 @@ declare
   v_now timestamptz:=clock_timestamp();
   v_correct_index smallint;
 begin
-  if p_selected_index not between 0 and 3 then raise exception 'Pilihan jawaban tidak valid'; end if;
+  if p_selected_index is null or p_selected_index not between 0 and 3 then raise exception 'Pilihan jawaban tidak valid'; end if;
   select * into p from public.competition_participants where id=p_participant_id and student_id=v_uid for update;
   if not found then raise exception 'Peserta tidak ditemukan'; end if;
   perform public.assert_v2_race_session(p.id,p_session_token);
