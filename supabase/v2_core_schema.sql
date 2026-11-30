@@ -8,6 +8,7 @@ create table if not exists public.profiles (
   full_name text not null,
   role text not null default 'student' check (role in ('super_admin','teacher','student')),
   school_id uuid,
+  school_name text,
   class_name text,
   avatar_url text,
   created_at timestamptz not null default now(),
@@ -209,11 +210,12 @@ create or replace function public.handle_new_profile()
 returns trigger language plpgsql security definer set search_path=public,pg_temp
 as $$
 begin
-  insert into public.profiles(id,email,username,full_name,role,class_name)
+  insert into public.profiles(id,email,username,full_name,role,class_name,school_name)
   values(new.id,lower(new.email),nullif(new.raw_user_meta_data->>'username',''),
     coalesce(nullif(trim(new.raw_user_meta_data->>'full_name'),''),split_part(new.email,'@',1)),
     'student',
-    nullif(trim(new.raw_user_meta_data->>'class_name'),''))
+    nullif(trim(new.raw_user_meta_data->>'class_name'),''),
+    nullif(trim(new.raw_user_meta_data->>'school'),''))
   on conflict(id) do update set email=excluded.email,updated_at=now();
   return new;
 end; $$;
