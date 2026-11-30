@@ -46,6 +46,7 @@ Open http://localhost:3000.
   3. `supabase/v2_competition_rpcs.sql`
   4. `supabase/v2_question_timer.sql`
   5. `supabase/v2_platform_hardening.sql` (event+competition atomic creation, profile scoping, student event discovery, safe leaderboard RPC)
+  6. `supabase/v2_operational_fixes.sql` (pause-aware timers, automatic question timeout, difficulty quotas, class membership policies, certificate issuance and QR verification)
 - V2 creates a separate domain model: profiles, schools, classes, class_members, questions, events, competitions, competition_participants, answers, scores, race_sessions, activity logs, anti-cheat logs, certificates, templates, notifications and settings.
 - Do not run V2 migrations against production until reviewed and tested on a Supabase branch or staging project. Back up before any production cutover. Legacy V1 tables are not dropped.
 - Existing legacy authentication metadata is not automatically promoted to teacher or super-admin. A trusted administrator must explicitly assign roles after validating accounts.
@@ -54,7 +55,7 @@ Open http://localhost:3000.
 
 ## First Super Admin bootstrap
 
-After applying `v2_core_schema.sql`, create or identify the trusted owner's Supabase Auth user, copy that user's Auth UUID from Authentication → Users, replace the placeholder in `supabase/v2_bootstrap_first_super_admin.sql`, and run it once in the staging SQL Editor. This explicit one-time action is the only initial role bootstrap. All later teacher promotions must use the authenticated Super Admin screen/RPC. Never accept `role` from public registration metadata.
+After applying all V2 migrations on staging, create or identify the trusted owner's Supabase Auth user, copy that user's Auth UUID from Authentication → Users, replace the placeholder in `supabase/v2_bootstrap_first_super_admin.sql`, and run it once in the staging SQL Editor. This explicit one-time action is the only initial role bootstrap. All later teacher promotions must use the authenticated Super Admin screen/RPC. Never accept `role` from public registration metadata.
 
 ## Deployment
 Connect this repository to Vercel and set environment variables in Project Settings. Vercel builds the Next.js App Router project from the repository root. GitHub Pages workflow is legacy V1 and should be disabled only after Vercel production deployment is verified.
