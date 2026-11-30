@@ -38,5 +38,45 @@
     "file": "src/app/globals.css",
     "sha": "c72eed3f1489bd30ea0d7550072a12f47dbe507c",
     "size": 13819
+  },
+  {
+    "file": "src/app/page.tsx",
+    "sha": "ac363a6cc37ef63159fdc7b71e7af2751cc40d45",
+    "size": 3524
+  },
+  {
+    "file": "src/app/login/page.tsx",
+    "sha": "95c305b2c64b8f021dfccf1a2b2e8a793740715f",
+    "size": 2915
+  },
+  {
+    "file": "src/app/register/page.tsx",
+    "sha": "f9686585f251ed45fa041033c0f755afa78b9cf9",
+    "size": 3609
+  },
+  {
+    "file": "src/app/forgot-password/page.tsx",
+    "sha": "16e95f8596a82e6519812d156adcdebf516c047a",
+    "size": 1280
+  },
+  {
+    "file": "src/app/update-password/page.tsx",
+    "sha": "f7caf66ff0bc302ed1b0669c7e4161ef59fe319d",
+    "size": 853
+  },
+  {
+    "file": "src/app/auth/callback/route.ts",
+    "sha": "7181978e59be7d1dc99f24b15bea879c54aab974",
+    "size": 476
+  },
+  {
+    "file": "src/app/events/page.tsx",
+    "sha": "54b00618054b58cc25e8100cc6c3991ce5db28c5",
+    "size": 439
+  },
+  {
+    "file": "src/lib/auth/roles.ts",
+    "sha": "d6f8a1105886a5f87d2f30e4977f9a4e54da9678",
+    "size": 333
   }
 ]
