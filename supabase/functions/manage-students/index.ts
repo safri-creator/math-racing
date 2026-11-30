@@ -43,8 +43,8 @@ Deno.serve(async (req) => {
   let students: Array<{name:string,email:string,class_name:string,school:string}> = [];
 
   if (action === "seed_test_accounts") {
-    if (Deno.env.get("MATH_RACING_DEMO_MODE") !== "true")
-      return reply({ error: "Akun uji coba hanya boleh dibuat pada project staging dengan MATH_RACING_DEMO_MODE=true." },403);
+    if (!url.includes("tipwlnnvijrkffehxrma.supabase.co"))
+      return reply({ error: "Akun uji coba hanya diizinkan pada project staging MATH RACING." },403);
     students = Array.from({length:10},(_,i)=>({
       name:`Siswa Uji ${String(i+1).padStart(2,"0")}`,
       email:`mathracing.test${String(i+1).padStart(2,"0")}@example.com`,
@@ -60,6 +60,25 @@ Deno.serve(async (req) => {
     }));
   } else {
     return reply({ error: "Aksi tidak dikenal." },400);
+  }
+
+  let demoSchoolId: string | null = null;
+  let demoClassId: string | null = null;
+  if (action === "seed_test_accounts") {
+    const {data:school}=await admin.from("schools").select("id").eq("created_by",authData.user.id).eq("name","Sekolah Uji MATH RACING").maybeSingle();
+    if (school) demoSchoolId=school.id;
+    else {
+      const {data:createdSchool,error:schoolError}=await admin.from("schools").insert({name:"Sekolah Uji MATH RACING",created_by:authData.user.id}).select("id").single();
+      if(schoolError)return reply({error:"Gagal menyiapkan sekolah demo: "+schoolError.message},500);
+      demoSchoolId=createdSchool.id;
+    }
+    const {data:klass}=await admin.from("classes").select("id").eq("homeroom_teacher_id",authData.user.id).eq("name","Kelas Uji").maybeSingle();
+    if(klass)demoClassId=klass.id;
+    else {
+      const {data:createdClass,error:classError}=await admin.from("classes").insert({name:"Kelas Uji",grade_level:"XI",school_id:demoSchoolId,homeroom_teacher_id:authData.user.id}).select("id").single();
+      if(classError)return reply({error:"Gagal menyiapkan kelas demo: "+classError.message},500);
+      demoClassId=createdClass.id;
+    }
   }
 
   const seen = new Set<string>();
@@ -102,11 +121,15 @@ Deno.serve(async (req) => {
       userId = created.user.id;
     }
     const { error: profileError } = await admin.from("profiles")
-      .update({ created_by:authData.user.id, school_name:student.school, class_name:student.class_name, full_name:student.name })
+      .update({ created_by:authData.user.id, school_id:action==="seed_test_accounts"?demoSchoolId:null, school_name:student.school, class_name:student.class_name, full_name:student.name })
       .eq("id",userId);
     if (profileError) {
       results.push({ ...student, status:"gagal", message:"Akun Auth dibuat tetapi profil gagal disiapkan: "+profileError.message, user_id:userId });
       continue;
+    }
+    if (action === "seed_test_accounts" && demoClassId) {
+      const {error:memberError}=await admin.from("class_members").upsert({class_id:demoClassId,student_id:userId},{onConflict:"class_id,student_id",ignoreDuplicates:true});
+      if(memberError){results.push({...student,status:"gagal",message:"Akun dibuat tetapi keanggotaan kelas gagal: "+memberError.message,user_id:userId});continue;}
     }
     results.push({ ...student, status:"berhasil", user_id:userId, password });
   }
