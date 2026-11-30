@@ -72,3 +72,18 @@ test("answer options are shuffled per participant and the shuffled key stays pri
  has(sql,"jsonb_array_elements(v_shuffled) with ordinality");
  has(sql,"v_correct:=p_selected_index=v_correct_shuffled");
 });
+
+
+test("strict mode auto-disqualifies browser focus violations and revokes the race session",async()=>{
+ const sql=await read("supabase/v2_strict_mode_auto_disqualify.sql");
+ const student=await read("src/app/student/race/[eventId]/page.tsx");
+ const scene=await read("src/components/racing/RacingScene.tsx");
+ has(sql,"e.config->>'strict_mode'");
+ has(sql,"e.config->>'require_fullscreen'");
+ has(sql,"set status='disqualified'");
+ has(sql,"set revoked_at=coalesce(revoked_at,now())");
+ has(sql,"'auto_disqualified',v_disqualify");
+ has(student,"MOTOR JATUH");
+ has(student,'fallen:p.status==="disqualified"');
+ has(scene,"fallen?: boolean");
+});
