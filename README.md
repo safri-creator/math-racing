@@ -48,6 +48,7 @@ Open http://localhost:3000.
   5. `supabase/v2_platform_hardening.sql` (event+competition atomic creation, profile scoping, student event discovery, safe leaderboard RPC)
   6. `supabase/v2_operational_fixes.sql` (pause-aware timers, automatic question timeout, difficulty quotas, one active device session, anti-cheat event logging, class membership, question import, certificate issuance and QR verification)
 - V2 creates a separate domain model: profiles, schools, classes, class_members, questions, events, competitions, competition_participants, answers, scores, race_sessions, activity logs, anti-cheat logs, certificates, templates, notifications and settings.
+- After applying all migrations, run `supabase/v2_diagnose.sql` in the SQL Editor and confirm every table, column, function and RLS status is `OK`.
 - Do not run V2 migrations against production until reviewed and tested on a Supabase branch or staging project. Back up before any production cutover. Legacy V1 tables are not dropped.
 - Existing legacy authentication metadata is not automatically promoted to teacher or super-admin. A trusted administrator must explicitly assign roles after validating accounts.
 - The V2 public signup trigger always creates a student role; public metadata cannot self-assign teacher or super_admin.
