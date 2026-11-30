@@ -814,3 +814,108 @@ end;
 $$;
 revoke all on function public.consume_v2_login_attempt(text) from public,anon,authenticated;
 grant execute on function public.consume_v2_login_attempt(text) to service_role;
+
+
+-- Replace event creation RPC with optional class binding.
+drop function if exists public.create_v2_event(text,text,text,text,integer,jsonb);
+create or replace function public.create_v2_event(
+  p_title text,
+  p_code text,
+  p_description text default null,
+  p_class_name text default null,
+  p_duration_minutes integer default 15,
+  p_config jsonb default '{}'::jsonb,
+  p_class_id uuid default null
+) returns jsonb
+language plpgsql
+security definer
+set search_path=public,auth,pg_temp
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_role text;
+  e public.events;
+  c public.competitions;
+  v_class public.classes;
+  v_event_class_name text;
+  v_title text := trim(coalesce(p_title,''));
+  v_code text := upper(trim(coalesce(p_code,'')));
+begin
+  if v_uid is null then raise exception 'Login diperlukan'; end if;
+  select role into v_role from public.profiles where id=v_uid;
+  if v_role is null or v_role not in ('teacher','super_admin') then raise exception 'Hanya guru yang dapat membuat event'; end if;
+  if v_title='' then raise exception 'Nama event wajib diisi'; end if;
+  if v_code !~ '^[A-Z0-9]{4,12}
+  if coalesce(p_duration_minutes,0) not between 1 and 240 then raise exception 'Durasi harus 1–240 menit'; end if;
+  if coalesce((p_config->>'turbo_quota')::integer,0)<0 or coalesce((p_config->>'atraksi_quota')::integer,0)<0 or coalesce((p_config->>'kecepatan_quota')::integer,0)<0
+     or coalesce((p_config->>'turbo_quota')::integer,0)>100 or coalesce((p_config->>'atraksi_quota')::integer,0)>100 or coalesce((p_config->>'kecepatan_quota')::integer,0)>100 then
+    raise exception 'Kuota setiap tingkat harus 0–100';
+  end if;
+  if coalesce((p_config->>'turbo_quota')::integer,0)+coalesce((p_config->>'atraksi_quota')::integer,0)+coalesce((p_config->>'kecepatan_quota')::integer,0)=0 then
+    raise exception 'Minimal satu kuota tingkat soal harus lebih dari nol';
+  end if;
+  if coalesce((p_config->>'turbo_time_limit_seconds')::integer,30) not between 10 and 300
+     or coalesce((p_config->>'atraksi_time_limit_seconds')::integer,45) not between 10 and 300
+     or coalesce((p_config->>'kecepatan_time_limit_seconds')::integer,60) not between 10 and 300 then
+    raise exception 'Batas waktu soal harus 10–300 detik';
+  end if;
+
+  insert into public.events(
+    teacher_id,title,description,class_id,class_name,code,status,duration_minutes,config
+  ) values (
+    v_uid,v_title,nullif(trim(coalesce(p_description,'')), ''),
+    p_class_id,v_event_class_name,v_code,'waiting',
+    p_duration_minutes,coalesce(p_config,'{}'::jsonb)
+  ) returning * into e;
+
+  insert into public.competitions(event_id,title,status)
+  values(e.id,e.title,'waiting') returning * into c;
+
+  insert into public.activity_logs(actor_id,event_id,action,details)
+  values(v_uid,e.id,'event_created',jsonb_build_object('competition_id',c.id,'event_code',e.code));
+
+  return jsonb_build_object('event',to_jsonb(e),'competition',to_jsonb(c));
+end;
+$$;
+ then raise exception 'Kode event harus 4–12 karakter huruf/angka'; end if;
+  if p_class_id is not null then
+    select * into v_class from public.classes where id=p_class_id and (homeroom_teacher_id=v_uid or v_role='super_admin');
+    if not found then raise exception 'Kelas tidak ditemukan atau bukan kewenangan guru ini'; end if;
+    v_event_class_name:=v_class.name;
+  else
+    v_event_class_name:=nullif(trim(coalesce(p_class_name,'')), '');
+  end if;
+  if coalesce(p_duration_minutes,0) not between 1 and 240 then raise exception 'Durasi harus 1–240 menit'; end if;
+  if coalesce((p_config->>'turbo_quota')::integer,0)<0 or coalesce((p_config->>'atraksi_quota')::integer,0)<0 or coalesce((p_config->>'kecepatan_quota')::integer,0)<0
+     or coalesce((p_config->>'turbo_quota')::integer,0)>100 or coalesce((p_config->>'atraksi_quota')::integer,0)>100 or coalesce((p_config->>'kecepatan_quota')::integer,0)>100 then
+    raise exception 'Kuota setiap tingkat harus 0–100';
+  end if;
+  if coalesce((p_config->>'turbo_quota')::integer,0)+coalesce((p_config->>'atraksi_quota')::integer,0)+coalesce((p_config->>'kecepatan_quota')::integer,0)=0 then
+    raise exception 'Minimal satu kuota tingkat soal harus lebih dari nol';
+  end if;
+  if coalesce((p_config->>'turbo_time_limit_seconds')::integer,30) not between 10 and 300
+     or coalesce((p_config->>'atraksi_time_limit_seconds')::integer,45) not between 10 and 300
+     or coalesce((p_config->>'kecepatan_time_limit_seconds')::integer,60) not between 10 and 300 then
+    raise exception 'Batas waktu soal harus 10–300 detik';
+  end if;
+
+  insert into public.events(
+    teacher_id,title,description,class_name,code,status,duration_minutes,config
+  ) values (
+    v_uid,v_title,nullif(trim(coalesce(p_description,'')), ''),
+    nullif(trim(coalesce(p_class_name,'')), ''),v_code,'waiting',
+    p_duration_minutes,coalesce(p_config,'{}'::jsonb)
+  ) returning * into e;
+
+  insert into public.competitions(event_id,title,status)
+  values(e.id,e.title,'waiting') returning * into c;
+
+  insert into public.activity_logs(actor_id,event_id,action,details)
+  values(v_uid,e.id,'event_created',jsonb_build_object('competition_id',c.id,'event_code',e.code));
+
+  return jsonb_build_object('event',to_jsonb(e),'competition',to_jsonb(c));
+end;
+$$;
+
+revoke all on function public.create_v2_event(text,text,text,text,integer,jsonb,uuid) from public,anon;
+grant execute on function public.create_v2_event(text,text,text,text,integer,jsonb,uuid) to authenticated;
