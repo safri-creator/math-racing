@@ -52,6 +52,10 @@ Open http://localhost:3000.
 - The V2 public signup trigger always creates a student role; public metadata cannot self-assign teacher or super_admin.
 - Existing V1 code remains in the repository until V2 workflows pass acceptance tests.
 
+## First Super Admin bootstrap
+
+After applying `v2_core_schema.sql`, create or identify the trusted owner's Supabase Auth user, copy that user's Auth UUID from Authentication → Users, replace the placeholder in `supabase/v2_bootstrap_first_super_admin.sql`, and run it once in the staging SQL Editor. This explicit one-time action is the only initial role bootstrap. All later teacher promotions must use the authenticated Super Admin screen/RPC. Never accept `role` from public registration metadata.
+
 ## Deployment
 Connect this repository to Vercel and set environment variables in Project Settings. Vercel builds the Next.js App Router project from the repository root. GitHub Pages workflow is legacy V1 and should be disabled only after Vercel production deployment is verified.
 
