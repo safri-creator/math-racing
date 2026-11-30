@@ -212,7 +212,7 @@ begin
   insert into public.profiles(id,email,username,full_name,role,class_name)
   values(new.id,lower(new.email),nullif(new.raw_user_meta_data->>'username',''),
     coalesce(nullif(trim(new.raw_user_meta_data->>'full_name'),''),split_part(new.email,'@',1)),
-    case when new.raw_user_meta_data->>'role'='student' then 'student' else 'student' end,
+    'student',
     nullif(trim(new.raw_user_meta_data->>'class_name'),''))
   on conflict(id) do update set email=excluded.email,updated_at=now();
   return new;
