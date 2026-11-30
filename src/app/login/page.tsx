@@ -1,0 +1,20 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
+import { roleHome, isUserRole } from "@/lib/auth/roles";
+import { NeonButton } from "@/components/ui/NeonButton";
+
+export default function LoginPage(){
+  const [email,setEmail]=useState(""); const [password,setPassword]=useState(""); const [loading,setLoading]=useState(false); const [error,setError]=useState("");
+  const router=useRouter();
+  async function submit(e:React.FormEvent){e.preventDefault();setLoading(true);setError("");try{
+    const sb=createClient();const {data,error}=await sb.auth.signInWithPassword({email:email.trim().toLowerCase(),password});
+    if(error)throw error;
+    const role=data.user.user_metadata?.role;
+    if(!isUserRole(role)){await sb.auth.signOut();throw new Error("Role akun belum diatur. Hubungi administrator.");}
+    router.replace(roleHome(role));router.refresh();
+  }catch(err){setError(err instanceof Error?err.message:"Login gagal.");}finally{setLoading(false);}}
+  return <main className="grid min-h-screen place-items-center px-5 py-12"><section className="glass w-full max-w-md p-7"><Link href="/" className="font-racing text-lg font-black">🏁 MATH <span className="text-amber-400">RACING</span></Link><h1 className="mt-7 font-racing text-2xl">LOGIN PEMBALAP</h1><p className="mb-6 mt-2 text-blue-100/65">Masuk dengan email dan password akun Anda.</p><form onSubmit={submit} className="grid gap-4"><label className="text-sm font-bold text-blue-100">Email<input className="input-neon mt-1" type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)}/></label><label className="text-sm font-bold text-blue-100">Password<input className="input-neon mt-1" type="password" autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)}/></label>{error&&<p role="alert" className="rounded-lg border border-red-500/50 bg-red-950/60 p-3 text-sm text-red-200">{error}</p>}<NeonButton type="submit" disabled={loading}>{loading?"MEMERIKSA AKUN…":"LOGIN"}</NeonButton></form><div className="mt-5 flex justify-between text-sm text-cyan-200"><Link href="/forgot-password">Lupa password?</Link><Link href="/register">Daftar akun</Link></div></section></main>;
+}
