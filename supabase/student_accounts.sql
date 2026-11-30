@@ -75,6 +75,46 @@ on conflict(user_id) do nothing;
 alter table public.teacher_access enable row level security;
 revoke all on public.teacher_access from anon, authenticated;
 
+-- Server-verified teacher role. A public student sign-up cannot grant teacher privileges.
+create or replace function public.is_teacher_account()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $
+  select exists(select 1 from public.teacher_access where user_id=auth.uid());
+$;
+revoke all on function public.is_teacher_account() from public, anon;
+grant execute on function public.is_teacher_account() to authenticated;
+
+drop policy if exists "teachers manage own events" on public.racing_events;
+create policy "teachers manage own events" on public.racing_events
+for all to authenticated
+using (teacher_id=auth.uid() and public.is_teacher_account())
+with check (teacher_id=auth.uid() and public.is_teacher_account());
+
+drop policy if exists "teachers manage questions for own events" on public.race_questions;
+create policy "teachers manage questions for own events" on public.race_questions
+for all to authenticated
+using (exists(select 1 from public.racing_events e where e.id=event_id and e.teacher_id=auth.uid()) and public.is_teacher_account())
+with check (exists(select 1 from public.racing_events e where e.id=event_id and e.teacher_id=auth.uid()) and public.is_teacher_account());
+
+drop policy if exists "teacher view players" on public.race_players;
+create policy "teacher view players" on public.race_players
+for select to authenticated
+using (exists(select 1 from public.racing_events e where e.id=event_id and e.teacher_id=auth.uid()) and public.is_teacher_account());
+
+drop policy if exists "teacher view answers" on public.race_answers;
+create policy "teacher view answers" on public.race_answers
+for select to authenticated
+using (exists(select 1 from public.race_players p join public.racing_events e on e.id=p.event_id where p.id=player_id and e.teacher_id=auth.uid()) and public.is_teacher_account());
+
+drop policy if exists "teachers view race violations" on public.race_violations;
+create policy "teachers view race violations" on public.race_violations
+for select to authenticated
+using (exists(select 1 from public.racing_events e where e.id=race_violations.event_id and e.teacher_id=auth.uid()) and public.is_teacher_account());
+
 -- New authenticated RPC: email/account identity, never name-only matching.
 create or replace function public.join_race(p_code text)
 returns jsonb
