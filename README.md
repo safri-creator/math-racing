@@ -59,12 +59,22 @@ Open http://localhost:3000.
   14. `supabase/v2_history_event_visibility.sql`
   15. `supabase/v2_timeout_score_consistency.sql`
   16. `supabase/v2_login_rate_limit.sql`
-- V2 tables: profiles, schools, classes, class_members, questions, question_options, events, event_questions, competitions, competition_participants, answers, scores, race_sessions, activity_logs, anti_cheat_logs, certificates, certificate_templates, notifications, app_settings and service-only login_attempts.
-- After migrations, run `supabase/v2_diagnose.sql` and check Supabase Security and Performance Advisors. RLS is enabled on all V2 public tables; Realtime is enabled for events, competitions, participants and notifications.
-- Edge Functions deployed to staging: `login-with-identifier` (JWT verification disabled intentionally because it is the login endpoint; rate limited) and `manage-students` (JWT required; teacher/super-admin authorization is checked in the function).
-- Do not run V2 migrations against production until the staging acceptance tests pass. Back up before production cutover. Legacy V1 tables are not dropped.
-- The V2 public signup trigger always creates a student role; public metadata cannot self-assign teacher or super-admin.
-- Existing V1 code remains in the repository until V2 workflows pass acceptance tests.
+  17. `supabase/v2_shuffled_options.sql`
+  18. `supabase/v2_internal_table_policy_cleanup.sql`
+  19. `supabase/v2_class_roster_write_policies.sql`
+- V2 tables: profiles, schools, classes, class_members, questions, question_options, events, event_questions, competitions, competition_participants, answers, scores, race_sessions, activity_logs, anti_cheat_logs, certificates, certificate_templates, notifications, app_settings, login_attempts and race_question_states.
+- Supabase staging has RLS enabled on all 21 public tables, with no public table left without RLS. Realtime is enabled for events, competitions, participants and notifications.
+- Edge Functions deployed to staging: `login-with-identifier` (JWT verification disabled intentionally because this is the login endpoint; failed attempts are rate-limited) and `manage-students` (JWT required; role and ownership are checked server-side; demo seed actions are staging-only).
+- The demo event action creates a teacher-owned test class, one waiting competition and 20 server-imported questions across TURBO, ATRAKSI and KECEPATAN. A separate staging-only action creates/resets ten demo student accounts.
+- Do not run V2 migrations against production until staging acceptance tests pass. Back up before production cutover. Legacy V1 tables are not dropped.
+- Public signup always creates the student role; user metadata cannot self-assign teacher or super-admin.
+
+## Staging deployment
+- Staging URL: https://math-racing-staging-zaenalersaf01-7746.vercel.app
+- Vercel project: `math-racing-staging`; project ID: `prj_OLYpUqGkmaYFgzQeHhrnHrAGJPjR`.
+- Supabase project: `math-racing-staging`; project ref: `tipwlnnvijrkffehxrma`.
+- Supabase Auth URL Configuration must be set manually before account registration: Site URL = `https://math-racing-staging-zaenalersaf01-7746.vercel.app`; add `https://math-racing-staging-zaenalersaf01-7746.vercel.app/auth/callback` to Additional Redirect URLs.
+- Vercel already has the staging Supabase URL, publishable key and `NEXT_PUBLIC_APP_URL`. GitHub Actions automatically runs tests, TypeScript and production build. To enable Vercel CLI preview deploys from Actions, add a GitHub repository secret named `VERCEL_TOKEN`.
 
 ## First Super Admin bootstrap
 
