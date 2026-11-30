@@ -198,5 +198,45 @@
     "file": "src/app/teacher/live/LivePageClient.tsx",
     "sha": "775ae8d39fa222d3264699765fb9efa2cc605aad",
     "size": 12603
+  },
+  {
+    "file": "src/app/teacher/results/page.tsx",
+    "sha": "42926a7399729ac9f2afddf1aa4be6df8b09b791",
+    "size": 3900
+  },
+  {
+    "file": "src/app/teacher/reports/page.tsx",
+    "sha": "ebd76d5acea78d547a70c556dbbd3434794fb1a6",
+    "size": 4125
+  },
+  {
+    "file": "src/app/teacher/certificates/page.tsx",
+    "sha": "1b28cf2085c6cd7aa468da9d3c1e835a1884b87e",
+    "size": 4104
+  },
+  {
+    "file": "src/app/teacher/settings/page.tsx",
+    "sha": "5ea8716ff3c9684b82c48bb4d631a9116b7f7110",
+    "size": 875
+  },
+  {
+    "file": "src/components/auth/LogoutButton.tsx",
+    "sha": "f252c79ccae926b74c2f28406eb2da209af9d7da",
+    "size": 782
+  },
+  {
+    "file": "src/components/certificates/DownloadCertificate.tsx",
+    "sha": "e517a75bafdd476c85617f276ba1eccaf64dcb9d",
+    "size": 3392
+  },
+  {
+    "file": "src/components/ui/NeonButton.tsx",
+    "sha": "a567a99e4af1da0ac591d0aafd3278aeef767c5a",
+    "size": 369
+  },
+  {
+    "file": "src/lib/supabase/client.ts",
+    "sha": "95ba3ff4d081342b4172263760fa3f98e3b7b4bf",
+    "size": 349
   }
 ]
