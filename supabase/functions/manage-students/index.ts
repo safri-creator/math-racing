@@ -33,8 +33,9 @@ Deno.serve(async (req) => {
   if (authError || !authData.user) return reply({ error: "Sesi login tidak valid." },401);
 
   const admin = createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
-  const { data: access, error: accessError } = await admin.from("teacher_access").select("user_id").eq("user_id",authData.user.id).maybeSingle();
-  if (accessError || !access) return reply({ error: "Akun ini belum memiliki izin guru. Minta administrator mengaktifkan akses guru." },403);
+  const { data: callerProfile, error: callerProfileError } = await admin.from("profiles").select("role").eq("id",authData.user.id).maybeSingle();
+  if (callerProfileError || !callerProfile || !["teacher","super_admin"].includes(callerProfile.role))
+    return reply({ error: "Akun ini belum memiliki role guru. Minta Super Admin menetapkan role." },403);
 
   let input: any;
   try { input = await req.json(); } catch { return reply({ error: "Format permintaan tidak valid." },400); }
