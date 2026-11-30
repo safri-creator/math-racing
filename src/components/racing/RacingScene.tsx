@@ -32,10 +32,11 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
       actionStarted.current = state.clock.elapsedTime;
     }
     const elapsed = state.clock.elapsedTime - actionStarted.current;
-    const stunt = action.includes("atraksi") && elapsed < 1.25 && !fallen;
-    const turbo = action.includes("turbo") && elapsed < 1.1 && !fallen;
-    const speed = action.includes("kecepatan") && elapsed < 1.1 && !fallen;
-    const targetX = lane * 2.15 + (wrong ? Math.sin(elapsed * 22) * 0.22 : 0);
+    const wrong = action.includes("wrong") && elapsed < 0.9 && !fallen;
+    const stunt = action.includes("atraksi") && elapsed < 1.25 && !fallen && !wrong;
+    const turbo = action.includes("turbo") && elapsed < 1.1 && !fallen && !wrong;
+    const speed = action.includes("kecepatan") && elapsed < 1.1 && !fallen && !wrong;
+    const targetX = (lane - 2) * 2.6 + (wrong ? Math.sin(elapsed * 22) * 0.22 : 0);
     g.position.x = THREE.MathUtils.damp(g.position.x, targetX, 4, delta);
     g.position.z = THREE.MathUtils.damp(g.position.z, targetZ, 2.5, delta);
     g.position.y = THREE.MathUtils.damp(g.position.y, fallen ? 0.16 : stunt ? 0.65 : 0.08 + Math.sin(state.clock.elapsedTime * 11 + lane) * 0.018, 5, delta);
