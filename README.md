@@ -61,7 +61,7 @@ Open http://localhost:3000.
   16. `supabase/v2_login_rate_limit.sql`
   17. `supabase/v2_shuffled_options.sql`
   18. `supabase/v2_internal_table_policy_cleanup.sql`
-  19. `supabase/v2_class_roster_write_policies.sql`
+  19. `supabase/v2_class_roster_write_policies.sql`\n  20. `supabase/v2_strict_mode_auto_disqualify.sql`
 - V2 tables: profiles, schools, classes, class_members, questions, question_options, events, event_questions, competitions, competition_participants, answers, scores, race_sessions, activity_logs, anti_cheat_logs, certificates, certificate_templates, notifications, app_settings, login_attempts and race_question_states.
 - Supabase staging has RLS enabled on all 21 public tables, with no public table left without RLS. Realtime is enabled for events, competitions, participants and notifications.
 - Edge Functions deployed to staging: `login-with-identifier` (JWT verification disabled intentionally because this is the login endpoint; failed attempts are rate-limited) and `manage-students` (JWT required; role and ownership are checked server-side; demo seed actions are staging-only).
@@ -100,11 +100,11 @@ Connect this repository to Vercel and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBL
 - Service role key is server-only.
 - All role decisions must be enforced server-side and by RLS, not by hidden frontend links.
 - Answer correctness must not be exposed to student clients.
-- Focus changes are evidence/indicators, not conclusive proof of cheating.
+- In strict mode, tab/page hiding, focus loss, copy/paste, and required-fullscreen exit automatically disqualify the active rider and revoke the gameplay session. This is limited to signals visible in the current browser; it cannot detect a separate phone/device or guarantee that external AI use is blocked.
 - One active race session per participant is enforced by the V2 schema.
 - Production migrations need backups, staging verification, and policy review.
 
 ## Implementation status
-The repository now includes the Next.js V2 app shell, role-protected teacher/student/admin layouts, the 3D racing arena, teacher live control room, student gameplay, event creation with per-level quotas/timers, question CRUD and Excel/CSV import, scoped leaderboard RPC, server-timed questions, one active race session token, anti-cheat signal logging, XLSX/CSV/PDF reports, PDF certificates with QR verification, username/email login Edge Function, and an initial Super Admin bootstrap script. CI has passed on earlier commits; always check the latest GitHub Actions run after changes.
+The repository now includes the Next.js V2 app shell, role-protected teacher/student/admin layouts, the 3D racing arena (including a fallen-bike state after strict-mode disqualification), teacher live control room, student gameplay, event creation with per-level quotas/timers, question CRUD and Excel/CSV import, scoped leaderboard RPC, server-timed questions, one active race session token, anti-cheat signal logging, XLSX/CSV/PDF reports, PDF certificates with QR verification, username/email login Edge Function, and an initial Super Admin bootstrap script. CI has passed on earlier commits; always check the latest GitHub Actions run after changes.
 
 This does **not** prove production readiness. The V2 SQL files must still be applied and tested on your Supabase staging project; `manage-students` must be deployed as an Edge Function; Vercel variables and secrets must be configured; and the full multi-account classroom flow must pass before production cutover. No real Supabase or Vercel account was accessed from this repository workflow.
