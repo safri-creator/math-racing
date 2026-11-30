@@ -212,3 +212,48 @@ end;
 $$;
 revoke all on function public.get_v2_leaderboard(uuid) from public,anon;
 grant execute on function public.get_v2_leaderboard(uuid) to authenticated;
+
+-- Explicit Data API grants for the V2 tables. RLS remains the row-level
+-- authorization boundary. Do not grant table-wide UPDATE on profiles because
+-- role, school_id and email are administrator-managed.
+grant select,insert,delete on public.profiles to authenticated;
+grant update(username,full_name,class_name,school_name,avatar_url,nis) on public.profiles to authenticated;
+
+grant select,insert,update,delete on
+  public.schools,
+  public.classes,
+  public.class_members,
+  public.questions,
+  public.question_options,
+  public.events,
+  public.event_questions,
+  public.competitions,
+  public.competition_participants,
+  public.answers,
+  public.scores,
+  public.race_sessions,
+  public.activity_logs,
+  public.anti_cheat_logs,
+  public.certificates,
+  public.certificate_templates,
+  public.notifications,
+  public.app_settings
+to authenticated;
+
+-- Realtime publication is required for postgres_changes subscriptions.
+do $$
+declare
+  t text;
+begin
+  if exists(select 1 from pg_publication where pubname='supabase_realtime') then
+    foreach t in array array['events','competitions','competition_participants','notifications'] loop
+      if not exists(
+        select 1 from pg_publication_tables
+        where pubname='supabase_realtime' and schemaname='public' and tablename=t
+      ) then
+        execute format('alter publication supabase_realtime add table public.%I',t);
+      end if;
+    end loop;
+  end if;
+end;
+$$;
