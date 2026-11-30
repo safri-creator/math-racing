@@ -23,6 +23,7 @@ type Participant = {
   status: string;
   tie_break_ms?: number;
   final_rank?: number | null;
+  finished_at?: string | null;
 };
 
 const colors = ["#ff315a", "#21b8ff", "#ffd13b", "#a45cff", "#55ed9a", "#ff8c36", "#3de1d1"];
