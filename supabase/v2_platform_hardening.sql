@@ -65,7 +65,7 @@ declare
 begin
   if v_uid is null then raise exception 'Login diperlukan'; end if;
   select role into v_role from public.profiles where id=v_uid;
-  if v_role not in ('teacher','super_admin') then raise exception 'Hanya guru yang dapat membuat event'; end if;
+  if v_role is null or v_role not in ('teacher','super_admin') then raise exception 'Hanya guru yang dapat membuat event'; end if;
   if v_title='' then raise exception 'Nama event wajib diisi'; end if;
   if v_code !~ '^[A-Z0-9]{4,12}$' then raise exception 'Kode event harus 4–12 karakter huruf/angka'; end if;
   if coalesce(p_duration_minutes,0) not between 1 and 240 then raise exception 'Durasi harus 1–240 menit'; end if;
@@ -119,7 +119,7 @@ declare
 begin
   if v_uid is null then raise exception 'Login siswa diperlukan'; end if;
   select role into v_role from public.profiles where id=v_uid;
-  if v_role<>'student' then raise exception 'Hanya akun siswa yang dapat bergabung'; end if;
+  if v_role is distinct from 'student' then raise exception 'Hanya akun siswa yang dapat bergabung'; end if;
 
   select * into e from public.events where code=upper(trim(p_event_code)) for update;
   if not found then raise exception 'Kode event tidak ditemukan'; end if;
