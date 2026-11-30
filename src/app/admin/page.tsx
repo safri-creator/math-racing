@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { Activity, BookOpen, School, Trophy, Users, ShieldCheck } from "lucide-react";
 
 export default async function AdminHome() {
-  const sb = createClient();
+  const sb = await createClient();
   const { data: { user } } = await sb.auth.getUser();
   if (!user) redirect("/login");
   const { data: profile } = await sb.from("profiles").select("role,full_name").eq("id",user.id).single();
