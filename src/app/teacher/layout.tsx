@@ -5,7 +5,7 @@ import LogoutButton from "@/components/auth/LogoutButton";
 import {Home,Radio,Trophy,BookOpen,Users,Medal,FileSpreadsheet,Settings} from "lucide-react";
 const links=[["/teacher",Home,"Beranda"],["/teacher/live",Radio,"Live Race"],["/teacher/events",Trophy,"Event Balapan"],["/teacher/classes",Users,"Kelas & Sekolah"],["/teacher/questions",BookOpen,"Bank Soal"],["/teacher/students",Users,"Peserta"],["/teacher/results",Medal,"Hasil & Peringkat"],["/teacher/certificates",Medal,"Sertifikat"],["/teacher/reports",FileSpreadsheet,"Laporan Excel/PDF"],["/teacher/settings",Settings,"Pengaturan"]];
 export default async function TeacherLayout({children}:{children:React.ReactNode}) {
- const sb=createClient();const{data:{user}}=await sb.auth.getUser();if(!user)redirect("/login");
+ const sb=await createClient();const{data:{user}}=await sb.auth.getUser();if(!user)redirect("/login");
  const{data:profile}=await sb.from("profiles").select("role").eq("id",user.id).single();
  if(!profile||!["teacher","super_admin"].includes(profile.role))redirect(profile?.role==="student"?"/student":"/login");
  return <div className="min-h-screen md:grid md:grid-cols-[230px_1fr]">
