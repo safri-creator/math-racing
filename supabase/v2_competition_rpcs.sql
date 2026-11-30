@@ -55,6 +55,10 @@ begin
   if not found then raise exception 'Peserta tidak ditemukan'; end if;
   select * into c from public.competitions where id=p.competition_id;
   if not found or c.status<>'active' or p.status<>'playing' then raise exception 'Kompetisi belum aktif'; end if;
+  if c.started_at is null or now()>c.started_at + make_interval(mins => (select duration_minutes from public.events where id=c.event_id)) then
+    update public.competition_participants set status='finished',finished_at=coalesce(finished_at,now()) where id=p.id;
+    return jsonb_build_object('finished',true,'reason','Waktu kompetisi berakhir');
+  end if;
   select count(*) into v_answered from public.answers where participant_id=p.id;
   select q.* into q
   from public.event_questions eq join public.questions q on q.id=eq.question_id
