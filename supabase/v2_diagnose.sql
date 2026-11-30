@@ -10,7 +10,7 @@ from (values
  ('events'),('event_questions'),('competitions'),('competition_participants'),
  ('answers'),('scores'),('race_sessions'),('race_question_states'),('activity_logs'),('anti_cheat_logs'),
  ('certificates'),('certificate_templates'),('notifications'),('app_settings'),
- ('auth_login_attempts')
+ ('login_attempts')
 ) as expected(table_name)
 left join pg_class c on c.oid=to_regclass('public.'||expected.table_name)
 order by expected.table_name;
@@ -19,8 +19,6 @@ select expected.signature,
        case when to_regprocedure(expected.signature) is null then 'MISSING' else 'OK' end as status
 from (values
  ('public.current_app_role()'),
- ('public.current_app_school_id()'),
- ('public.current_app_school_name()'),
  ('public.create_v2_event(text,text,text,text,integer,jsonb,uuid)'),
  ('public.join_v2_competition(text)'),
  ('public.start_v2_competition(uuid)'),
