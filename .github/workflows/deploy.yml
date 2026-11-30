@@ -36,7 +36,10 @@ jobs:
           NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
 
   deploy-vercel-staging:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     needs: validate
     runs-on: ubuntu-latest
     steps:
@@ -74,9 +77,9 @@ jobs:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: team_86UKRBKUi16xTZzQ4aUSseaG
           VERCEL_PROJECT_ID: prj_OLYpUqGkmaYFgzQeHhrnHrAGJPjR
-      - name: Deploy staging preview
+      - name: Deploy staging preview (Vercel Preview target)
         if: steps.credential.outputs.enabled == 'true'
-        run: vercel deploy --prebuilt --target=staging
+        run: vercel deploy --prebuilt
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: team_86UKRBKUi16xTZzQ4aUSseaG
