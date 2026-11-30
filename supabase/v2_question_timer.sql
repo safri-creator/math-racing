@@ -8,6 +8,7 @@ alter table public.competition_participants
 alter table public.answers alter column selected_index drop not null;
 alter table public.answers add column if not exists timed_out boolean not null default false;
 
+
 create or replace function public.get_v2_question(
   p_participant_id uuid,
   p_difficulty text default null
