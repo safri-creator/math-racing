@@ -211,7 +211,7 @@ returns trigger language plpgsql security definer set search_path=public,pg_temp
 as $$
 begin
   insert into public.profiles(id,email,username,full_name,role,class_name,school_name)
-  values(new.id,lower(new.email),nullif(new.raw_user_meta_data->>'username',''),
+  values(new.id,lower(new.email),nullif(lower(trim(new.raw_user_meta_data->>'username')),''),
     coalesce(nullif(trim(new.raw_user_meta_data->>'full_name'),''),split_part(new.email,'@',1)),
     'student',
     nullif(trim(new.raw_user_meta_data->>'class_name'),''),
