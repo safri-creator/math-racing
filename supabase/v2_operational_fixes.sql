@@ -420,6 +420,7 @@ $$;
 revoke all on function public.join_v2_competition(text) from public,anon;
 grant execute on function public.join_v2_competition(text) to authenticated;
 
+drop function if exists public.get_v2_question(uuid);
 drop function if exists public.get_v2_question(uuid,text);
 drop function if exists public.submit_v2_answer(uuid,uuid,smallint,integer);
 
