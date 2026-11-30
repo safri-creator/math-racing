@@ -6,7 +6,7 @@ const read=(path)=>readFile(new URL("../"+path,import.meta.url),"utf8");
 
 test("V2 schema keeps role and score tables behind RLS",async()=>{
  const sql=await read("supabase/v2_core_schema.sql");
- for(const table of ["profiles","schools","classes","class_members","events","competitions","competition_participants","answers","scores","race_sessions","anti_cheat_logs","certificates"])
+ for(const table of ["profiles","schools","classes","class_members","events","competitions","competition_participants","answers","scores","race_sessions","race_question_states","anti_cheat_logs","certificates"])
   assert.match(sql,new RegExp("alter table public\\."+table+" enable row level security","i"),`RLS must be enabled for ${table}`);
 });
 
@@ -60,4 +60,14 @@ test("username login does not expose service-role credentials to browser code",a
  assert.match(edge,/consume_v2_login_attempt/);
  assert.match(login,/login-with-identifier/);
  assert.doesNotMatch(login,/SERVICE_ROLE_KEY/i);
+});
+
+
+test("answer choices are shuffled per participant and the shuffled key stays private",async()=>{
+ const sql=await read("supabase/v2_operational_fixes.sql");
+ assert.match(sql,/create table if not exists public\.race_question_states/i);
+ assert.match(sql,/shuffled_choices jsonb not null/i);
+ assert.match(sql,/correct_shuffled_index smallint not null/i);
+ assert.match(sql,/jsonb_agg\(value order by new_idx\)/i);
+ assert.match(sql,/v_correct:=\(p_selected_index=v_correct_index\)/i);
 });
