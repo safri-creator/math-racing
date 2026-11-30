@@ -97,7 +97,7 @@ test("first Super Admin bootstrap requires the trusted owner email and refuses r
  has(sql,"email_confirmed_at is not null");
  has(sql,"role='super_admin'");
  has(sql,"A Super Admin already exists");
- has(sql,"Never expose a privileged role selector");
+ has(sql,"privileged role selector or this SQL through public registration");
 });
 
 
