@@ -88,3 +88,13 @@ test("strict mode auto-disqualifies browser focus violations and revokes the rac
  has(student,'fallen:p.status==="disqualified"');
  has(scene,"fallen?: boolean");
 });
+
+
+test("first Super Admin bootstrap requires the trusted owner email and refuses re-bootstrap",async()=>{
+ const sql=await read("supabase/v2_bootstrap_first_super_admin.sql");
+ has(sql,"REPLACE-WITH-OWNER-EMAIL");
+ has(sql,"lower(email)=lower(trim(v_admin_email))");
+ has(sql,"role='super_admin'");
+ has(sql,"A Super Admin already exists");
+ has(sql,"never expose a");
+});
