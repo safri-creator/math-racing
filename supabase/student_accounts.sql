@@ -30,6 +30,7 @@ create table if not exists public.student_profiles (
 );
 alter table public.student_profiles enable row level security;
 revoke all on public.student_profiles from anon, authenticated;
+grant all on public.student_profiles to service_role;
 
 create or replace function public.sync_student_profile_from_auth()
 returns trigger
@@ -74,6 +75,7 @@ select distinct teacher_id from public.racing_events where teacher_id is not nul
 on conflict(user_id) do nothing;
 alter table public.teacher_access enable row level security;
 revoke all on public.teacher_access from anon, authenticated;
+grant all on public.teacher_access to service_role;
 
 -- Server-verified teacher role. A public student sign-up cannot grant teacher privileges.
 create or replace function public.is_teacher_account()
