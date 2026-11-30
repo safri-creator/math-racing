@@ -1,6 +1,17 @@
 -- MATH RACING V2 OPERATIONAL FIXES
 -- Apply after v2_platform_hardening.sql. Additive and safe for V2 objects.
 
+-- Private per-attempt shuffled option order and matching answer index.
+create table if not exists public.race_question_states(
+ participant_id uuid primary key references public.competition_participants(id) on delete cascade,
+ question_id uuid not null references public.questions(id) on delete cascade,
+ shuffled_choices jsonb not null check(jsonb_typeof(shuffled_choices)='array' and jsonb_array_length(shuffled_choices)=4),
+ correct_shuffled_index smallint not null check(correct_shuffled_index between 0 and 3),
+ created_at timestamptz not null default now()
+);
+alter table public.race_question_states enable row level security;
+revoke all on public.race_question_states from public,anon,authenticated;
+
 -- Profile owner may edit the school label stored at registration.
 revoke update on public.profiles from authenticated;
 grant update(username,nis,full_name,class_name,school_name,avatar_url) on public.profiles to authenticated;
@@ -450,6 +461,8 @@ declare
   v_inserted integer:=0;
   v_quota integer;
   v_used integer;
+  v_choices jsonb;
+  v_correct smallint;
 begin
   if p_difficulty is not null and p_difficulty not in ('turbo','atraksi','kecepatan') then
     raise exception 'Kategori soal tidak valid';
@@ -476,6 +489,7 @@ begin
       greatest(0,round(extract(epoch from (p.question_deadline_at-p.question_started_at))*1000)::integer),0,true)
     on conflict(participant_id,question_id) do nothing;
     get diagnostics v_inserted = row_count;
+    delete from public.race_question_states where participant_id=p.id;
     update public.competition_participants set
       wrong_count=wrong_count+v_inserted,
       answered_question_count=answered_question_count+v_inserted,
@@ -491,9 +505,20 @@ begin
   if p.current_question_id is not null
      and not exists(select 1 from public.answers where participant_id=p.id and question_id=p.current_question_id) then
     select * into q from public.questions where id=p.current_question_id;
+    select shuffled_choices into v_choices from public.race_question_states where participant_id=p.id and question_id=q.id;
+    if not found then
+      select jsonb_agg(value order by new_idx),max(new_idx) filter(where old_idx=q.correct_index)
+      into v_choices,v_correct
+      from (select value,ordinality-1 as old_idx,row_number() over(order by random())-1 as new_idx
+            from jsonb_array_elements(q.choices) with ordinality) shuffled;
+      insert into public.race_question_states(participant_id,question_id,shuffled_choices,correct_shuffled_index)
+      values(p.id,q.id,v_choices,v_correct)
+      on conflict(participant_id) do update set question_id=excluded.question_id,
+        shuffled_choices=excluded.shuffled_choices,correct_shuffled_index=excluded.correct_shuffled_index,created_at=now();
+    end if;
     return jsonb_build_object(
       'finished',false,'available',true,
-      'question',jsonb_build_object('id',q.id,'prompt',q.prompt,'prompt_image',q.prompt_image,'choices',q.choices,'category',q.category,'difficulty',q.difficulty,'points',q.points),
+      'question',jsonb_build_object('id',q.id,'prompt',q.prompt,'prompt_image',q.prompt_image,'choices',v_choices,'category',q.category,'difficulty',q.difficulty,'points',q.points),
       'time_left_seconds',greatest(0,ceil(extract(epoch from (p.question_deadline_at-v_now)))::integer),
       'question_number',p.answered_question_count+1,
       'total_questions',(select count(*) from public.event_questions where event_id=e.id)
@@ -509,7 +534,7 @@ begin
 
   if p_difficulty is not null then
     v_quota:=coalesce(
-      nullif((e.config->>(p_difficulty||'_quota'))::integer,0),
+      (e.config->>(p_difficulty||'_quota'))::integer,
       (select count(*) from public.event_questions eq join public.questions qx on qx.id=eq.question_id where eq.event_id=e.id and qx.difficulty=p_difficulty)
     );
     select count(*) into v_used
@@ -533,9 +558,18 @@ begin
   end if;
 
   v_seconds:=greatest(10,coalesce(
+    nullif((e.config->>(q.difficulty||'_time_limit_seconds'))::integer,0),
     nullif((e.config->>'question_time_limit_seconds')::integer,0),
     case q.difficulty when 'turbo' then 30 when 'atraksi' then 45 else 60 end
   ));
+  select jsonb_agg(value order by new_idx),max(new_idx) filter(where old_idx=q.correct_index)
+  into v_choices,v_correct
+  from (select value,ordinality-1 as old_idx,row_number() over(order by random())-1 as new_idx
+        from jsonb_array_elements(q.choices) with ordinality) shuffled;
+  insert into public.race_question_states(participant_id,question_id,shuffled_choices,correct_shuffled_index)
+  values(p.id,q.id,v_choices,v_correct)
+  on conflict(participant_id) do update set question_id=excluded.question_id,
+    shuffled_choices=excluded.shuffled_choices,correct_shuffled_index=excluded.correct_shuffled_index,created_at=now();
   update public.competition_participants set
     current_question_id=q.id,question_started_at=v_now,
     question_deadline_at=v_now+make_interval(secs=>v_seconds)
@@ -543,7 +577,7 @@ begin
 
   return jsonb_build_object(
     'finished',false,'available',true,
-    'question',jsonb_build_object('id',q.id,'prompt',q.prompt,'prompt_image',q.prompt_image,'choices',q.choices,'category',q.category,'difficulty',q.difficulty,'points',q.points),
+    'question',jsonb_build_object('id',q.id,'prompt',q.prompt,'prompt_image',q.prompt_image,'choices',v_choices,'category',q.category,'difficulty',q.difficulty,'points',q.points),
     'time_left_seconds',v_seconds,'question_number',v_answered+1,'total_questions',v_total
   );
 end;
@@ -578,11 +612,14 @@ declare
   v_remaining integer;
   v_elapsed integer;
   v_now timestamptz:=clock_timestamp();
+  v_correct_index smallint;
 begin
   if p_selected_index not between 0 and 3 then raise exception 'Pilihan jawaban tidak valid'; end if;
   select * into p from public.competition_participants where id=p_participant_id and student_id=v_uid for update;
   if not found then raise exception 'Peserta tidak ditemukan'; end if;
   perform public.assert_v2_race_session(p.id,p_session_token);
+  select correct_shuffled_index into v_correct_index from public.race_question_states where participant_id=p.id and question_id=p_question_id;
+  if not found then raise exception 'Urutan pilihan soal tidak valid atau sesi telah berakhir'; end if;
   if p.status<>'playing' then raise exception 'Peserta tidak sedang bermain'; end if;
   select * into c from public.competitions where id=p.competition_id for update;
   select * into e from public.events where id=c.event_id;
@@ -600,6 +637,7 @@ begin
       values(c.id,p.id,p.current_question_id,null,false,
         greatest(0,round(extract(epoch from (p.question_deadline_at-p.question_started_at))*1000)::integer),0,true);
     end if;
+    delete from public.race_question_states where participant_id=p.id;
     update public.competition_participants
       set current_question_id=null,question_started_at=null,question_deadline_at=null,
           wrong_count=wrong_count+1,answered_question_count=answered_question_count+1
@@ -624,11 +662,12 @@ begin
   if not found then raise exception 'Soal bukan bagian dari kompetisi ini'; end if;
   if exists(select 1 from public.answers where participant_id=p.id and question_id=q.id) then raise exception 'Jawaban sudah tercatat'; end if;
   select * into eq from public.event_questions where event_id=c.event_id and question_id=q.id;
-  v_correct:=(p_selected_index=q.correct_index);
+  v_correct:=(p_selected_index=v_correct_index);
   v_points:=case when v_correct then coalesce(eq.points,q.points,10) else 0 end;
   v_elapsed:=greatest(0,least(3600000,round(extract(epoch from (v_now-p.question_started_at))*1000)::integer));
   insert into public.answers(competition_id,participant_id,question_id,selected_index,is_correct,elapsed_ms,points_awarded)
   values(c.id,p.id,q.id,p_selected_index,v_correct,v_elapsed,v_points);
+  delete from public.race_question_states where participant_id=p.id;
 
   update public.competition_participants set
       score=score+v_points,
