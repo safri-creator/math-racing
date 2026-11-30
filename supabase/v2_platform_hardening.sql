@@ -19,6 +19,7 @@ using (
     public.current_app_role() = 'teacher'
     and (
       (school_id is not null and school_id = (select p.school_id from public.profiles p where p.id=auth.uid()))
+      or (school_name is not null and school_name = (select p.school_name from public.profiles p where p.id=auth.uid()))
       or exists (
         select 1 from public.class_members cm
         join public.classes cl on cl.id=cm.class_id
