@@ -5,8 +5,8 @@ import { ContactShadows, Environment, Html, PerspectiveCamera } from "@react-thr
 import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 
-type Rider = { id: string; name: string; progress: number; color: string; lane: number };
-function Bike({ color, progress, lane, name }: Rider) {
+type Rider = { id: string; name: string; progress: number; color: string; lane: number; fallen?: boolean };
+function Bike({ color, progress, lane, name, fallen = false }: Rider) {
   const group = useRef<THREE.Group>(null);
   const wheelA = useRef<THREE.Mesh>(null);
   const wheelB = useRef<THREE.Mesh>(null);
@@ -15,10 +15,11 @@ function Bike({ color, progress, lane, name }: Rider) {
     const targetZ = 12 - Math.min(100, Math.max(0, progress)) * 0.23;
     g.position.z = THREE.MathUtils.damp(g.position.z, targetZ, 2.4, delta);
     g.position.x = THREE.MathUtils.damp(g.position.x, lane * 1.45, 3, delta);
-    g.position.y = 0.1 + Math.sin(state.clock.elapsedTime * 8 + lane) * 0.025;
-    g.rotation.z = THREE.MathUtils.damp(g.rotation.z, Math.sin(state.clock.elapsedTime * 2 + lane) * 0.035, 3, delta);
-    if (wheelA.current) wheelA.current.rotation.x -= delta * (4 + progress * .05);
-    if (wheelB.current) wheelB.current.rotation.x -= delta * (4 + progress * .05);
+    g.position.y = fallen ? 0.045 : 0.1 + Math.sin(state.clock.elapsedTime * 8 + lane) * 0.025;
+    const leanTarget = fallen ? (lane < 0 ? -1.2 : 1.2) : Math.sin(state.clock.elapsedTime * 2 + lane) * 0.035;
+    g.rotation.z = THREE.MathUtils.damp(g.rotation.z, leanTarget, fallen ? 5 : 3, delta);
+    if (wheelA.current) wheelA.current.rotation.x -= delta * (fallen ? 0.5 : 4 + progress * .05);
+    if (wheelB.current) wheelB.current.rotation.x -= delta * (fallen ? 0.5 : 4 + progress * .05);
   });
   return <group ref={group} position={[lane * 1.45, 0, 12]}>
     <mesh position={[0,.48,0]} castShadow><capsuleGeometry args={[.2,.85,5,10]}/><meshStandardMaterial color={color} metalness={.65} roughness={.28}/></mesh>
