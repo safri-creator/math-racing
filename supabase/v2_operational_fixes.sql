@@ -178,7 +178,7 @@ begin
 
   if p_difficulty is not null then
     v_quota:=coalesce(
-      nullif((e.config->>(p_difficulty||'_quota'))::integer,0),
+      (e.config->>(p_difficulty||'_quota'))::integer,
       (select count(*) from public.event_questions eq join public.questions qx on qx.id=eq.question_id where eq.event_id=e.id and qx.difficulty=p_difficulty)
     );
     select count(*) into v_used
