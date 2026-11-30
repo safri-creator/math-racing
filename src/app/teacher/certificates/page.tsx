@@ -22,7 +22,8 @@ export default function TeacherCertificates(){
   if(!ids.length){setCerts([]);return;}
   const {data:cs,error:ce2}=await sb.from("certificates").select("id,certificate_no,kind,qr_payload,issued_at,participant_id").in("participant_id",ids).order("issued_at",{ascending:false});
   if(ce2)throw ce2;
-  setCerts((cs||[]).map(x=>({...x,student_name:p?.find(z=>z.id===x.participant_id)?.display_name,event_title:(e||[]).find(z=>z.id===target)?.title,rank:null})));
+  const{data:scores}=await sb.from("scores").select("participant_id,final_rank").in("participant_id",ids);
+  setCerts((cs||[]).map(x=>({...x,student_name:p?.find(z=>z.id===x.participant_id)?.display_name,event_title:(e||[]).find(z=>z.id===target)?.title,rank:scores?.find(z=>z.participant_id===x.participant_id)?.final_rank||null})));
  }
  useEffect(()=>{load().catch(e=>setError(e.message));},[]);
  useEffect(()=>{if(eventId)load().catch(e=>setError(e.message));},[eventId]);
