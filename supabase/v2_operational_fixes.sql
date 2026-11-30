@@ -3,7 +3,8 @@
 
 -- Profile owner may edit the school label stored at registration.
 revoke update on public.profiles from authenticated;
-grant update(username,full_name,class_name,school_name,avatar_url) on public.profiles to authenticated;
+grant update(username,nis,full_name,class_name,school_name,avatar_url) on public.profiles to authenticated;
+create unique index if not exists profiles_student_nis_unique_idx on public.profiles(nis) where nis is not null and role='student';
 
 
 drop policy if exists "profile scoped read" on public.profiles;
