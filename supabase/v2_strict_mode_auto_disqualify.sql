@@ -68,6 +68,7 @@ begin
   -- In strict mode, leaving the active tab, hiding the page, copying/pasting,
   -- or leaving required fullscreen automatically disqualifies the active rider.
   v_disqualify:=v_strict
+    and c.status='active'
     and p.status='playing'
     and (
       p_event_type<>'fullscreen_exit'
