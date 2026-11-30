@@ -65,9 +65,10 @@ supabase login
 supabase link --project-ref YOUR_PROJECT_REF
 supabase secrets set SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY
 supabase functions deploy manage-students
+supabase functions deploy login-with-identifier
 ```
 
-Never place the service-role key in `.env` variables prefixed with `NEXT_PUBLIC_`, in frontend code, or in GitHub source.
+On staging only, optionally set `MATH_RACING_DEMO_MODE=true` to enable the five demo accounts button. Keep it unset in production. Never place the service-role key in `.env` variables prefixed with `NEXT_PUBLIC_`, in frontend code, or in GitHub source.
 
 ## Deployment
 Connect this repository to Vercel and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_APP_URL` in the Vercel project. For GitHub Actions Vercel deployment, add repository variable `VERCEL_DEPLOY_ENABLED=true`, variables `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`, and secret `VERCEL_TOKEN`. The workflow first runs TypeScript and production build; the Vercel job runs only when enabled. Vercel builds the Next.js App Router project from the repository root.
@@ -81,6 +82,6 @@ Connect this repository to Vercel and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBL
 - Production migrations need backups, staging verification, and policy review.
 
 ## Implementation status
-The repository now includes the Next.js V2 app shell, role-protected teacher/student/admin layouts, the 3D racing arena, teacher live control room, student gameplay, event creation, question CRUD and Excel/CSV import, scoped leaderboard RPC, server-timed questions, one active race session token, anti-cheat signal logging, XLSX/CSV/PDF reports, PDF certificates with QR verification, and an initial Super Admin bootstrap script. CI has passed on earlier commits; always check the latest GitHub Actions run after changes.
+The repository now includes the Next.js V2 app shell, role-protected teacher/student/admin layouts, the 3D racing arena, teacher live control room, student gameplay, event creation with per-level quotas/timers, question CRUD and Excel/CSV import, scoped leaderboard RPC, server-timed questions, one active race session token, anti-cheat signal logging, XLSX/CSV/PDF reports, PDF certificates with QR verification, username/email login Edge Function, and an initial Super Admin bootstrap script. CI has passed on earlier commits; always check the latest GitHub Actions run after changes.
 
 This does **not** prove production readiness. The V2 SQL files must still be applied and tested on your Supabase staging project; `manage-students` must be deployed as an Edge Function; Vercel variables and secrets must be configured; and the full multi-account classroom flow must pass before production cutover. No real Supabase or Vercel account was accessed from this repository workflow.
