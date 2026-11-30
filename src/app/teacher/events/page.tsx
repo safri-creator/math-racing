@@ -6,11 +6,23 @@ import{NeonButton}from"@/components/ui/NeonButton";
 
 const initial={title:"Math Racing Challenge",description:"",class_name:"",class_id:"",duration:15,turbo_quota:5,atraksi_quota:5,kecepatan_quota:5,turbo_time:30,atraksi_time:45,kecepatan_time:60,strict_mode:true,require_fullscreen:true};
 export default function EventsPage(){
- const[events,setEvents]=useState<any[]>([]),[classes,setClasses]=useState<any[]>([]),[form,setForm]=useState(initial),[error,setError]=useState(""),[busy,setBusy]=useState(false),[notice,setNotice]=useState("");
+ const[events,setEvents]=useState<any[]>([]),[classes,setClasses]=useState<any[]>([]),[form,setForm]=useState(initial),[error,setError]=useState(""),[busy,setBusy]=useState(false),[demoBusy,setDemoBusy]=useState(false),[notice,setNotice]=useState("");
  async function load(){const sb=createClient();const{data:{user}}=await sb.auth.getUser();if(!user)return;const[{data,error},{data:classRows,error:classError}]=await Promise.all([sb.from("events").select("id,title,code,status,class_name,duration_minutes,question_count,created_at").eq("teacher_id",user.id).order("created_at",{ascending:false}),sb.from("classes").select("id,name,grade_level").eq("homeroom_teacher_id",user.id).order("name")]);if(error)throw error;if(classError)throw classError;setEvents(data||[]);setClasses(classRows||[]);}
  useEffect(()=>{load().catch(e=>setError(e.message));},[]);
+ async function createDemo(){
+  setDemoBusy(true);setError("");setNotice("");
+  try{
+   const sb=createClient();
+   const{data,error}=await sb.functions.invoke("manage-students",{body:{action:"seed_demo_competition"}});
+   if(error)throw error;
+   if(data?.error)throw new Error(data.error);
+   setNotice(`Event demo berhasil dibuat. Kode: ${data.code} · ${data.created_questions} soal · Kelas Uji`);
+   await load();
+  }catch(e){setError(e instanceof Error?e.message:"Gagal membuat event demo.");}
+  finally{setDemoBusy(false);}
+ }
  async function create(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");setNotice("");try{const sb=createClient();const{data:{user}}=await sb.auth.getUser();if(!user)throw new Error("Sesi guru berakhir.");const alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";const bytes=crypto.getRandomValues(new Uint8Array(6));const code=Array.from(bytes,b=>alphabet[b%alphabet.length]).join("");const config={game_mode:"strategy",turbo_quota:form.turbo_quota,atraksi_quota:form.atraksi_quota,kecepatan_quota:form.kecepatan_quota,turbo_time_limit_seconds:form.turbo_time,atraksi_time_limit_seconds:form.atraksi_time,kecepatan_time_limit_seconds:form.kecepatan_time,strict_mode:form.strict_mode,require_fullscreen:form.require_fullscreen};const{data,error}=await sb.rpc("create_v2_event",{p_title:form.title.trim(),p_code:code,p_description:form.description.trim()||null,p_class_name:form.class_name.trim()||null,p_duration_minutes:form.duration,p_config:config,p_class_id:form.class_id||null});if(error)throw error;if(!data?.event?.id||!data?.competition?.id)throw new Error("Event atau kompetisi belum terbentuk.");setNotice("Event berhasil dibuat. Kode peserta: "+code);setForm(initial);await load();}catch(e){setError(e instanceof Error?e.message:"Gagal membuat event.");}finally{setBusy(false);}}
- return <div className="space-y-5"><div><p className="stat-label">RACE MANAGEMENT</p><h1 className="font-racing text-2xl">EVENT BALAPAN</h1></div>
+ return <div className="space-y-5"><div className="flex flex-wrap items-end justify-between gap-3"><div><p className="stat-label">RACE MANAGEMENT</p><h1 className="font-racing text-2xl">EVENT BALAPAN</h1></div>{process.env.NEXT_PUBLIC_SUPABASE_URL?.includes("tipwlnnvijrkffehxrma")&&<NeonButton type="button" tone="purple" disabled={demoBusy} onClick={createDemo}>{demoBusy?"MENYIAPKAN DEMO…":"BUAT EVENT DEMO + 20 SOAL"}</NeonButton>}</div>
  <form onSubmit={create} className="glass grid gap-4 p-5 md:grid-cols-4"><h2 className="panel-title md:col-span-4">BUAT KOMPETISI BARU</h2>
  <label className="text-sm md:col-span-2">Nama event<input className="input-neon mt-1" required maxLength={120} value={form.title} onChange={e=>setForm({...form,title:e.target.value})}/></label><label className="text-sm">Kelas khusus (opsional)<select className="input-neon mt-1" value={form.class_id} onChange={e=>setForm({...form,class_id:e.target.value})}><option value="">Terbuka untuk semua kelas</option>{classes.map(c=><option key={c.id} value={c.id}>{c.name} {c.grade_level||""}</option>)}</select></label><label className="text-sm">Durasi race (menit)<input className="input-neon mt-1" type="number" min={1} max={240} required value={form.duration} onChange={e=>setForm({...form,duration:Number(e.target.value)})}/></label>
  <label className="text-sm md:col-span-4">Deskripsi<textarea className="input-neon mt-1" value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/></label>
