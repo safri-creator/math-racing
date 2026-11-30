@@ -245,6 +245,10 @@ drop policy if exists "profile self read" on public.profiles;
 create policy "profile self read" on public.profiles for select to authenticated using(id=auth.uid() or public.current_app_role() in ('teacher','super_admin'));
 drop policy if exists "profile self update" on public.profiles;
 create policy "profile self update" on public.profiles for update to authenticated using(id=auth.uid()) with check(id=auth.uid());
+-- Profile owners may edit personal fields only. Role, email, and school assignment
+-- remain administrator-managed and cannot be escalated through the browser.
+revoke update on public.profiles from authenticated;
+grant update(username,full_name,class_name,avatar_url) on public.profiles to authenticated;
 drop policy if exists "teacher events owner" on public.events;
 create policy "teacher events owner" on public.events for all to authenticated using(teacher_id=auth.uid() or public.current_app_role()='super_admin') with check(teacher_id=auth.uid() or public.current_app_role()='super_admin');
 drop policy if exists "event participants own and teacher" on public.competition_participants;
