@@ -394,6 +394,9 @@ begin
  select * into e from public.events where code=upper(trim(p_event_code)) for update;
  if not found then raise exception 'Kode event tidak ditemukan'; end if;
  if e.status not in ('waiting','scheduled','active') then raise exception 'Event tidak menerima peserta'; end if;
+ if e.class_id is not null and not exists(select 1 from public.class_members cm where cm.class_id=e.class_id and cm.student_id=v_uid) then
+   raise exception 'Akun siswa belum terdaftar pada kelas event ini';
+ end if;
  select * into c from public.competitions where event_id=e.id and status in ('waiting','active','paused') order by created_at desc limit 1 for update;
  if not found then insert into public.competitions(event_id,title,status) values(e.id,e.title,'waiting') returning * into c; end if;
  select * into p from public.competition_participants where competition_id=c.id and student_id=v_uid for update;
