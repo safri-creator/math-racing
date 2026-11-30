@@ -69,3 +69,59 @@
 .mr-game-head{grid-template-columns:minmax(160px,1fr) auto repeat(4,minmax(76px,125px))}
 @media(max-width:760px){.mr-game-head{grid-template-columns:minmax(100px,1fr) auto repeat(3,minmax(48px,.52fr))}.mr-fullscreen-toggle{font-size:7px;padding:6px 5px}}
 @media(max-width:420px){.mr-game-head{grid-template-columns:minmax(84px,1fr) auto repeat(3,minmax(42px,.45fr))}.mr-fullscreen-toggle{font-size:6px;padding:5px 3px}}
+
+
+/* Five-lane field: five columns, two staggered rows (up to ten visible riders). */
+.racer-tag{display:flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid #80dfff;background:linear-gradient(135deg,#07152df2,#102e53ee);border-radius:8px;color:#fff;font:900 10px Orbitron;white-space:nowrap;box-shadow:0 0 18px #159dff77;transform:translateY(-3px)}
+.racer-tag>b{display:grid;place-items:center;min-width:19px;height:19px;border-radius:5px;background:#ffbf38;color:#10172a;font-size:10px}
+.racer-tag small{font:700 8px Rajdhani;color:#9eeaff}
+.mr-theater-toggle{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 13px;border:1px solid #58caff;border-radius:9px;background:linear-gradient(135deg,#124d88,#4b2392);color:#fff;font:900 10px Orbitron;white-space:nowrap;box-shadow:0 0 16px #168dff44}
+.mr-theater-toggle:hover{filter:brightness(1.18)}
+.mr-teacher-arena{position:relative}
+.mr-broadcast-overlay{position:absolute;z-index:9;inset:12px 12px auto;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;pointer-events:none}
+.mr-broadcast-live{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #ff5679;border-radius:8px;background:#170b1de8;color:#fff;font:900 11px Orbitron;letter-spacing:1px;box-shadow:0 0 22px #ff235555}
+.mr-broadcast-live i{width:8px;height:8px;border-radius:50%;background:#ff355d;box-shadow:0 0 12px #ff355d;animation:mr-live-pulse 1s infinite}
+@keyframes mr-live-pulse{50%{opacity:.35;transform:scale(.8)}}
+.mr-broadcast-leaders{width:min(260px,34%);padding:8px;border:1px solid #4e9ddd88;border-radius:10px;background:#061226d9;backdrop-filter:blur(8px)}
+.mr-broadcast-leaders>div{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:7px;align-items:center;padding:5px 3px;border-bottom:1px solid #31517b88;color:#eaf5ff;font:700 11px Rajdhani}
+.mr-broadcast-leaders>div:last-child{border-bottom:0}
+.mr-broadcast-leaders b{color:#ffca45;font:900 12px Orbitron}
+.mr-broadcast-leaders strong{color:#5de6ff;font:900 9px Orbitron}
+.mr-live-theater{position:fixed!important;inset:0!important;z-index:99999!important;width:100vw!important;height:100dvh!important;overflow:hidden!important;margin:0!important;padding:10px!important;border:0!important;border-radius:0!important;background:#030713!important;display:flex;flex-direction:column;gap:0!important}
+.mr-live-theater .mr-live-head{position:absolute;z-index:20;top:0;left:0;right:0;padding:9px 16px;border:0;border-bottom:1px solid #478bd477;border-radius:0;background:linear-gradient(90deg,#030917f5,#10284be8,#030917f5);backdrop-filter:blur(12px)}
+.mr-live-theater .mr-live-head h1{font-size:clamp(15px,2vw,25px)}
+.mr-live-theater .mr-live-head .mr-kicker{font-size:8px}
+.mr-live-theater .mr-live-head .mr-live-logo{width:34px;height:34px;font-size:18px}
+.mr-live-theater .mr-meta{display:none}
+.mr-live-theater .mr-stat-strip,.mr-live-theater>.mr-error{display:none}
+.mr-live-theater .mr-teacher-grid{display:block!important;width:100%;height:100%;min-height:0;padding-top:54px}
+.mr-live-theater .mr-teacher-grid>div>article:not(:first-child),.mr-live-theater .mr-teacher-grid>aside{display:none!important}
+.mr-live-theater .mr-teacher-grid>div{height:100%;min-height:0}
+.mr-live-theater .mr-teacher-grid>div>article:first-child{height:100%;display:flex;flex-direction:column;padding:8px 12px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.mr-live-theater .mr-teacher-grid>div>article:first-child>.mr-section-head{display:none}
+.mr-live-theater .mr-teacher-arena{flex:1;min-height:0;height:100%;border:1px solid #326eac;border-radius:14px;overflow:hidden;box-shadow:0 0 50px #147dff22}
+.mr-live-theater .mr-teacher-arena .racing-canvas{height:100%;min-height:0}
+.mr-live-theater .mr-arena-foot{display:none}
+.mr-live-theater .mr-broadcast-overlay{inset:14px 16px auto}
+.mr-live-theater .mr-broadcast-leaders{width:230px}
+@media(max-width:760px){
+ .mr-theater-toggle{font-size:8px;padding:7px 8px}
+ .mr-broadcast-overlay{inset:7px 7px auto;gap:6px}
+ .mr-broadcast-live{font-size:8px;padding:6px 7px}
+ .mr-broadcast-leaders{width:48%;padding:5px}
+ .mr-broadcast-leaders>div{font-size:9px;gap:4px;padding:3px 1px}
+ .mr-broadcast-leaders strong{font-size:8px}
+ .mr-live-theater{padding:0!important}
+ .mr-live-theater .mr-live-head{padding:6px 8px}
+ .mr-live-theater .mr-live-head .mr-live-logo{display:none}
+ .mr-live-theater .mr-live-head h1{font-size:12px}
+ .mr-live-theater .mr-live-head .mr-kicker{display:none}
+ .mr-live-theater .mr-live-head>div:first-child{gap:5px}
+ .mr-live-theater .mr-live-head>div:last-child{gap:5px}
+ .mr-live-theater .mr-live-pill{font-size:8px;padding:4px 7px}
+ .mr-live-theater .mr-theater-toggle{font-size:7px;padding:5px 7px}
+ .mr-live-theater .mr-teacher-grid{padding-top:43px}
+ .mr-live-theater .mr-teacher-grid>div>article:first-child{padding:4px}
+ .racer-tag{font-size:8px;padding:3px 5px}
+ .racer-tag small{display:none}
+}
