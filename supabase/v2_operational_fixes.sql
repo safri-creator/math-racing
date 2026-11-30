@@ -5,6 +5,25 @@
 revoke update on public.profiles from authenticated;
 grant update(username,full_name,class_name,school_name,avatar_url) on public.profiles to authenticated;
 
+
+drop policy if exists "profile scoped read" on public.profiles;
+create policy "profile scoped read" on public.profiles
+for select to authenticated
+using (
+ id=auth.uid()
+ or public.current_app_role()='super_admin'
+ or (
+   public.current_app_role()='teacher'
+   and (
+     created_by=auth.uid()
+     or (school_id is not null and school_id=(select p.school_id from public.profiles p where p.id=auth.uid()))
+     or (school_name is not null and school_name=(select p.school_name from public.profiles p where p.id=auth.uid()))
+     or exists(select 1 from public.class_members cm join public.classes cl on cl.id=cm.class_id
+               where cm.student_id=profiles.id and cl.homeroom_teacher_id=auth.uid())
+   )
+ )
+);
+
 -- Teachers can maintain membership only for their own classes.
 drop policy if exists "class members teacher insert" on public.class_members;
 create policy "class members teacher insert" on public.class_members
