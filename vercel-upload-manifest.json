@@ -238,5 +238,45 @@
     "file": "src/lib/supabase/client.ts",
     "sha": "95ba3ff4d081342b4172263760fa3f98e3b7b4bf",
     "size": 349
+  },
+  {
+    "file": "src/lib/supabase/server.ts",
+    "sha": "e3a5c8be71949de08e792cdf35c23898f5f28868",
+    "size": 816
+  },
+  {
+    "file": "src/lib/supabase/middleware.ts",
+    "sha": "b1ba5e60871f9d5313158296718d079f2bbb242a",
+    "size": 918
+  },
+  {
+    "file": "src/types/database.ts",
+    "sha": "94c728c9d42b874466fd23c055b1a586d760ebeb",
+    "size": 969
+  },
+  {
+    "file": "src/app/verify/[token]/page.tsx",
+    "sha": "4a5368d51de1f7b7358e5e39b0b3eb96c5ae6f5d",
+    "size": 2178
+  },
+  {
+    "file": "src/assets/.gitkeep",
+    "sha": "1404b8d40492eb419c11e5393f29b471412b2ca0",
+    "size": 27
+  },
+  {
+    "file": "README.md",
+    "sha": "d2690d98a84b6adf488e6f633021d2cb53f339c3",
+    "size": 7315
+  },
+  {
+    "file": ".gitignore",
+    "sha": "f04e7621b76552f6a1dbf7e1c9df311ae10a01db",
+    "size": 71
+  },
+  {
+    "file": "vercel-upload-manifest.json",
+    "sha": "805d72cbaf48e4ce8fe780bcaef61bb224499d25",
+    "size": 5980
   }
 ]
