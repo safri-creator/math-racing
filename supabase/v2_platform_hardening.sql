@@ -122,11 +122,12 @@ begin
     values(e.id,e.title,'waiting') returning * into c;
   end if;
 
-  if c.status='paused' then raise exception 'Kompetisi sedang dijeda. Tunggu guru melanjutkan.'; end if;
-  if c.status='finished' or c.status='cancelled' then raise exception 'Kompetisi telah ditutup'; end if;
+  if c.status in ('finished','cancelled') then raise exception 'Kompetisi telah ditutup'; end if;
 
   select * into p from public.competition_participants
   where competition_id=c.id and student_id=v_uid for update;
+
+  if c.status='paused' and not found then raise exception 'Kompetisi sedang dijeda dan tidak menerima peserta baru'; end if;
 
   if not found then
     insert into public.competition_participants(competition_id,student_id,display_name,status)
