@@ -94,6 +94,7 @@ test("first Super Admin bootstrap requires the trusted owner email and refuses r
  const sql=await read("supabase/v2_bootstrap_first_super_admin.sql");
  has(sql,"REPLACE-WITH-OWNER-EMAIL");
  has(sql,"lower(email)=lower(trim(v_admin_email))");
+ has(sql,"email_confirmed_at is not null");
  has(sql,"role='super_admin'");
  has(sql,"A Super Admin already exists");
  has(sql,"never expose a");
