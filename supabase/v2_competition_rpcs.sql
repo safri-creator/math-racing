@@ -248,3 +248,25 @@ end;
 $$;
 revoke all on function public.lock_v2_results(uuid) from public,anon;
 grant execute on function public.lock_v2_results(uuid) to authenticated;
+
+-- V2 leaderboard view hides disqualified participants by default.
+create or replace view public.v2_competition_leaderboard
+with (security_invoker=true)
+as
+select
+  cp.competition_id,
+  cp.id as participant_id,
+  cp.student_id,
+  cp.display_name,
+  cp.score,
+  cp.correct_count,
+  cp.wrong_count,
+  cp.progress,
+  cp.status,
+  s.final_rank,
+  s.locked_at
+from public.competition_participants cp
+left join public.scores s on s.participant_id=cp.id
+where cp.status<>'disqualified';
+
+grant select on public.v2_competition_leaderboard to authenticated;
