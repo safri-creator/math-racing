@@ -16,6 +16,7 @@ export default function LoginPage(){
     if(!data?.access_token||!data?.refresh_token)throw new Error("Login server tidak mengembalikan sesi.");
     const {data:sessionData,error:sessionError}=await sb.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
     if(sessionError)throw sessionError;
+    if(!sessionData.user)throw new Error("Sesi login tidak ditemukan.");
     const { data: profile, error: profileError } = await sb.from("profiles").select("role").eq("id",sessionData.user.id).single();
     if(profileError || !isUserRole(profile?.role)){await sb.auth.signOut();throw new Error("Role akun belum diatur oleh administrator.");}
     router.replace(roleHome(profile.role));router.refresh();
