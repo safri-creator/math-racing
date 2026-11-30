@@ -48,6 +48,14 @@ const signIn = async () => {
     return;
   }
 
+  const { data: teacherAllowed, error: roleError } = await supabase.rpc('is_teacher_account');
+  if (roleError || teacherAllowed !== true) {
+    await supabase.auth.signOut();
+    setBusy(false);
+    msg('Akun ini belum memiliki hak akses guru. Gunakan Login Siswa atau minta administrator mengaktifkan akses guru.');
+    return;
+  }
+
   setTeacher(data.user);
 
   const { data: eventData, error: eventError } = await supabase
