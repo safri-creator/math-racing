@@ -168,3 +168,83 @@ end;
 $$;
 revoke all on function public.start_v2_competition(uuid) from public,anon;
 grant execute on function public.start_v2_competition(uuid) to authenticated;
+
+-- Pause/resume and safely finish a V2 competition.
+create or replace function public.control_v2_competition(p_competition_id uuid,p_action text)
+returns jsonb
+language plpgsql
+security definer
+set search_path=public,auth,pg_temp
+as $$
+declare c public.competitions;e public.events;v_uid uuid:=auth.uid();
+begin
+ select * into c from public.competitions where id=p_competition_id for update;
+ if not found then raise exception 'Kompetisi tidak ditemukan'; end if;
+ select * into e from public.events where id=c.event_id;
+ if e.teacher_id<>v_uid and not exists(select 1 from public.profiles where id=v_uid and role='super_admin') then raise exception 'Tidak memiliki akses'; end if;
+ if p_action='pause' and c.status='active' then
+   update public.competitions set status='paused' where id=c.id returning * into c;
+ elsif p_action='resume' and c.status='paused' then
+   update public.competitions set status='active' where id=c.id returning * into c;
+ elsif p_action='finish' and c.status in ('active','paused','waiting') then
+   update public.competitions set status='finished',finished_at=now() where id=c.id returning * into c;
+   update public.competition_participants set status=case when status='disqualified' then status else 'finished' end,finished_at=coalesce(finished_at,now()) where competition_id=c.id and status in ('playing','waiting','disconnected');
+   update public.events set status='finished',ends_at=now() where id=e.id;
+ else raise exception 'Perubahan status tidak diizinkan'; end if;
+ return jsonb_build_object('competition_id',c.id,'status',c.status);
+end;
+$$;
+revoke all on function public.control_v2_competition(uuid,text) from public,anon;
+grant execute on function public.control_v2_competition(uuid,text) to authenticated;
+
+create or replace function public.review_v2_participant(p_participant_id uuid,p_action text,p_reason text default null)
+returns jsonb
+language plpgsql
+security definer
+set search_path=public,auth,pg_temp
+as $$
+declare p public.competition_participants;c public.competitions;e public.events;v_uid uuid:=auth.uid();
+begin
+ select * into p from public.competition_participants where id=p_participant_id for update;
+ if not found then raise exception 'Peserta tidak ditemukan'; end if;
+ select * into c from public.competitions where id=p.competition_id;
+ select * into e from public.events where id=c.event_id;
+ if e.teacher_id<>v_uid and not exists(select 1 from public.profiles where id=v_uid and role='super_admin') then raise exception 'Tidak memiliki akses'; end if;
+ if p_action='disqualify' and p.status in ('playing','waiting','disconnected') then
+   update public.competition_participants set status='disqualified' where id=p.id returning * into p;
+ elsif p_action='restore' and p.status='disqualified' then
+   update public.competition_participants set status='playing' where id=p.id returning * into p;
+ else raise exception 'Tindakan peserta tidak diizinkan'; end if;
+ insert into public.anti_cheat_logs(competition_id,participant_id,event_type,severity,details,reviewed_by,reviewed_at)
+ values(c.id,p.id,'teacher_'||p_action,'warning',jsonb_build_object('reason',coalesce(p_reason,'')),v_uid,now());
+ return jsonb_build_object('participant_id',p.id,'status',p.status);
+end;
+$$;
+revoke all on function public.review_v2_participant(uuid,text,text) from public,anon;
+grant execute on function public.review_v2_participant(uuid,text,text) to authenticated;
+
+-- Lock final ranking after the teacher certifies the competition result.
+create or replace function public.lock_v2_results(p_competition_id uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path=public,auth,pg_temp
+as $$
+declare c public.competitions;e public.events;v_uid uuid:=auth.uid();v_rank integer:=0;r record;
+begin
+ select * into c from public.competitions where id=p_competition_id for update;
+ if not found or c.status<>'finished' then raise exception 'Kompetisi harus selesai sebelum hasil dikunci'; end if;
+ select * into e from public.events where id=c.event_id;
+ if e.teacher_id<>v_uid and not exists(select 1 from public.profiles where id=v_uid and role='super_admin') then raise exception 'Tidak memiliki akses'; end if;
+ for r in select id,score,correct_count from public.competition_participants where competition_id=c.id and status<>'disqualified' order by score desc,correct_count desc,finished_at asc nulls last,joined_at asc loop
+   v_rank:=v_rank+1;
+   insert into public.scores(competition_id,participant_id,total_points,tie_break_ms,final_rank,locked_at)
+   values(c.id,r.id,r.score,0,v_rank,now())
+   on conflict(participant_id) do update set total_points=excluded.total_points,final_rank=excluded.final_rank,locked_at=now();
+ end loop;
+ update public.competitions set result_locked_at=now() where id=c.id;
+ return jsonb_build_object('competition_id',c.id,'locked',true,'participants_ranked',v_rank);
+end;
+$$;
+revoke all on function public.lock_v2_results(uuid) from public,anon;
+grant execute on function public.lock_v2_results(uuid) to authenticated;
