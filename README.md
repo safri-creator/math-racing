@@ -28,12 +28,26 @@ Create a Supabase project, then run the SQL files in this exact order in SQL Edi
 2. `supabase/anti_cheat.sql` — participant session tokens and violation reporting.
 3. `supabase/locked_exam.sql` — sequential server-timed questions and teacher recovery.
 4. `supabase/strategy_mode.sql` — Strategy Mode settings, quotas, server-timed category questions, teacher start, student event info, and teacher question review RPCs.
+5. `supabase/student_accounts.sql` — email-based student accounts, account-linked race identities, profile sync, and authenticated `join_race(p_code)`.
 
 Do not run the base schema repeatedly on a populated production database unless you have reviewed the migration effects. Back up the database before applying changes to an existing live project.
 
 Enable the `race_players` table in the `supabase_realtime` publication if the teacher dashboard should receive database change events. The dashboard also refreshes periodically as a fallback.
 
 Create the teacher account in Supabase Authentication. Keep public teacher sign-up disabled for production and ensure teacher data access is protected by RLS and teacher ownership checks.
+
+## Student accounts and teacher provisioning
+
+- Students register once with name, email, password, class, and school, then sign in with email/password before entering a race code.
+- The account email/user ID is the participant identity. A returning student is reconnected to the existing event participant row; progress and answers are retained.
+- Teachers can create individual/bulk student accounts from the app. Bulk format: `name | email | class | school`, one student per line.
+- Five test accounts can be provisioned from the teacher account-management screen. Their generated passwords are shown once; save them securely and change them after testing.
+- The teacher provisioning endpoint is `supabase/functions/manage-students/index.ts`. Deploy it with the Supabase CLI:
+  `supabase functions deploy manage-students`.
+- The Edge Function uses Supabase's server-side `SUPABASE_SERVICE_ROLE_KEY` environment secret. Never add that key to GitHub Pages, frontend code, or any `VITE_*` variable.
+- The migration automatically grants account-provisioning access to users who already own an event. If the teacher has no event yet, an administrator must grant access in SQL:
+  `insert into public.teacher_access(user_id) values ('TEACHER_AUTH_USER_UUID') on conflict do nothing;`
+- For self-registration, Supabase Auth email confirmation may be enabled. If enabled, students must verify their email before logging in. Test accounts created by the teacher are pre-confirmed and do not require mailbox access.
 
 ## Local development
 
