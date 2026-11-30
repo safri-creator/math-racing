@@ -5,6 +5,8 @@ alter table public.competition_participants
   add column if not exists question_started_at timestamptz,
   add column if not exists question_deadline_at timestamptz,
   add column if not exists answered_question_count integer not null default 0;
+alter table public.answers alter column selected_index drop not null;
+alter table public.answers add column if not exists timed_out boolean not null default false;
 
 create or replace function public.get_v2_question(
   p_participant_id uuid,
@@ -133,8 +135,26 @@ begin
     raise exception 'Soal ini bukan soal aktif untuk peserta';
   end if;
   if v_now>p.question_deadline_at then
-    update public.competition_participants set current_question_id=null,question_started_at=null,question_deadline_at=null,wrong_count=wrong_count+1,answered_question_count=answered_question_count+1 where id=p.id returning * into p;
-    return jsonb_build_object('correct',false,'timed_out',true,'message','Waktu menjawab habis');
+    if not exists(select 1 from public.answers where participant_id=p.id and question_id=p.current_question_id) then
+      insert into public.answers(competition_id,participant_id,question_id,selected_index,is_correct,elapsed_ms,points_awarded,timed_out)
+      values(c.id,p.id,p.current_question_id,null,false,
+        greatest(0,round(extract(epoch from (p.question_deadline_at-p.question_started_at))*1000)::integer),0,true);
+    end if;
+    update public.competition_participants
+      set current_question_id=null,question_started_at=null,question_deadline_at=null,
+          wrong_count=wrong_count+1,answered_question_count=answered_question_count+1
+      where id=p.id returning * into p;
+    select count(*) into v_total from public.event_questions where event_id=c.event_id;
+    select count(*) into v_answered from public.answers where participant_id=p.id;
+    v_remaining:=greatest(0,v_total-v_answered);
+    update public.competition_participants
+      set progress=case when v_total=0 then 0 else round(100.0*v_answered/v_total,2) end,
+          status=case when v_remaining=0 then 'finished' else status end,
+          finished_at=case when v_remaining=0 then v_now else finished_at end
+      where id=p.id returning * into p;
+    return jsonb_build_object('correct',false,'timed_out',true,'score',p.score,
+      'correct_count',p.correct_count,'wrong_count',p.wrong_count,'progress',p.progress,
+      'finished',p.status='finished','remaining',v_remaining,'message','Waktu menjawab habis');
   end if;
 
   select question_row.* into q
