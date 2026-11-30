@@ -150,11 +150,6 @@
     "size": 2495
   },
   {
-    "file": "src/app/student/race/[eventId]/page.tsx",
-    "sha": "795ae2deb7035a13cc58017369dc2fb6435ec023",
-    "size": 13149
-  },
-  {
     "file": "src/components/racing/RacingScene.tsx",
     "sha": "7ea903fc8f89679ba34721ac693bf7c7e6ee142a",
     "size": 4883
@@ -278,5 +273,10 @@
     "file": "vercel-upload-manifest.json",
     "sha": "805d72cbaf48e4ce8fe780bcaef61bb224499d25",
     "size": 5980
+  },
+  {
+    "file": "src/app/student/race/[eventId]/page.tsx",
+    "sha": "3d075780b84dc17cb6f9dca36fb589c7c7bb03f8",
+    "size": 13152
   }
 ]
