@@ -350,8 +350,8 @@ begin
     if v_difficulty not in ('turbo','atraksi','kecepatan') then raise exception 'Tingkat soal tidak valid: %',v_difficulty; end if;
     if jsonb_typeof(v_choices)<>'array' or jsonb_array_length(v_choices)<>4 then raise exception 'Setiap soal harus memiliki tepat empat pilihan'; end if;
     if v_correct not between 0 and 3 then raise exception 'correct_index harus 0 sampai 3'; end if;
-    insert into public.questions(owner_id,category,difficulty,prompt,choices,correct_index,explanation,points)
-    values(v_uid,v_category,v_difficulty,v_prompt,v_choices,v_correct,nullif(trim(item->>'explanation'),''),greatest(0,v_points))
+    insert into public.questions(owner_id,category,difficulty,prompt,prompt_image,choices,correct_index,explanation,points)
+    values(v_uid,v_category,v_difficulty,v_prompt,nullif(trim(item->>'prompt_image'),''),v_choices,v_correct,nullif(trim(item->>'explanation'),''),greatest(0,v_points))
     returning id into v_question_id;
     v_position:=v_position+1;
     insert into public.event_questions(event_id,question_id,position,points)
