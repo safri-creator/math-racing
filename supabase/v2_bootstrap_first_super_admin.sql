@@ -9,7 +9,7 @@ begin;
 
 do $$
 declare
-  v_admin_id uuid := 'REPLACE_WITH_TRUSTED_AUTH_USER_UUID'::uuid;
+  v_admin_id uuid := '00000000-0000-0000-0000-000000000000'::uuid;
 begin
   if v_admin_id = '00000000-0000-0000-0000-000000000000'::uuid then
     raise exception 'Replace the bootstrap UUID with the trusted owner Auth user UUID';
