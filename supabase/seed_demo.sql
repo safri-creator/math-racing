@@ -52,7 +52,7 @@ begin
 
   insert into public.schools(name,code,address,created_by)
   values('Sekolah Demo MATH RACING','MR-DEMO','Sekolah uji coba staging',v_teacher)
-  on conflict(code) do update set name=excluded.name,address=excluded.address
+  on conflict(code) do update set name=excluded.name,address=excluded.address,created_by=excluded.created_by
   returning id into v_school;
 
   select id into v_class from public.classes
