@@ -5,6 +5,7 @@ create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   email text not null unique,
   username text unique,
+  nis text,
   full_name text not null,
   role text not null default 'student' check (role in ('super_admin','teacher','student')),
   school_id uuid,
@@ -210,8 +211,9 @@ create or replace function public.handle_new_profile()
 returns trigger language plpgsql security definer set search_path=public,pg_temp
 as $$
 begin
-  insert into public.profiles(id,email,username,full_name,role,class_name,school_name)
+  insert into public.profiles(id,email,username,nis,full_name,role,class_name,school_name)
   values(new.id,lower(new.email),nullif(lower(trim(new.raw_user_meta_data->>'username')),''),
+    nullif(trim(new.raw_user_meta_data->>'nis'),''),
     coalesce(nullif(trim(new.raw_user_meta_data->>'full_name'),''),split_part(new.email,'@',1)),
     'student',
     nullif(trim(new.raw_user_meta_data->>'class_name'),''),
