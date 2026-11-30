@@ -778,3 +778,36 @@ end;
 $$;
 revoke all on function public.review_v2_participant(uuid,text,text) from public,anon;
 grant execute on function public.review_v2_participant(uuid,text,text) to authenticated;
+
+
+-- Rate limit username/email authentication attempts at the server edge.
+create table if not exists public.auth_login_attempts(
+ identifier_hash text primary key,
+ window_started_at timestamptz not null default now(),
+ attempts integer not null default 0,
+ last_attempt_at timestamptz not null default now()
+);
+alter table public.auth_login_attempts enable row level security;
+revoke all on public.auth_login_attempts from public,anon,authenticated;
+
+create or replace function public.consume_v2_login_attempt(p_identifier_hash text)
+returns boolean language plpgsql security definer
+set search_path=public,pg_temp
+as $$
+declare v_attempts integer;
+begin
+ if coalesce(length(p_identifier_hash),0)<>64 then return false; end if;
+ insert into public.auth_login_attempts(identifier_hash,window_started_at,attempts,last_attempt_at)
+ values(p_identifier_hash,now(),1,now())
+ on conflict(identifier_hash) do update set
+   attempts=case when public.auth_login_attempts.window_started_at<now()-interval '15 minutes'
+                 then 1 else public.auth_login_attempts.attempts+1 end,
+   window_started_at=case when public.auth_login_attempts.window_started_at<now()-interval '15 minutes'
+                          then now() else public.auth_login_attempts.window_started_at end,
+   last_attempt_at=now()
+ returning attempts into v_attempts;
+ return v_attempts<=10;
+end;
+$$;
+revoke all on function public.consume_v2_login_attempt(text) from public,anon,authenticated;
+grant execute on function public.consume_v2_login_attempt(text) to service_role;
