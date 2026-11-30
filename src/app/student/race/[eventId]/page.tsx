@@ -22,11 +22,10 @@ export default function StudentRacePage() {
   useEffect(()=>{let cancelled=false;(async()=>{
     const {data:{user}}=await sb.auth.getUser();if(!user){router.replace("/login");return;}
     const {data:e,error:ee}=await sb.from("events").select("*").eq("id",params.eventId).single();if(ee){setMessage(ee.message);return;}
-    const {data:c,error:ce}=await sb.from("competitions").select("*").eq("event_id",e.id).order("created_at",{ascending:false}).limit(1).maybeSingle();if(ce){setMessage(ce.message);return;}
-    if(!c){setMessage("Kompetisi belum dibuka. Kembali ke daftar event.");setEvent(e);return;}
-    const {data:joined,error:je}=await sb.rpc("join_v2_competition",{p_event_code:e.code});if(je){setMessage(je.message);return;}
+    const {data:joined,error:je}=await sb.rpc("join_v2_competition",{p_event_code:e.code});if(je){setMessage(je.message);setEvent(e);return;}
     if(cancelled)return;
-    const state={event_id:e.id,competition_id:joined.competition_id,participant_id:joined.participant_id};setSession(state);setEvent(e);setCompetition({...c,id:joined.competition_id,status:joined.competition_status});
+    const {data:c,error:ce}=await sb.from("competitions").select("*").eq("id",joined.competition_id).single();if(ce){setMessage(ce.message);return;}
+    const state={event_id:e.id,competition_id:joined.competition_id,participant_id:joined.participant_id};setSession(state);setEvent(e);setCompetition(c);
     const {data:p}=await sb.from("competition_participants").select("*").eq("id",joined.participant_id).single();setPlayer(p);
     const {data:r}=await sb.rpc("get_v2_leaderboard",{p_competition_id:joined.competition_id});setRank((r||[]).map((p:any)=>({...p,id:p.participant_id})));
     setMessage(joined.competition_status==="active"?"Pilih kategori soal untuk mulai balapan!":"Menunggu guru memulai kompetisi.");
