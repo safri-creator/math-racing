@@ -21,6 +21,8 @@ type Participant = {
   correct_count: number;
   wrong_count: number;
   status: string;
+  tie_break_ms?: number;
+  final_rank?: number | null;
 };
 
 const colors = ["#ff315a", "#21b8ff", "#ffd13b", "#a45cff", "#55ed9a", "#ff8c36", "#3de1d1"];
@@ -50,14 +52,17 @@ export default function LivePageClient() {
       setLogs([]);
       return;
     }
-    const [{ data: p, error: participantError }, { data: l, error: logError }] = await Promise.all([
-      sb.from("competition_participants").select("*").eq("competition_id", c.id).order("score", { ascending: false }),
+    const [{ data: p, error: participantError }, { data: l, error: logError }, {data:scores,error:scoreError}] = await Promise.all([
+      sb.from("competition_participants").select("*").eq("competition_id", c.id),
       sb.from("anti_cheat_logs").select("*").eq("competition_id", c.id).order("created_at", { ascending: false }).limit(20),
+      sb.from("scores").select("participant_id,tie_break_ms,final_rank").eq("competition_id",c.id),
     ]);
     if (participantError) throw participantError;
     if (logError) throw logError;
-    setPlayers((p || []) as Participant[]);
-    setLogs(l || []);
+    if (scoreError) throw scoreError;
+    const enriched=(p||[]).map((player:any)=>({...player,...(scores||[]).find((score:any)=>score.participant_id===player.id)}));
+    setPlayers(enriched as Participant[]);
+    setLogs((l||[]).map((log:any)=>({...log,display_name:enriched.find((player:any)=>player.id===log.participant_id)?.display_name||"Peserta"})));
     setError("");
   }
 
@@ -111,7 +116,7 @@ export default function LivePageClient() {
     if (error) setError(error.message); else await load();
   }
 
-  const rank = [...players].sort((a, b) => b.score - a.score || b.correct_count - a.correct_count || a.wrong_count - b.wrong_count);
+  const rank = [...players].sort((a, b) => (a.final_rank??999999)-(b.final_rank??999999) || b.score - a.score || b.correct_count - a.correct_count || (a.tie_break_ms??Number.MAX_SAFE_INTEGER)-(b.tie_break_ms??Number.MAX_SAFE_INTEGER) || (a.finished_at?new Date(a.finished_at).getTime():Number.MAX_SAFE_INTEGER)-(b.finished_at?new Date(b.finished_at).getTime():Number.MAX_SAFE_INTEGER));
   const correct = players.reduce((n, p) => n + p.correct_count, 0);
   const wrong = players.reduce((n, p) => n + p.wrong_count, 0);
   const remaining = competition?.started_at && event?.duration_minutes
@@ -162,7 +167,7 @@ export default function LivePageClient() {
 
         <article className="mr-neon-panel">
           <div className="mr-section-head"><h2>🔔 MONITORING & KEJADIAN</h2><span>{logs.length} LOG</span></div>
-          {logs.slice(0,8).map((log)=><div className="mr-incident" key={log.id}><Activity size={14}/><div><b>{log.event_type}</b><small>{new Date(log.created_at).toLocaleTimeString("id-ID")}</small></div></div>)}
+          {logs.slice(0,8).map((log)=><div className="mr-incident" key={log.id}><Activity size={14}/><div><b>{log.display_name} · {log.event_type}</b><small>{new Date(log.created_at).toLocaleTimeString("id-ID")}</small></div></div>)}
           {!logs.length&&<p className="text-xs text-blue-200/60">Belum ada kejadian tercatat.</p>}
         </article>
 
