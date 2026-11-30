@@ -202,6 +202,7 @@ begin
   end if;
 
   v_seconds:=greatest(10,coalesce(
+    nullif((e.config->>(q.difficulty||'_time_limit_seconds'))::integer,0),
     nullif((e.config->>'question_time_limit_seconds')::integer,0),
     case q.difficulty when 'turbo' then 30 when 'atraksi' then 45 else 60 end
   ));
