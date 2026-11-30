@@ -108,8 +108,10 @@ begin
     where id=c.id returning * into c;
     update public.competition_participants
       set status=case when status='disqualified' then status else 'finished' end,
-          finished_at=coalesce(finished_at,now())
+          finished_at=coalesce(finished_at,now()),current_question_id=null,question_started_at=null,question_deadline_at=null
     where competition_id=c.id and status in ('playing','waiting','disconnected');
+    delete from public.race_question_states where participant_id in (select id from public.competition_participants where competition_id=c.id);
+    update public.race_sessions set revoked_at=clock_timestamp() where participant_id in (select id from public.competition_participants where competition_id=c.id) and revoked_at is null;
     update public.events set status='finished',ends_at=now() where id=e.id;
   else
     raise exception 'Perubahan status tidak diizinkan';
@@ -627,7 +629,8 @@ begin
   select * into e from public.events where id=c.event_id;
   if c.status<>'active' then raise exception 'Kompetisi tidak aktif'; end if;
   if c.started_at is null or v_now>c.started_at+make_interval(mins=>e.duration_minutes) then
-    update public.competition_participants set status='finished',finished_at=coalesce(finished_at,v_now) where id=p.id;
+    delete from public.race_question_states where participant_id=p.id;
+    update public.competition_participants set status='finished',finished_at=coalesce(finished_at,v_now),current_question_id=null,question_started_at=null,question_deadline_at=null where id=p.id;
     return jsonb_build_object('finished',true,'reason','Waktu kompetisi berakhir');
   end if;
   if p.current_question_id is distinct from p_question_id or p.question_deadline_at is null then
