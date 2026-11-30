@@ -98,3 +98,11 @@ test("first Super Admin bootstrap requires the trusted owner email and refuses r
  has(sql,"A Super Admin already exists");
  has(sql,"never expose a");
 });
+
+
+test("signup and password recovery callbacks stay on the active deployment origin",async()=>{
+ const register=await read("src/app/register/page.tsx");
+ const recovery=await read("src/app/forgot-password/page.tsx");
+ has(register,"emailRedirectTo:`${window.location.origin}/auth/callback`");
+ has(recovery,"redirectTo:`${location.origin}/auth/callback?next=/update-password`");
+});
