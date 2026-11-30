@@ -13,7 +13,7 @@ type Rider = {
   lane: number;
   fallen?: boolean;
 };
-type BikeProps = Rider & { action?: string; isPlayer?: boolean };
+type BikeProps = Rider & { action?: string; isPlayer?: boolean; row?: number; rank?: number };
 
 function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, action = "", isPlayer = false }: BikeProps) {
   const root = useRef<THREE.Group>(null);
