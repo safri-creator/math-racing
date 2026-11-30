@@ -25,6 +25,9 @@ using (
 alter table public.competitions
   add column if not exists paused_at timestamptz;
 
+create unique index if not exists certificates_one_per_participant_idx
+  on public.certificates(participant_id);
+
 create or replace function public.control_v2_competition(p_competition_id uuid,p_action text)
 returns jsonb
 language plpgsql
@@ -125,6 +128,11 @@ begin
       wrong_count=wrong_count+v_inserted,
       answered_question_count=answered_question_count+v_inserted,
       current_question_id=null,question_started_at=null,question_deadline_at=null
+    where id=p.id returning * into p;
+    select count(*) into v_total from public.event_questions where event_id=e.id;
+    select count(*) into v_answered from public.answers where participant_id=p.id;
+    update public.competition_participants set
+      progress=case when v_total=0 then 0 else round(100.0*v_answered/v_total,2) end
     where id=p.id returning * into p;
   end if;
 
