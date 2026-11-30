@@ -10,7 +10,7 @@ async function readQuestionRows(file:File){
  if(file.name.toLowerCase().endsWith(".csv")){const data=parseCsv(await file.text());const headers=(data.shift()||[]).map(h=>h.trim().toLowerCase());return data.map(values=>Object.fromEntries(headers.map((h,i)=>[h,values[i]??""])));}
  if(!file.name.toLowerCase().endsWith(".xlsx"))throw new Error("Gunakan file .xlsx atau .csv. Format .xls lama tidak didukung.");
  const workbook=new ExcelJS.Workbook();await workbook.xlsx.load(await file.arrayBuffer());const sheet=workbook.worksheets[0];if(!sheet)throw new Error("Sheet pertama tidak ditemukan.");
- const headers=sheet.getRow(1).values.slice(1).map((v:any)=>String(v??"").trim().toLowerCase());const rows:any[]=[];
+ const headers=(sheet.getRow(1).values as any[]).slice(1).map((v:any)=>String(v??"").trim().toLowerCase());const rows:any[]=[];
  for(let i=2;i<=sheet.rowCount;i++){const row=sheet.getRow(i);const value:any={};headers.forEach((h:string,j:number)=>{if(h)value[h]=row.getCell(j+1).text;});if(Object.values(value).some(v=>String(v??"").trim()))rows.push(value);}
  return rows;
 }
