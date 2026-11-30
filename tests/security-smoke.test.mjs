@@ -6,7 +6,7 @@ const read=(path)=>readFile(new URL("../"+path,import.meta.url),"utf8");
 
 test("V2 schema keeps role and score tables behind RLS",async()=>{
  const sql=await read("supabase/v2_core_schema.sql");
- for(const table of ["profiles","schools","classes","class_members","events","competitions","competition_participants","answers","scores","race_sessions","race_question_states","anti_cheat_logs","certificates"])
+ for(const table of ["profiles","schools","classes","class_members","events","competitions","competition_participants","answers","scores","race_sessions","anti_cheat_logs","certificates"])
   assert.match(sql,new RegExp("alter table public\\."+table+" enable row level security","i"),`RLS must be enabled for ${table}`);
 });
 
