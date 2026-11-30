@@ -20,6 +20,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Automated security and schema smoke tests
+        run: npm test
       - name: TypeScript check
         run: npx tsc --noEmit
       - name: Build Next.js application
