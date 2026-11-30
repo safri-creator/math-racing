@@ -120,8 +120,12 @@ export default function LivePageClient() {
   const rank = [...players].sort((a, b) => (a.final_rank??999999)-(b.final_rank??999999) || b.score - a.score || b.correct_count - a.correct_count || (a.tie_break_ms??Number.MAX_SAFE_INTEGER)-(b.tie_break_ms??Number.MAX_SAFE_INTEGER) || (a.finished_at?new Date(a.finished_at).getTime():Number.MAX_SAFE_INTEGER)-(b.finished_at?new Date(b.finished_at).getTime():Number.MAX_SAFE_INTEGER));
   const correct = players.reduce((n, p) => n + p.correct_count, 0);
   const wrong = players.reduce((n, p) => n + p.wrong_count, 0);
+  const pausedNow = competition?.status === "paused" && competition?.paused_at
+    ? Math.max(0, now - new Date(competition.paused_at).getTime()) : 0;
+  const elapsedActive = competition?.started_at
+    ? Math.max(0, now - new Date(competition.started_at).getTime() - (Number(competition.paused_total_seconds)||0)*1000 - pausedNow) : 0;
   const remaining = competition?.started_at && event?.duration_minutes
-    ? Math.max(0, event.duration_minutes * 60 - Math.floor((now - new Date(competition.started_at).getTime()) / 1000))
+    ? Math.max(0, event.duration_minutes * 60 - Math.floor(elapsedActive / 1000))
     : event?.duration_minutes ? event.duration_minutes * 60 : 0;
 
   return <main className="mr-live space-y-3">
