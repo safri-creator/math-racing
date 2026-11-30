@@ -1,0 +1,1 @@
+export default function Certificates(){return <section className="glass p-6"><h1 className="font-racing text-2xl">SERTIFIKAT DIGITAL</h1><p className="mt-3 text-blue-100/60">Penerbitan sertifikat dilakukan setelah hasil kompetisi disahkan. Modul verifikasi QR dan PDF disiapkan pada tahap berikutnya.</p></section>}
