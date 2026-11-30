@@ -39,6 +39,8 @@ export default function LivePageClient() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [now, setNow] = useState(Date.now());
+  const liveRoot = useRef<HTMLElement>(null);
+  const [theaterMode, setTheaterMode] = useState(false);
 
   async function load() {
     if (!eventId) return;
