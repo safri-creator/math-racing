@@ -9,7 +9,7 @@ This repository is being rebuilt in place as a full-stack Next.js App Router pla
 - Tailwind CSS, Framer Motion
 - Three.js, React Three Fiber, Drei
 - Supabase Auth, PostgreSQL, Realtime, Storage, Edge Functions
-- Recharts, XLSX
+- Recharts, XLSX, jsPDF, QRCode
 - Vercel production hosting
 
 ## Visual/product direction
@@ -46,7 +46,7 @@ Open http://localhost:3000.
   3. `supabase/v2_competition_rpcs.sql`
   4. `supabase/v2_question_timer.sql`
   5. `supabase/v2_platform_hardening.sql` (event+competition atomic creation, profile scoping, student event discovery, safe leaderboard RPC)
-  6. `supabase/v2_operational_fixes.sql` (pause-aware timers, automatic question timeout, difficulty quotas, class membership policies, certificate issuance and QR verification)
+  6. `supabase/v2_operational_fixes.sql` (pause-aware timers, automatic question timeout, difficulty quotas, one active device session, anti-cheat event logging, class membership, question import, certificate issuance and QR verification)
 - V2 creates a separate domain model: profiles, schools, classes, class_members, questions, events, competitions, competition_participants, answers, scores, race_sessions, activity logs, anti-cheat logs, certificates, templates, notifications and settings.
 - Do not run V2 migrations against production until reviewed and tested on a Supabase branch or staging project. Back up before any production cutover. Legacy V1 tables are not dropped.
 - Existing legacy authentication metadata is not automatically promoted to teacher or super-admin. A trusted administrator must explicitly assign roles after validating accounts.
@@ -57,8 +57,20 @@ Open http://localhost:3000.
 
 After applying all V2 migrations on staging, create or identify the trusted owner's Supabase Auth user, copy that user's Auth UUID from Authentication → Users, replace the placeholder in `supabase/v2_bootstrap_first_super_admin.sql`, and run it once in the staging SQL Editor. This explicit one-time action is the only initial role bootstrap. All later teacher promotions must use the authenticated Super Admin screen/RPC. Never accept `role` from public registration metadata.
 
+## Deploy the Supabase Edge Function
+The teacher bulk account page uses `manage-students`. After linking the correct Supabase project with the Supabase CLI, deploy it and set secrets:
+
+```bash
+supabase login
+supabase link --project-ref YOUR_PROJECT_REF
+supabase secrets set SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY
+supabase functions deploy manage-students
+```
+
+Never place the service-role key in `.env` variables prefixed with `NEXT_PUBLIC_`, in frontend code, or in GitHub source.
+
 ## Deployment
-Connect this repository to Vercel and set environment variables in Project Settings. Vercel builds the Next.js App Router project from the repository root. GitHub Pages workflow is legacy V1 and should be disabled only after Vercel production deployment is verified.
+Connect this repository to Vercel and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_APP_URL` in the Vercel project. For GitHub Actions Vercel deployment, add repository variable `VERCEL_DEPLOY_ENABLED=true`, variables `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`, and secret `VERCEL_TOKEN`. The workflow first runs TypeScript and production build; the Vercel job runs only when enabled. Vercel builds the Next.js App Router project from the repository root.
 
 ## Security
 - Service role key is server-only.
@@ -68,5 +80,7 @@ Connect this repository to Vercel and set environment variables in Project Setti
 - One active race session per participant is enforced by the V2 schema.
 - Production migrations need backups, staging verification, and policy review.
 
-## Current implementation status
-V2 source scaffolding and primary UI routes are being built. This is not yet a production-complete release. Event management, live dashboard and student gameplay need further integration with V2 tables/RPCs, end-to-end tests, certificate issuance/QR verification, super-admin management, and full RLS audit before cutover.
+## Implementation status
+The repository now includes the Next.js V2 app shell, role-protected teacher/student/admin layouts, the 3D racing arena, teacher live control room, student gameplay, event creation, question CRUD and Excel/CSV import, scoped leaderboard RPC, server-timed questions, one active race session token, anti-cheat signal logging, XLSX/CSV/PDF reports, PDF certificates with QR verification, and an initial Super Admin bootstrap script. CI has passed on earlier commits; always check the latest GitHub Actions run after changes.
+
+This does **not** prove production readiness. The V2 SQL files must still be applied and tested on your Supabase staging project; `manage-students` must be deployed as an Edge Function; Vercel variables and secrets must be configured; and the full multi-account classroom flow must pass before production cutover. No real Supabase or Vercel account was accessed from this repository workflow.
