@@ -72,15 +72,33 @@ Deno.serve(async (req) => {
     }
     seen.add(student.email);
     const password = makePassword();
-    const { data, error } = await admin.auth.admin.createUser({
-      email:student.email, password, email_confirm:true,
-      user_metadata:{role:"student",full_name:student.name,class_name:student.class_name,school:student.school}
+    const metadata = {role:"student",full_name:student.name,class_name:student.class_name,school:student.school};
+    let userId: string | undefined;
+    const { data: created, error } = await admin.auth.admin.createUser({
+      email:student.email, password, email_confirm:true, user_metadata:metadata
     });
     if (error) {
-      results.push({ ...student, status:"gagal", message:error.message });
-      continue;
+      if (action === "seed_test_accounts" && /already|registered|exists/i.test(error.message)) {
+        const { data: listed, error: listError } = await admin.auth.admin.listUsers({page:1,perPage:1000});
+        const existing = listed?.users?.find((u:any)=>u.email?.toLowerCase()===student.email);
+        if (listError || !existing) {
+          results.push({ ...student, status:"gagal", message:error.message });
+          continue;
+        }
+        const { data: updated, error: updateError } = await admin.auth.admin.updateUserById(existing.id,{password,user_metadata:metadata,email_confirm:true});
+        if (updateError) {
+          results.push({ ...student, status:"gagal", message:updateError.message });
+          continue;
+        }
+        userId = updated.user.id;
+      } else {
+        results.push({ ...student, status:"gagal", message:error.message });
+        continue;
+      }
+    } else {
+      userId = created.user.id;
     }
-    results.push({ ...student, status:"berhasil", user_id:data.user.id, password });
+    results.push({ ...student, status:"berhasil", user_id:userId, password });
   }
   return reply({ action, created:results.filter(r=>r.status==="berhasil").length, results });
 });
