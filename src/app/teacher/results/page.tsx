@@ -3,7 +3,7 @@ import {createClient} from "@/lib/supabase/server";
 import {redirect} from "next/navigation";
 
 export default async function Results(){
- const sb=createClient();const{data:{user}}=await sb.auth.getUser();if(!user)redirect("/login");
+ const sb=await createClient();const{data:{user}}=await sb.auth.getUser();if(!user)redirect("/login");
  const{data:events,error}=await sb.from("events").select("id,title,code,status,created_at").eq("teacher_id",user.id).order("created_at",{ascending:false});
  if(error)return <p className="text-red-300">{error.message}</p>;
  const eventIds=(events||[]).map(e=>e.id);
