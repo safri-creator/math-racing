@@ -158,5 +158,45 @@
     "file": "src/components/racing/RacingScene.tsx",
     "sha": "7ea903fc8f89679ba34721ac693bf7c7e6ee142a",
     "size": 4883
+  },
+  {
+    "file": "src/app/teacher/layout.tsx",
+    "sha": "fbc2be13a8c2c72eec1093f8bcfe4b2ead3fe8ff",
+    "size": 2197
+  },
+  {
+    "file": "src/app/teacher/page.tsx",
+    "sha": "9facfbfcdcb1deaa6c36aae4183c851d01c3a2f0",
+    "size": 2712
+  },
+  {
+    "file": "src/app/teacher/events/page.tsx",
+    "sha": "a68c57832b88a3ea31c412fa7c129b8ec12d50b7",
+    "size": 6349
+  },
+  {
+    "file": "src/app/teacher/classes/page.tsx",
+    "sha": "ef7825f8fa4f6f2ce485338ca9ab9f7e4660b6a6",
+    "size": 3563
+  },
+  {
+    "file": "src/app/teacher/questions/page.tsx",
+    "sha": "f5877fe257989371a86dd36d539e7cf5b4b23963",
+    "size": 10128
+  },
+  {
+    "file": "src/app/teacher/students/page.tsx",
+    "sha": "eef1b737d665db1281a1e1716f3e60ba5d5512e4",
+    "size": 5979
+  },
+  {
+    "file": "src/app/teacher/live/page.tsx",
+    "sha": "22d24a46572dc4172cc3de2d5b77fb79db6b6fae",
+    "size": 295
+  },
+  {
+    "file": "src/app/teacher/live/LivePageClient.tsx",
+    "sha": "775ae8d39fa222d3264699765fb9efa2cc605aad",
+    "size": 12603
   }
 ]
