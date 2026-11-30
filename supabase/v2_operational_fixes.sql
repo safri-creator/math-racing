@@ -139,14 +139,14 @@ begin
   end if;
 
   if p.current_question_id is not null
-     and (p_difficulty is null or exists(select 1 from public.questions where id=p.current_question_id and difficulty=p_difficulty))
      and not exists(select 1 from public.answers where participant_id=p.id and question_id=p.current_question_id) then
     select * into q from public.questions where id=p.current_question_id;
     return jsonb_build_object(
       'finished',false,'available',true,
       'question',jsonb_build_object('id',q.id,'prompt',q.prompt,'prompt_image',q.prompt_image,'choices',q.choices,'category',q.category,'difficulty',q.difficulty,'points',q.points),
       'time_left_seconds',greatest(0,ceil(extract(epoch from (p.question_deadline_at-v_now)))::integer),
-      'question_number',p.answered_question_count+1
+      'question_number',p.answered_question_count+1,
+      'total_questions',(select count(*) from public.event_questions where event_id=e.id)
     );
   end if;
 
