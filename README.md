@@ -42,7 +42,7 @@ Open http://localhost:3000.
 
 ## Database migration — important
 - Earlier `racing_events`, `race_players`, `race_questions`, and `race_answers` tables are legacy V1 and are retained.
-- The V2 database is applied and verified on the Supabase staging project. For a fresh staging project, apply these SQL files in order:
+- The V2 database is applied and verified on the Supabase staging project, including the additive strict-mode migration. For a fresh staging project, apply these SQL files in order:
   1. `supabase/v2_core_schema.sql`
   2. `supabase/v2_security_roles.sql`
   3. `supabase/v2_competition_rpcs.sql`
@@ -61,7 +61,7 @@ Open http://localhost:3000.
   16. `supabase/v2_login_rate_limit.sql`
   17. `supabase/v2_shuffled_options.sql`
   18. `supabase/v2_internal_table_policy_cleanup.sql`
-  19. `supabase/v2_class_roster_write_policies.sql`\n  20. `supabase/v2_strict_mode_auto_disqualify.sql`
+  19. `supabase/v2_class_roster_write_policies.sql`\n  20. `supabase/v2_strict_mode_auto_disqualify.sql`\n  20. `supabase/v2_strict_mode_auto_disqualify.sql`
 - V2 tables: profiles, schools, classes, class_members, questions, question_options, events, event_questions, competitions, competition_participants, answers, scores, race_sessions, activity_logs, anti_cheat_logs, certificates, certificate_templates, notifications, app_settings, login_attempts and race_question_states.
 - Supabase staging has RLS enabled on all 21 public tables, with no public table left without RLS. Realtime is enabled for events, competitions, participants and notifications.
 - Edge Functions deployed to staging: `login-with-identifier` (JWT verification disabled intentionally because this is the login endpoint; failed attempts are rate-limited) and `manage-students` (JWT required; role and ownership are checked server-side; demo seed actions are staging-only).
@@ -74,7 +74,7 @@ Open http://localhost:3000.
 - Vercel project: `math-racing-staging`; project ID: `prj_OLYpUqGkmaYFgzQeHhrnHrAGJPjR`.
 - Supabase project: `math-racing-staging`; project ref: `tipwlnnvijrkffehxrma`.
 - Supabase Auth URL Configuration must be set manually before account registration: Site URL = `https://math-racing-staging-zaenalersaf01-7746.vercel.app`; add `https://math-racing-staging-zaenalersaf01-7746.vercel.app/auth/callback` to Additional Redirect URLs.
-- Vercel already has the staging Supabase URL, publishable key and `NEXT_PUBLIC_APP_URL`. GitHub Actions automatically runs tests, TypeScript and production build. To enable Vercel CLI preview deploys from Actions, add a GitHub repository secret named `VERCEL_TOKEN`.
+- Vercel already has the staging Supabase URL, publishable key and `NEXT_PUBLIC_APP_URL` for its Preview builds. GitHub Actions automatically runs tests, TypeScript and production build. Same-repository PRs, `main` pushes, and manual workflow runs deploy to Vercel's standard Preview target after validation. Add a GitHub repository secret named `VERCEL_TOKEN` to enable the deployment job. This project has no Vercel custom `staging` environment, so the workflow deliberately uses the supported Preview target.
 
 ## First Super Admin bootstrap
 
