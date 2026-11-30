@@ -1,0 +1,42 @@
+[
+  {
+    "file": "package.json",
+    "sha": "d10e0c2d3d87b2534f8d3acf14c29eeafaea99f3",
+    "size": 975
+  },
+  {
+    "file": "next.config.js",
+    "sha": "b71884a6bfaea927b210287f2c371b4c966ce465",
+    "size": 202
+  },
+  {
+    "file": "tsconfig.json",
+    "sha": "2edad0114b222f2ff412ef745e5584d2a2cdfdaa",
+    "size": 695
+  },
+  {
+    "file": "tailwind.config.ts",
+    "sha": "a025c4471d77c6876e9124ef37ed780b193a96c4",
+    "size": 337
+  },
+  {
+    "file": "middleware.ts",
+    "sha": "e3013c329e058f9570ecddcb0e28c12de24d2566",
+    "size": 2041
+  },
+  {
+    "file": "next-env.d.ts",
+    "sha": "06e5b053de5e90cae065a2ac8a57758316aeb8ea",
+    "size": 201
+  },
+  {
+    "file": "src/app/layout.tsx",
+    "sha": "267a639752d8d172d369bc5fd123e79a823dc079",
+    "size": 400
+  },
+  {
+    "file": "src/app/globals.css",
+    "sha": "c72eed3f1489bd30ea0d7550072a12f47dbe507c",
+    "size": 13819
+  }
+]
