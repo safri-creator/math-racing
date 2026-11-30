@@ -4,7 +4,7 @@ import {createClient} from "@/lib/supabase/client";
 import {NeonButton} from "@/components/ui/NeonButton";
 import ExcelJS from "exceljs-community";
 
-function parseCsv(text:string){const rows:string[][]=[];let row:string[]=[],cell="",quoted=false;const input=text.replace(/^\\uFEFF/,"");for(let i=0;i<input.length;i++){const ch=input[i];if(ch==='"'){if(quoted&&input[i+1]==='"'){cell+='"';i++;}else quoted=!quoted;}else if(ch===","&&!quoted){row.push(cell);cell="";}else if((ch==="\\n"||ch==="\\r")&&!quoted){if(ch==="\\r"&&input[i+1]==="\\n")i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell="";}else cell+=ch;}row.push(cell);if(row.some(v=>v.trim()))rows.push(row);return rows;}
+function parseCsv(text:string){const rows:string[][]=[];let row:string[]=[],cell="",quoted=false;const input=text.replace(/^\uFEFF/,"");for(let i=0;i<input.length;i++){const ch=input[i];if(ch==='"'){if(quoted&&input[i+1]==='"'){cell+='"';i++;}else quoted=!quoted;}else if(ch===","&&!quoted){row.push(cell);cell="";}else if((ch==="\n"||ch==="\r")&&!quoted){if(ch==="\r"&&input[i+1]==="\n")i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell="";}else cell+=ch;}row.push(cell);if(row.some(v=>v.trim()))rows.push(row);return rows;}
 
 async function readQuestionRows(file:File){
  if(file.name.toLowerCase().endsWith(".csv")){const data=parseCsv(await file.text());const headers=(data.shift()||[]).map(h=>h.trim().toLowerCase());return data.map(values=>Object.fromEntries(headers.map((h,i)=>[h,values[i]??""])));}
