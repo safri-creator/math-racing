@@ -400,11 +400,11 @@ begin
  if c.status='paused' and not found then raise exception 'Kompetisi sedang dijeda dan tidak menerima peserta baru'; end if;
  if not found then
    insert into public.competition_participants(competition_id,student_id,display_name,status)
-   select c.id,v_uid,coalesce(nullif(full_name,''),email),'playing' from public.profiles where id=v_uid returning * into p;
+   select c.id,v_uid,coalesce(nullif(full_name,''),email),case when c.status='waiting' then 'waiting' else 'playing' end from public.profiles where id=v_uid returning * into p;
  else
    if p.status='disqualified' then raise exception 'Akun ini didiskualifikasi dari kompetisi'; end if;
    if p.status='finished' then raise exception 'Kompetisi sudah diselesaikan oleh akun ini'; end if;
-   update public.competition_participants set status='playing' where id=p.id returning * into p;
+   update public.competition_participants set status=case when c.status='waiting' then 'waiting' else 'playing' end where id=p.id returning * into p;
  end if;
  update public.race_sessions set revoked_at=clock_timestamp()
  where participant_id=p.id and revoked_at is null;
@@ -708,6 +708,7 @@ begin
  end if;
  update public.competitions set status='active',started_at=now(),paused_at=null where id=c.id returning * into c;
  update public.events set status='active',starts_at=coalesce(starts_at,now()) where id=e.id;
+ update public.competition_participants set status='playing' where competition_id=c.id and status='waiting';
  return jsonb_build_object('competition_id',c.id,'status',c.status,'started_at',c.started_at,'duration_minutes',e.duration_minutes);
 end;
 $$;
