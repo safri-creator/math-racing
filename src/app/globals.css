@@ -63,3 +63,9 @@
   .mr-game-stat small{font-size:6px}.mr-game-stat b{font-size:11px}
   .mr-level{font-size:8px}.mr-level small{font-size:8px}
 }
+
+.mr-fullscreen-toggle{border:1px solid #52caff;border-radius:9px;padding:8px 10px;background:linear-gradient(135deg,#0c477c,#153b70);color:#eaf8ff;font:900 9px Orbitron;white-space:nowrap;box-shadow:0 0 14px #159dff33;touch-action:manipulation}
+.mr-fullscreen-toggle:active{transform:scale(.97)}
+.mr-game-head{grid-template-columns:minmax(160px,1fr) auto repeat(4,minmax(76px,125px))}
+@media(max-width:760px){.mr-game-head{grid-template-columns:minmax(100px,1fr) auto repeat(3,minmax(48px,.52fr))}.mr-fullscreen-toggle{font-size:7px;padding:6px 5px}}
+@media(max-width:420px){.mr-game-head{grid-template-columns:minmax(84px,1fr) auto repeat(3,minmax(42px,.45fr))}.mr-fullscreen-toggle{font-size:6px;padding:5px 3px}}
