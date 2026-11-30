@@ -69,6 +69,18 @@ begin
   if v_title='' then raise exception 'Nama event wajib diisi'; end if;
   if v_code !~ '^[A-Z0-9]{4,12}$' then raise exception 'Kode event harus 4–12 karakter huruf/angka'; end if;
   if coalesce(p_duration_minutes,0) not between 1 and 240 then raise exception 'Durasi harus 1–240 menit'; end if;
+  if coalesce((p_config->>'turbo_quota')::integer,0)<0 or coalesce((p_config->>'atraksi_quota')::integer,0)<0 or coalesce((p_config->>'kecepatan_quota')::integer,0)<0
+     or coalesce((p_config->>'turbo_quota')::integer,0)>100 or coalesce((p_config->>'atraksi_quota')::integer,0)>100 or coalesce((p_config->>'kecepatan_quota')::integer,0)>100 then
+    raise exception 'Kuota setiap tingkat harus 0–100';
+  end if;
+  if coalesce((p_config->>'turbo_quota')::integer,0)+coalesce((p_config->>'atraksi_quota')::integer,0)+coalesce((p_config->>'kecepatan_quota')::integer,0)=0 then
+    raise exception 'Minimal satu kuota tingkat soal harus lebih dari nol';
+  end if;
+  if coalesce((p_config->>'turbo_time_limit_seconds')::integer,30) not between 10 and 300
+     or coalesce((p_config->>'atraksi_time_limit_seconds')::integer,45) not between 10 and 300
+     or coalesce((p_config->>'kecepatan_time_limit_seconds')::integer,60) not between 10 and 300 then
+    raise exception 'Batas waktu soal harus 10–300 detik';
+  end if;
 
   insert into public.events(
     teacher_id,title,description,class_name,code,status,duration_minutes,config
