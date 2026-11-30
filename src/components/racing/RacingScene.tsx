@@ -15,14 +15,14 @@ type Rider = {
 };
 type BikeProps = Rider & { action?: string; isPlayer?: boolean };
 
-function Bike({ color, progress, lane, name, fallen = false, action = "", isPlayer = false }: BikeProps) {
+function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, action = "", isPlayer = false }: BikeProps) {
   const root = useRef<THREE.Group>(null);
   const wheels = useRef<THREE.Group[]>([]);
   const rider = useRef<THREE.Group>(null);
   const boost = useRef<THREE.Mesh>(null);
   const actionStarted = useRef(0);
   const previousAction = useRef("");
-  const targetZ = -Math.min(100, Math.max(0, progress)) * 0.48;
+  const targetZ = -Math.min(100, Math.max(0, progress)) * 0.48 + row * 3.4;
 
   useFrame((state, delta) => {
     const g = root.current;
@@ -56,7 +56,7 @@ function Bike({ color, progress, lane, name, fallen = false, action = "", isPlay
   });
 
   return (
-    <group ref={root} position={[lane * 2.15, 0.08, targetZ]}>
+    <group ref={root} position={[(lane - 2) * 2.6, 0.08, targetZ]}>
       {/* motorcycle wheels */}
       {[{ z: -0.92 }, { z: 0.88 }].map((wheel, i) => (
         <group key={i} position={[0, 0.36, wheel.z]} ref={(node) => { if (node) wheels.current[i] = node; }}>
@@ -136,7 +136,7 @@ function Bike({ color, progress, lane, name, fallen = false, action = "", isPlay
         <meshBasicMaterial color="#20cfff" transparent opacity={0.72} />
       </mesh>
       <Html position={[0, 2.2, 0]} center distanceFactor={14}>
-        <div className="racer-tag">{isPlayer ? "ANDA · " : ""}{name} · {Math.round(progress)}%</div>
+        <div className="racer-tag"><b>#{rank || "—"}</b> {isPlayer ? "ANDA · " : ""}{name}<small>{Math.round(progress)}% PROGRES</small></div>
       </Html>
       {fallen && <Html position={[0, 2.8, 0]} center distanceFactor={14}><div className="racer-fallen">MOTOR JATUH</div></Html>}
     </group>
@@ -153,7 +153,7 @@ function Track() {
         <meshStandardMaterial color="#080d19" roughness={0.95} />
       </mesh>
       <mesh position={[0, -0.04, -25]} receiveShadow>
-        <boxGeometry args={[10.5, 0.22, 150]} />
+        <boxGeometry args={[15.8, 0.22, 150]} />
         <meshStandardMaterial color="#242d3d" roughness={0.92} />
       </mesh>
       {[-1, 1].map((side) => (
@@ -243,7 +243,7 @@ export default function RacingScene({
   ];
   return (
     <div className={`racing-canvas ${className}`}>
-      <Canvas shadows dpr={[1, 1.6]} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: [0, 7.2, 15], fov: 54 }}>
+      <Canvas shadows dpr={[1, 1.6]} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: [0, 11.5, 25], fov: 60 }}>
         <color attach="background" args={["#060b18"]} />
         <fog attach="fog" args={["#060b18", 35, 125]} />
         <ambientLight intensity={0.85} />
@@ -252,7 +252,7 @@ export default function RacingScene({
         <pointLight position={[-10, 8, -25]} color="#248bff" intensity={65} distance={60} />
         <pointLight position={[10, 8, -35]} color="#a22dff" intensity={60} distance={60} />
         <Suspense fallback={null}>
-          <PerspectiveCamera makeDefault position={[0, 7.2, 15]} fov={54} />
+          <PerspectiveCamera makeDefault position={[0, 11.5, 25]} fov={60} />
           <Track />
           {defaults.map((r) => (
             <Bike key={r.id} {...r} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />
