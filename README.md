@@ -34,6 +34,8 @@ Copy .env.example to .env.local and fill:
 ## Local development
 ```bash
 npm install
+npm test
+npm run typecheck
 npm run dev
 ```
 Open http://localhost:3000.
@@ -72,7 +74,7 @@ supabase functions deploy login-with-identifier
 On staging only, optionally set `MATH_RACING_DEMO_MODE=true` to enable the ten demo accounts button. Keep it unset in production. Never place the service-role key in `.env` variables prefixed with `NEXT_PUBLIC_`, in frontend code, or in GitHub source.
 
 ## Deployment
-Connect this repository to Vercel and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_APP_URL` in the Vercel project. For GitHub Actions Vercel deployment, add repository variable `VERCEL_DEPLOY_ENABLED=true`, variables `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`, and secret `VERCEL_TOKEN`. The workflow first runs TypeScript and production build; the Vercel job runs only when enabled. Vercel builds the Next.js App Router project from the repository root.
+Connect this repository to Vercel and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_APP_URL` in the Vercel project. For GitHub Actions Vercel deployment, add repository variable `VERCEL_DEPLOY_ENABLED=true`, variables `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`, and secret `VERCEL_TOKEN`. The workflow runs automated security/schema smoke tests, TypeScript checking, and a production build; the Vercel job runs only when enabled. Vercel builds the Next.js App Router project from the repository root.
 
 ## Security
 - Service role key is server-only.
