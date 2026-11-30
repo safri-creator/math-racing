@@ -84,9 +84,9 @@ language sql
 stable
 security definer
 set search_path = public, pg_temp
-as $
+as $$
   select exists(select 1 from public.teacher_access where user_id=auth.uid());
-$;
+$$;
 revoke all on function public.is_teacher_account() from public, anon;
 grant execute on function public.is_teacher_account() to authenticated;
 
