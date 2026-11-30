@@ -99,6 +99,8 @@ declare
   v_seconds integer;
   v_now timestamptz:=clock_timestamp();
   v_inserted integer:=0;
+  v_quota integer;
+  v_used integer;
 begin
   if p_difficulty is not null and p_difficulty not in ('turbo','atraksi','kecepatan') then
     raise exception 'Kategori soal tidak valid';
@@ -153,6 +155,19 @@ begin
   if v_answered>=v_total then
     update public.competition_participants set status='finished',finished_at=coalesce(finished_at,v_now),progress=100 where id=p.id;
     return jsonb_build_object('finished',true);
+  end if;
+
+  if p_difficulty is not null then
+    v_quota:=coalesce(
+      nullif((e.config->>(p_difficulty||'_quota'))::integer,0),
+      (select count(*) from public.event_questions eq join public.questions qx on qx.id=eq.question_id where eq.event_id=e.id and qx.difficulty=p_difficulty)
+    );
+    select count(*) into v_used
+    from public.answers a join public.questions qx on qx.id=a.question_id
+    where a.participant_id=p.id and qx.difficulty=p_difficulty;
+    if v_used>=v_quota then
+      return jsonb_build_object('finished',false,'available',false,'remaining',greatest(0,v_total-v_answered),'message','Kuota soal tingkat ini sudah habis. Pilih tingkat lain.');
+    end if;
   end if;
 
   select question_row.* into q
