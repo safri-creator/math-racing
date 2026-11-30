@@ -152,7 +152,7 @@ export default function LivePageClient() {
       <div className="space-y-3">
         <article className="mr-neon-panel">
           <div className="mr-section-head"><h2>🏍️ ARENA BALAPAN 3D</h2><span>{players.length} PEMBALAP · DUA LINTASAN</span></div>
-          <div className="mr-teacher-arena"><RacingScene riders={rank.map((p,i)=>({id:p.id,name:p.display_name,progress:Number(p.progress)||0,color:colors[i%colors.length],lane:i%2===0?-1:1}))}/></div>
+          <div className="mr-teacher-arena"><RacingScene riders={rank.map((p,i)=>({id:p.id,name:p.display_name,progress:Number(p.progress)||0,color:colors[i%colors.length],lane:i%2===0?-1:1,fallen:p.status==="disqualified"}))}/></div>
           <div className="mr-arena-foot"><span>⚡ Posisi berdasarkan skor server</span><span>🏁 FINISH LINE</span><span>🛡️ SERVER VALIDATION</span></div>
         </article>
         <article className="mr-neon-panel">
