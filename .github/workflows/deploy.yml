@@ -2,7 +2,7 @@ name: Build Next.js and deploy Vercel staging
 
 on:
   push:
-    branches: [main]
+    branches: [main, math-racing-strict-mode]
   pull_request:
     branches: [main]
   workflow_dispatch:
