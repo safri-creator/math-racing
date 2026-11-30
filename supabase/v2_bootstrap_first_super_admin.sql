@@ -23,7 +23,8 @@ begin
   select id into v_admin_id
   from auth.users
   where lower(email)=lower(trim(v_admin_email))
-    and deleted_at is null;
+    and deleted_at is null
+    and email_confirmed_at is not null;
 
   if v_admin_id is null then
     raise exception 'Verified Auth user not found. Register and verify the owner email first.';
