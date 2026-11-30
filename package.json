@@ -25,7 +25,7 @@
     "autoprefixer": "^10.4.20",
     "jspdf": "^4.2.1",
     "qrcode": "^1.5.4",
-    "exceljs-community": "^5.2.3",
+    "exceljs-community": "^4.6.1",
     "react-is": "^19.3.1"
   },
   "devDependencies": {
