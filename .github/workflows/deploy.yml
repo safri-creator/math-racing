@@ -76,7 +76,7 @@ jobs:
           VERCEL_PROJECT_ID: prj_OLYpUqGkmaYFgzQeHhrnHrAGJPjR
       - name: Deploy staging preview
         if: steps.credential.outputs.enabled == 'true'
-        run: vercel deploy --prebuilt --token="$VERCEL_TOKEN"
+        run: vercel deploy --prebuilt --target=staging --token="$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: team_86UKRBKUi16xTZzQ4aUSseaG
