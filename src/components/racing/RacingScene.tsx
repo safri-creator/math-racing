@@ -13,7 +13,7 @@ type Rider = {
   lane: number;
   fallen?: boolean;
 };
-type BikeProps = Rider & { action?: string; isPlayer?: boolean; row?: number; rank?: number };
+const PROGRESS_TO_TRACK_UNIT = 0.88;\nconst LANE_SPACING = 2.6;\n\ntype BikeProps = Rider & { action?: string; isPlayer?: boolean; row?: number; rank?: number };
 
 function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, action = "", isPlayer = false }: BikeProps) {
   const root = useRef<THREE.Group>(null);
@@ -22,7 +22,7 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
   const boost = useRef<THREE.Mesh>(null);
   const actionStarted = useRef(0);
   const previousAction = useRef("");
-  const targetZ = -Math.min(100, Math.max(0, progress)) * 0.48 + row * 3.4;
+  const targetZ = -Math.min(100, Math.max(0, progress)) * PROGRESS_TO_TRACK_UNIT + row * 3.4;
 
   useFrame((state, delta) => {
     const g = root.current;
@@ -36,7 +36,7 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
     const stunt = action.includes("atraksi") && elapsed < 1.25 && !fallen && !wrong;
     const turbo = action.includes("turbo") && elapsed < 1.1 && !fallen && !wrong;
     const speed = action.includes("kecepatan") && elapsed < 1.1 && !fallen && !wrong;
-    const targetX = (lane - 2) * 2.6 + (wrong ? Math.sin(elapsed * 22) * 0.22 : 0);
+    const targetX = (lane - 2) * LANE_SPACING + (wrong ? Math.sin(elapsed * 22) * 0.22 : 0);
     g.position.x = THREE.MathUtils.damp(g.position.x, targetX, 4, delta);
     g.position.z = THREE.MathUtils.damp(g.position.z, targetZ, 2.5, delta);
     g.position.y = THREE.MathUtils.damp(g.position.y, fallen ? 0.16 : stunt ? 0.65 : 0.08 + Math.sin(state.clock.elapsedTime * 11 + lane) * 0.018, 5, delta);
@@ -337,7 +337,7 @@ function Track() {
 function CameraRig({ riders }: { riders: Rider[] }) {
   useFrame((state, delta) => {
     const leader = riders.reduce((best, item) => item.progress > best.progress ? item : best, riders[0]);
-    const z = leader ? -Math.min(100, Math.max(0, leader.progress)) * 0.48 : 0;
+    const z = leader ? -Math.min(100, Math.max(0, leader.progress)) * PROGRESS_TO_TRACK_UNIT : 0;
     const target = new THREE.Vector3(0, 7.2, z + 15);
     state.camera.position.lerp(target, 1 - Math.exp(-delta * 1.5));
     state.camera.lookAt(0, 1.15, z - 7);
