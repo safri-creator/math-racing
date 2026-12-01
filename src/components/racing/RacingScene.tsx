@@ -290,7 +290,7 @@ function Track() {
           <planeGeometry args={[0.08 + (i % 3) * 0.035, 0.018 + (i % 4) * 0.008]} />
           <meshBasicMaterial color={i % 2 ? "#737b84" : "#111820"} transparent opacity={0.22} />
         </mesh>;
-      }}
+      })}
       {[-1, 1].map((side) => (
         <group key={side}>
           <mesh position={[side * 7.45, 0.035, -25]}>
