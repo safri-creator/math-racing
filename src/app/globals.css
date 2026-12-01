@@ -171,3 +171,66 @@
  .mr-question-side{max-height:39dvh!important;bottom:78px!important}
  .mr-question-card{max-height:calc(39dvh - 86px)}
 }
+
+
+/* Circular corner ability controls; keep the challenge panel centered and the track visible. */
+.mr-game-center>.mr-game-levels.mr-corner-controls{
+ position:fixed!important;inset:0!important;z-index:30!important;display:block!important;
+ width:auto!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
+ transform:none!important;pointer-events:none!important;
+}
+.mr-corner-controls .mr-level{
+ position:absolute;pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ width:clamp(104px,10vw,142px);height:clamp(104px,10vw,142px);min-height:0;aspect-ratio:1;
+ border-radius:50%!important;padding:10px 7px!important;gap:3px;
+ font:900 12px Orbitron;box-shadow:inset 0 0 18px #ffffff18,0 0 24px currentColor,0 8px 24px #000b;
+ backdrop-filter:blur(8px);transform:none;
+}
+.mr-corner-controls .mr-level>b{font-size:32px;line-height:1.05}
+.mr-corner-controls .mr-level>span{font:900 10px Orbitron;letter-spacing:.2px}
+.mr-corner-controls .mr-level>small{font:800 9px Rajdhani}
+.mr-corner-controls .mr-level.kecepatan{left:24px;bottom:22px;border-color:#d45cff;background:radial-gradient(circle at 35% 25%,#273d91,#150d3f 68%,#080d20);color:#a8f3ff;box-shadow:inset 0 0 20px #9c5cff55,0 0 25px #8b5cffaa}
+.mr-corner-controls .mr-level.turbo{right:24px;bottom:164px;border-color:#ff9d27;background:radial-gradient(circle at 35% 25%,#9b3d14,#431024 70%,#15091c);color:#fff0a0;box-shadow:inset 0 0 20px #ff9d2755,0 0 25px #ff6a22aa}
+.mr-corner-controls .mr-level.atraksi{right:24px;bottom:22px;border-color:#2cbdff;background:radial-gradient(circle at 35% 25%,#145c9b,#10214e 70%,#071022);color:#b8edff;box-shadow:inset 0 0 20px #28baff55,0 0 25px #168dffaa}
+.mr-corner-controls .mr-level:disabled{opacity:.42;filter:grayscale(.55)}
+.mr-question-side{
+ position:fixed!important;left:50%!important;bottom:clamp(22px,5vh,54px)!important;transform:translateX(-50%)!important;
+ width:min(680px,calc(100vw - 340px))!important;max-height:min(42dvh,400px)!important;
+ z-index:24!important;overflow:auto!important;border-radius:18px!important;
+}
+.mr-question-side:has(.mr-question-empty){display:none!important}
+.mr-question-head h2{letter-spacing:1.4px;color:#79eaff}
+.mr-question-card{max-height:min(31dvh,285px)!important;overflow-y:auto!important}
+.mr-question-card>p{font-size:clamp(14px,1.35vw,19px)!important}
+.mr-game-title{display:none!important}
+@media(max-width:900px){
+ .mr-corner-controls .mr-level{width:92px;height:92px}
+ .mr-corner-controls .mr-level>b{font-size:25px}
+ .mr-corner-controls .mr-level>span{font-size:8px}
+ .mr-corner-controls .mr-level>small{font-size:8px}
+ .mr-corner-controls .mr-level.kecepatan{left:10px;bottom:14px}
+ .mr-corner-controls .mr-level.turbo{right:10px;bottom:116px}
+ .mr-corner-controls .mr-level.atraksi{right:10px;bottom:14px}
+ .mr-question-side{width:min(590px,calc(100vw - 230px))!important;bottom:20px!important;max-height:39dvh!important}
+ .mr-question-card{max-height:29dvh!important}
+}
+@media(max-width:600px){
+ .mr-corner-controls .mr-level{width:70px;height:70px;padding:5px 2px!important}
+ .mr-corner-controls .mr-level>b{font-size:20px}
+ .mr-corner-controls .mr-level>span{font-size:7px}
+ .mr-corner-controls .mr-level>small{font-size:7px}
+ .mr-corner-controls .mr-level.kecepatan{left:6px;bottom:9px}
+ .mr-corner-controls .mr-level.turbo{right:6px;bottom:91px}
+ .mr-corner-controls .mr-level.atraksi{right:6px;bottom:9px}
+ .mr-question-side{width:calc(100vw - 150px)!important;bottom:12px!important;max-height:36dvh!important;padding:7px!important}
+ .mr-question-card{max-height:26dvh!important;padding:7px!important}
+ .mr-question-card>p{font-size:12px!important}
+ .mr-question-card button{min-height:32px;padding:6px!important;font-size:10px}
+ .mr-game-boost{display:none!important}
+}
+@media(max-width:380px){
+ .mr-corner-controls .mr-level{width:62px;height:62px}
+ .mr-question-side{width:calc(100vw - 132px)!important}
+ .mr-floating-rank{max-height:24dvh}
+}
