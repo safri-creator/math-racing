@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, Environment, Html, PerspectiveCamera, useGLTF } from "@react-three/drei";
-import { Component, Suspense, useMemo, useRef, type ReactNode } from "react";
+import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
 import * as THREE from "three";
 import { KTX2Loader } from "three-stdlib";
 
@@ -358,12 +358,90 @@ function MotoGpShowcaseBike({ color, progress, lane }: Rider) {
   </group>;
 }
 
+
+
+function ArenaSky() {
+  const geometry = useMemo(() => {
+    const sky = new THREE.SphereGeometry(150, 48, 32);
+    const position = sky.attributes.position;
+    const colors: number[] = [];
+    const stops = [
+      { at: 0.34, color: new THREE.Color("#070d2a") },
+      { at: 0.48, color: new THREE.Color("#20245b") },
+      { at: 0.57, color: new THREE.Color("#71316f") },
+      { at: 0.64, color: new THREE.Color("#df527e") },
+      { at: 0.69, color: new THREE.Color("#ff9b58") },
+      { at: 0.74, color: new THREE.Color("#63306e") },
+      { at: 1, color: new THREE.Color("#080d2c") },
+    ];
+    for (let i = 0; i < position.count; i++) {
+      const t = (position.getY(i) / 150 + 1) / 2;
+      let lower = stops[0], upper = stops[stops.length - 1];
+      for (let j = 0; j < stops.length - 1; j++) if (t >= stops[j].at && t <= stops[j + 1].at) { lower = stops[j]; upper = stops[j + 1]; break; }
+      const mix = THREE.MathUtils.clamp((t - lower.at) / Math.max(0.001, upper.at - lower.at), 0, 1);
+      const color = lower.color.clone().lerp(upper.color, mix);
+      colors.push(color.r, color.g, color.b);
+    }
+    sky.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    return sky;
+  }, []);
+  return <mesh geometry={geometry} position={[0, 0, -35]} renderOrder={-10}>
+    <meshBasicMaterial vertexColors side={THREE.BackSide} depthWrite={false} />
+  </mesh>;
+}
+
+function StadiumCrowd() {
+  const bodies = useRef<THREE.InstancedMesh>(null);
+  const heads = useRef<THREE.InstancedMesh>(null);
+  const people = useMemo(() => {
+    const palette = ["#e7f2ff", "#ff405f", "#13c9ff", "#ffc34d", "#a66cff", "#38e58c", "#f3a0c4"];
+    const result: { x:number; y:number; z:number; color:string; lean:number }[] = [];
+    for (let segment = 0; segment < 18; segment++) for (const side of [-1, 1]) {
+      for (let row = 0; row < 5; row++) for (let col = 0; col < 11; col++) {
+        const seed = segment * 127 + row * 29 + col * 13 + (side > 0 ? 7 : 0);
+        result.push({
+          x: side * 11.4 + (col - 5) * 0.36,
+          y: 2.15 + row * 0.39 + ((seed % 5) * 0.025),
+          z: 7 - segment * 4.7 - 1.4 + row * 0.48 + ((seed % 7) * 0.035),
+          color: palette[seed % palette.length],
+          lean: side * -0.1,
+        });
+      }
+    }
+    return result;
+  }, []);
+  useEffect(() => {
+    if (!bodies.current || !heads.current) return;
+    const body = new THREE.Object3D(), head = new THREE.Object3D();
+    people.forEach((p, i) => {
+      body.position.set(p.x, p.y, p.z); body.rotation.set(0, p.lean, 0); body.scale.set(1, 1 + (i % 3) * 0.08, 1); body.updateMatrix();
+      bodies.current!.setMatrixAt(i, body.matrix); bodies.current!.setColorAt(i, new THREE.Color(p.color));
+      head.position.set(p.x, p.y + 0.29, p.z - (p.lean > 0 ? 0.035 : -0.035)); head.scale.setScalar(0.12); head.updateMatrix();
+      heads.current!.setMatrixAt(i, head.matrix); heads.current!.setColorAt(i, new THREE.Color(i % 5 === 0 ? "#f3c8a8" : "#cbd8ec"));
+    });
+    bodies.current.instanceMatrix.needsUpdate = true; heads.current.instanceMatrix.needsUpdate = true;
+    if (bodies.current.instanceColor) bodies.current.instanceColor.needsUpdate = true;
+    if (heads.current.instanceColor) heads.current.instanceColor.needsUpdate = true;
+  }, [people]);
+  return <>
+    <instancedMesh ref={bodies} args={[undefined, undefined, people.length]} castShadow>
+      <capsuleGeometry args={[0.105, 0.28, 3, 7]} />
+      <meshStandardMaterial roughness={0.78} metalness={0.05} />
+    </instancedMesh>
+    <instancedMesh ref={heads} args={[undefined, undefined, people.length]} castShadow>
+      <sphereGeometry args={[1, 8, 6]} />
+      <meshStandardMaterial roughness={0.82} />
+    </instancedMesh>
+  </>;
+}
+
 function Track() {
   const dashes = useMemo(() => Array.from({ length: 72 }, (_, i) => i), []);
   const lights = useMemo(() => Array.from({ length: 34 }, (_, i) => i), []);
   const grandstandRows = useMemo(() => Array.from({ length: 18 }, (_, i) => i), []);
   return (
     <group>
+      <ArenaSky />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.16, -24]} receiveShadow>
         <planeGeometry args={[180, 220]} />
         <meshStandardMaterial color="#080d19" roughness={0.95} />
@@ -420,6 +498,16 @@ function Track() {
           ))}
         </group>
       ))}
+      {/* Long colored light reflections on the wet asphalt */}
+      {[
+        {x:-3.6,z:0,color:"#d52cff",w:0.12},
+        {x:-2.4,z:-5,color:"#ffbd26",w:0.1},
+        {x:2.1,z:-10,color:"#17eaff",w:0.12},
+        {x:3.6,z:-16,color:"#23ff78",w:0.1},
+        {x:-4.6,z:-22,color:"#147bff",w:0.1},
+      ].map((streak,i)=><mesh key={"reflection-"+i} position={[streak.x,0.092,streak.z]} rotation={[-Math.PI/2,0,(i%2?0.035:-0.035)]}>
+        <planeGeometry args={[streak.w,66-i*5]}/><meshBasicMaterial color={streak.color} transparent opacity={0.28} depthWrite={false}/>
+      </mesh>)}
       <mesh position={[0, 0.09, -25]}>
         <boxGeometry args={[0.07, 0.04, 150]} />
         <meshStandardMaterial color="#ffd35a" emissive="#ffc13b" emissiveIntensity={0.6} />
@@ -440,9 +528,18 @@ function Track() {
         ))}
       </group>
       <group position={[0, 0, -86]}>
-        <mesh position={[0, 6.8, 0]}><boxGeometry args={[14, 1.05, 0.72]} /><meshStandardMaterial color="#08172f" emissive="#173b78" emissiveIntensity={0.85} metalness={0.45} roughness={0.28} /></mesh>
-        {[-1, 1].map((side) => <mesh key={side} position={[side * 6.65, 3.35, 0]}><boxGeometry args={[0.42, 6.7, 0.72]} /><meshStandardMaterial color="#152c56" emissive="#1c8dff" emissiveIntensity={1.3} /></mesh>)}
-        <Html position={[0, 6.85, 0.39]} center distanceFactor={22}><div className="racer-finish mr-ref-finish-banner">▦ FINISH ▦</div></Html>
+        {/* Broad portal silhouette with luminous amber outer frame */}
+        <mesh position={[0, 7.15, -0.12]}><boxGeometry args={[14.7, 1.38, 1.02]} /><meshStandardMaterial color="#ff9c25" emissive="#ff7a12" emissiveIntensity={2.8} metalness={0.45} /></mesh>
+        <mesh position={[0, 7.15, 0.48]}><boxGeometry args={[13.7, 0.94, 0.16]} /><meshStandardMaterial color="#071b42" emissive="#123d8a" emissiveIntensity={0.85} metalness={0.55} /></mesh>
+        {[-1, 1].map((side) => <group key={side}>
+          <mesh position={[side * 6.65, 3.65, -0.12]}><boxGeometry args={[0.82, 7.3, 1.02]} /><meshStandardMaterial color="#ff9c25" emissive="#ff7415" emissiveIntensity={2.2} metalness={0.5} /></mesh>
+          <mesh position={[side * 6.65, 3.65, 0.48]}><boxGeometry args={[0.5, 6.9, 0.16]} /><meshStandardMaterial color="#09204a" emissive="#117dff" emissiveIntensity={1.1} /></mesh>
+          <mesh position={[side * 5.15, 7.65, -0.1]} rotation={[0,0,side * -0.17]}><boxGeometry args={[3.3,0.28,0.85]}/><meshStandardMaterial color="#ffb52f" emissive="#ff8a16" emissiveIntensity={2.5}/></mesh>
+        </group>)}
+        {Array.from({length:18},(_,i)=><mesh key={"finish-check-"+i} position={[(i-8.5)*0.72,7.14,0.59]}>
+          <boxGeometry args={[0.54,0.46,0.09]}/><meshBasicMaterial color={i%2===Math.floor(i/9)%2?"#f5f7ff":"#07101f"}/>
+        </mesh>)}
+        <Html position={[0, 7.18, 0.7]} center distanceFactor={22}><div className="racer-finish mr-ref-finish-banner">FINISH</div></Html>
       </group>
       {/* stadium grandstands and LED boards */}
       {lights.map((i) => {
@@ -463,6 +560,13 @@ function Track() {
         );
       })}
 
+      {/* LED cyan chevrons along both track barriers */}
+      {Array.from({length:16},(_,i)=>[-1,1].map(side=><group key={"arrow-"+i+"-"+side} position={[side*7.95,1.28,27-i*7.1]}>
+        <mesh position={[-0.16,0,0]} rotation={[0,0,-Math.PI/4]}><boxGeometry args={[0.16,0.78,0.12]}/><meshStandardMaterial color="#16dfff" emissive="#00bfff" emissiveIntensity={3.1}/></mesh>
+        <mesh position={[0.16,0,0]} rotation={[0,0,Math.PI/4]}><boxGeometry args={[0.16,0.78,0.12]}/><meshStandardMaterial color="#16dfff" emissive="#00bfff" emissiveIntensity={3.1}/></mesh>
+        <pointLight position={[0,0,0.5]} color="#00aaff" intensity={0.7} distance={3}/>
+      </group>))}
+      <StadiumCrowd />
       {/* Grandstands with illuminated seating and crowd silhouettes */}
       {grandstandRows.map((i) => [-1, 1].map((side) => (
         <group key={`stand-${i}-${side}`} position={[side * 11.4, 0, 7 - i * 4.7]}>
