@@ -250,3 +250,90 @@
  .mr-teacher-arena{height:clamp(320px,52vh,520px)}
  .mr-teacher-arena .racing-canvas{min-height:320px}
 }
+
+
+/* Landing page refresh: broadcast-style race presentation; visual-only classes. */
+.mr-home{position:relative;background:radial-gradient(ellipse at 72% 35%,#102d60 0%,#07152f 38%,#030817 76%);color:#f4f8ff}
+.mr-home:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(#3e83c51a 1px,transparent 1px),linear-gradient(90deg,#3e83c51a 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,#000,transparent 78%)}
+.mr-home-header{min-height:86px;border-bottom:1px solid #75baff20}
+.mr-home-brand{display:flex;flex-direction:column;gap:1px;text-decoration:none}
+.mr-home-brand-main{font:italic 950 25px Orbitron,sans-serif;letter-spacing:-1.4px;color:#f1f5ff}
+.mr-home-brand-main b{color:#ffc52e}
+.mr-home-brand small{font:italic 800 10px Rajdhani,sans-serif;letter-spacing:4px;color:#9bc9ff}
+.mr-home-events{font:800 15px Rajdhani;color:#c7e4ff;letter-spacing:.4px}
+.mr-home-hero{min-height:690px}
+.mr-home-copy{max-width:720px}
+.mr-home-kicker{display:inline-flex;align-items:center;gap:10px;padding:10px 17px;border:1px solid #26d9f377;border-radius:999px;background:#071d35c9;color:#7beaff;font:900 11px Rajdhani;letter-spacing:3px;box-shadow:0 0 24px #00bfff18}
+.mr-home-kicker span{width:8px;height:8px;border-radius:50%;background:#4cf0a5;box-shadow:0 0 12px #4cf0a5}
+.mr-home-season{display:flex;align-items:center;gap:8px;margin-top:27px;color:#f9bd39;font:900 10px Rajdhani;letter-spacing:2px}
+.mr-home-copy h1{margin-top:15px;max-width:700px;font:950 clamp(42px,5.2vw,78px)/.99 Orbitron,sans-serif;letter-spacing:-3px;color:#f4f6ff;text-transform:uppercase}
+.mr-home-copy h1 span{display:block;margin-top:8px;background:linear-gradient(95deg,#46e3ef 0%,#4d9cff 48%,#c16aff 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.mr-home-description{max-width:600px;margin-top:25px;color:#b7cce7;font:500 clamp(16px,1.45vw,20px)/1.7 Rajdhani,sans-serif}
+.mr-home-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+.mr-home-stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+.mr-home-stats>div{display:flex;min-width:132px;align-items:center;gap:10px;padding:12px 14px;border:1px solid #397cb85c;border-radius:13px;background:linear-gradient(145deg,#102b4cdd,#071329e8);box-shadow:0 9px 24px #0004}
+.mr-home-stats strong{display:flex;align-items:center;justify-content:center;min-width:30px;color:#ffd15b;font:950 21px Orbitron}
+.mr-home-stats span{color:#9fc9eb;font:900 9px Rajdhani;letter-spacing:1.4px}
+.mr-home-visual{position:relative;isolation:isolate;min-width:0;height:clamp(430px,47vw,650px);border:1px solid #328bdc88;border-radius:24px;background:#030a18;box-shadow:0 28px 75px #0009,0 0 55px #087bff2b;overflow:hidden}
+.mr-home-visual-glow{position:absolute;inset:12% 8%;z-index:-1;border-radius:50%;background:#117cff35;filter:blur(65px)}
+.mr-home-visual-top,.mr-home-visual-bottom{position:absolute;z-index:5;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:linear-gradient(90deg,#06152ceF,#071329aa);font:900 10px Rajdhani;letter-spacing:1.8px;color:#a8d7ff}
+.mr-home-visual-top{top:0;border-bottom:1px solid #4caaff42}
+.mr-home-visual-top span{display:flex;align-items:center;gap:8px;color:#65f3b0}
+.mr-home-visual-top i{width:7px;height:7px;border-radius:50%;background:#ff405b;box-shadow:0 0 12px #ff405b}
+.mr-home-visual-top b{color:#ffd15b}
+.mr-home-scene{position:absolute;inset:42px 0 34px}
+.mr-home-scene>.racing-canvas,.mr-home-scene>div{width:100%;height:100%;min-height:0!important}
+.mr-home-rider-card{position:absolute;z-index:6;display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid #57c8ff88;border-radius:11px;background:#06162be8;box-shadow:0 8px 24px #0008,0 0 18px #169dff35;backdrop-filter:blur(10px)}
+.mr-home-rider-one{left:18px;bottom:92px}
+.mr-home-rider-two{right:18px;bottom:125px}
+.mr-home-rider-card div{display:flex;flex-direction:column;gap:2px}
+.mr-home-rider-card b{font:900 10px Orbitron;color:#fff}
+.mr-home-rider-card small{font:800 8px Rajdhani;letter-spacing:1px;color:#7fcfff}
+.mr-home-rider-card strong{font:950 20px Orbitron;color:#ffd15b}
+.mr-home-rider-dot{width:9px;height:9px;border-radius:50%;box-shadow:0 0 12px currentColor}
+.mr-home-rider-dot.red{background:#ff405b;color:#ff405b}
+.mr-home-rider-dot.cyan{background:#38dcff;color:#38dcff}
+.mr-home-speed{position:absolute;z-index:6;right:18px;top:66px;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #ffc84c80;border-radius:12px;background:#151b2be8;color:#ffd15b}
+.mr-home-speed span{display:flex;flex-direction:column;line-height:1.15}
+.mr-home-speed b{font:900 10px Orbitron}
+.mr-home-speed small{font:800 8px Rajdhani;letter-spacing:1px;color:#b8cce6}
+.mr-home-visual-bottom{bottom:0;border-top:1px solid #4caaff42}
+.mr-home-visual-bottom span:first-child{color:#ffd15b}
+.mr-home-highlights{position:relative}
+.mr-home-feature{display:flex;align-items:flex-start;gap:14px;padding:19px;border:1px solid #28649a88;border-radius:15px;background:linear-gradient(145deg,#102747dd,#071329ed);box-shadow:0 12px 28px #0005}
+.mr-home-feature-icon{display:grid;width:42px;height:42px;flex:none;place-items:center;border:1px solid #34c9f766;border-radius:12px;background:#0b3151;color:#69e7ff}
+.mr-home-feature h2{font:900 12px Orbitron;color:#f4f8ff}
+.mr-home-feature p{margin-top:7px;color:#9ebbd9;font:600 13px/1.5 Rajdhani}
+.mr-home-footer{position:relative;color:#86a9ca;font:700 11px Rajdhani;letter-spacing:1px}
+@media(max-width:1023px){
+ .mr-home-hero{min-height:auto;grid-template-columns:1fr;padding-top:25px}
+ .mr-home-copy{max-width:850px}
+ .mr-home-visual{height:clamp(390px,68vw,590px)}
+}
+@media(max-width:600px){
+ .mr-home-header{min-height:72px;padding-top:12px;padding-bottom:12px}
+ .mr-home-brand-main{font-size:18px}
+ .mr-home-brand small{font-size:8px;letter-spacing:2.5px}
+ .mr-home-header nav{gap:7px}
+ .mr-home-header nav>a>button{padding:9px 11px!important;font-size:10px!important}
+ .mr-home-hero{padding-left:14px;padding-right:14px;gap:20px}
+ .mr-home-kicker{font-size:9px;letter-spacing:1.8px;padding:8px 11px}
+ .mr-home-season{font-size:8px;letter-spacing:1px;margin-top:20px}
+ .mr-home-copy h1{font-size:clamp(34px,10vw,52px);letter-spacing:-1.8px}
+ .mr-home-description{font-size:15px;line-height:1.55;margin-top:18px}
+ .mr-home-stats{gap:7px;margin-top:25px}
+ .mr-home-stats>div{min-width:0;flex:1;padding:9px 7px;gap:5px}
+ .mr-home-stats strong{font-size:15px;min-width:22px}
+ .mr-home-stats span{font-size:7px;letter-spacing:.7px}
+ .mr-home-visual{height:390px;border-radius:16px}
+ .mr-home-visual-top,.mr-home-visual-bottom{padding:10px;font-size:8px;letter-spacing:1px}
+ .mr-home-scene{inset:35px 0 30px}
+ .mr-home-rider-one{left:8px;bottom:64px}
+ .mr-home-rider-two{right:8px;bottom:93px}
+ .mr-home-rider-card{padding:6px 8px;gap:6px}
+ .mr-home-rider-card b{font-size:8px}
+ .mr-home-rider-card small{font-size:7px}
+ .mr-home-rider-card strong{font-size:15px}
+ .mr-home-speed{top:48px;right:8px;padding:6px 8px}
+ .mr-home-highlights{padding-left:14px;padding-right:14px}
+}
