@@ -415,16 +415,16 @@
 .mr-landing-features article b{grid-column:1/3;grid-row:2;text-align:center;color:#f6f8ff;font:900 9px Rajdhani;letter-spacing:.6px}
 .mr-landing-features article small{display:none}
 .mr-landing-race{position:relative;isolation:isolate;min-width:0;min-height:530px;overflow:hidden;border:1px solid #559eff;border-radius:16px;background:linear-gradient(180deg,#091d49 0%,#6b2d63 28%,#fa673e 47%,#162e60 65%,#06132c 100%);box-shadow:0 0 30px #157fff47,inset 0 0 35px #ff9b3a20}
-.mr-landing-race-sky{position:absolute;z-index:-3;inset:0;background:radial-gradient(ellipse at 48% 42%,#ffd17b 0%,#fa754d 19%,#6d3d77 43%,#091d49 72%);opacity:.96}
-.mr-landing-race-glow{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#071a4200 0%,#f96e3a0a 44%,#07152b99 100%),radial-gradient(ellipse at 50% 55%,#ffbd4c6b,transparent 48%);pointer-events:none}
+.mr-landing-race-sky{position:absolute;z-index:-3;inset:0;background:linear-gradient(180deg,#071a3b 0%,#172d61 27%,#713a72 48%,#d45a4b 61%,#243b69 78%,#07152c 100%);opacity:1}
+.mr-landing-race-glow{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,#071a4200 0%,#07152b20 62%,#07152b88 100%),radial-gradient(ellipse at 50% 60%,#ffad3840,transparent 34%);pointer-events:none}
 .mr-landing-race-top,.mr-landing-race-bottom{position:absolute;z-index:8;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:10px 13px;background:linear-gradient(90deg,#06152ceF,#07132999);font:900 9px Rajdhani;letter-spacing:1.2px;color:#d9ecff}
 .mr-landing-race-top{top:0;border-bottom:1px solid #9bcfff55}
 .mr-landing-race-top span{display:flex;align-items:center;gap:7px;color:#8affca}
 .mr-landing-race-top span i{width:7px;height:7px;border-radius:50%;background:#ff304f;box-shadow:0 0 10px #ff304f}
 .mr-landing-race-top b{color:#fff}
-.mr-landing-finish{position:absolute;z-index:3;top:13%;left:50%;transform:translateX(-50%);padding:8px 23px;border:4px solid #ffcb38;border-radius:14px;background:linear-gradient(90deg,#061128,#142b56);box-shadow:0 0 25px #ffb52b,0 0 70px #ff9c2d77;color:#fff;font:italic 1000 clamp(18px,2vw,29px) Orbitron;white-space:nowrap}
-.mr-landing-finish:before,.mr-landing-finish:after{content:"";position:absolute;top:100%;width:7px;height:105px;background:linear-gradient(90deg,#e7a52d,#253b68);box-shadow:0 0 14px #ffc34b}
-.mr-landing-finish:before{left:9px}.mr-landing-finish:after{right:9px}
+
+
+
 .mr-landing-scene{position:absolute;z-index:2;inset:23% 0 0;overflow:hidden;opacity:1;filter:saturate(1.12) contrast(1.08)}
 .mr-landing-scene>.racing-canvas,.mr-landing-scene>div{width:100%;height:100%;min-height:0!important}
 .mr-landing-race-label{position:absolute;z-index:7;display:flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid #6de4ff;border-radius:8px;background:#071a35ed;box-shadow:0 0 15px #008cff66;color:#fff;font:800 9px Rajdhani}
@@ -438,7 +438,7 @@
 .mr-landing footer{padding:8px 15px 12px;text-align:center;color:#759ac6;font:700 8px Rajdhani;letter-spacing:1.2px}
 @media(min-width:1200px){.mr-landing-hero{min-height:590px}.mr-landing-race{min-height:555px}}
 @media(max-width:900px){.mr-landing-hero{grid-template-columns:minmax(300px,.9fr) minmax(0,1.1fr);min-height:510px}.mr-landing-copy h1{font-size:clamp(31px,4.4vw,45px)}.mr-landing-race{min-height:490px}.mr-landing-nav nav{gap:12px}}
-@media(max-width:680px){.mr-landing{padding:5px}.mr-landing-frame{min-height:calc(100vh - 10px);border-radius:13px}.mr-landing-nav{height:auto;min-height:58px;padding:9px 11px;gap:8px}.mr-landing-brandline{font-size:15px}.mr-landing-brand small{font-size:6px;padding-left:15px}.mr-landing-nav nav{gap:8px}.mr-landing-nav nav>a:not(.mr-landing-login){display:none}.mr-landing-nav nav>a.mr-landing-login{padding:8px 12px;font-size:10px}.mr-landing-hero{grid-template-columns:1fr;gap:12px;padding:14px 11px 10px}.mr-landing-copy{padding:10px 5px 0}.mr-landing-copy h1{font-size:clamp(38px,10vw,57px);letter-spacing:-1.7px}.mr-landing-description{font-size:14px;margin-top:12px}.mr-landing-ctas{margin-top:15px}.mr-landing-ctas a{min-height:39px;padding:0 12px;font-size:10px}.mr-landing-features{margin-top:14px}.mr-landing-features article{min-height:68px;padding:6px}.mr-landing-race{min-height:390px;height:390px}.mr-landing-finish{top:13%;padding:6px 17px;font-size:17px}.mr-landing-scene{inset:24% 0 0}.mr-landing-race-label.red{left:3%;bottom:40%}.mr-landing-race-label.blue{right:3%;bottom:30%}.mr-landing-lower{grid-template-columns:1fr;padding:0 11px 10px}}
+@media(max-width:680px){.mr-landing{padding:5px}.mr-landing-frame{min-height:calc(100vh - 10px);border-radius:13px}.mr-landing-nav{height:auto;min-height:58px;padding:9px 11px;gap:8px}.mr-landing-brandline{font-size:15px}.mr-landing-brand small{font-size:6px;padding-left:15px}.mr-landing-nav nav{gap:8px}.mr-landing-nav nav>a:not(.mr-landing-login){display:none}.mr-landing-nav nav>a.mr-landing-login{padding:8px 12px;font-size:10px}.mr-landing-hero{grid-template-columns:1fr;gap:12px;padding:14px 11px 10px}.mr-landing-copy{padding:10px 5px 0}.mr-landing-copy h1{font-size:clamp(38px,10vw,57px);letter-spacing:-1.7px}.mr-landing-description{font-size:14px;margin-top:12px}.mr-landing-ctas{margin-top:15px}.mr-landing-ctas a{min-height:39px;padding:0 12px;font-size:10px}.mr-landing-features{margin-top:14px}.mr-landing-features article{min-height:68px;padding:6px}.mr-landing-race{min-height:390px;height:390px}.mr-landing-scene{inset:24% 0 0}.mr-landing-race-label.red{left:3%;bottom:40%}.mr-landing-race-label.blue{right:3%;bottom:30%}.mr-landing-lower{grid-template-columns:1fr;padding:0 11px 10px}}
 
 @media(min-width:681px) and (max-width:900px){
  .mr-landing{padding:5px}
@@ -461,7 +461,7 @@
  .mr-landing-features article strong{font-size:15px}
  .mr-landing-features article b{font-size:7px}
  .mr-landing-race{min-height:340px;height:100%;border-radius:12px}
- .mr-landing-finish{font-size:17px;padding:5px 14px;border-width:3px}
+ 
  .mr-landing-scene{inset:23% 0 0}
  .mr-landing-race-top,.mr-landing-race-bottom{padding:7px 9px;font-size:7px}
  .mr-landing-race-label{font-size:7px;padding:4px 6px}
