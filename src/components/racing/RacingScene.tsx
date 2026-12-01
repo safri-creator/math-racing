@@ -260,7 +260,7 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
         <meshBasicMaterial color="#20cfff" transparent opacity={0.72} />
       </mesh>
       {showcase ? <Html position={[0, 2.45, -0.18]} center>
-        <div className="mr-ref-racer-label"><b>{rank || "—"}</b><span>{name}</span><i><span style={{width: Math.max(0, Math.min(100, progress)) + "%"}} /></i></div>
+        <div className={"mr-ref-racer-label " + (rank === 1 ? "leader" : "")}><b>{rank || "—"}</b><span>{name}</span><i><span style={{width: Math.max(0, Math.min(100, progress)) + "%"}} /></i></div>
       </Html> : <Html position={[0, 2.2, 0]} center distanceFactor={14}>
         <div className="racer-tag"><b>#{rank || "—"}</b> {isPlayer ? "ANDA · " : ""}{name}<small>{Math.round(progress)}% PROGRES</small></div>
       </Html>}
@@ -346,7 +346,7 @@ function MotoGpShowcaseBike({ color, progress, lane, name, rank = 0 }: Rider) {
   return <group position={[x, 0.05, z]} rotation={[0, Math.PI, 0]} scale={1.62}>
     <primitive object={model} />
     <Html position={[0, 2.55, -0.12]} center>
-      <div className="mr-ref-racer-label"><b>{rank || "—"}</b><span>{name}</span><i><span style={{width: Math.max(0, Math.min(100, progress)) + "%"}} /></i></div>
+      <div className={"mr-ref-racer-label " + (rank === 1 ? "leader" : "")}><b>{rank || "—"}</b><span>{name}</span><i><span style={{width: Math.max(0, Math.min(100, progress)) + "%"}} /></i></div>
     </Html>
     <group position={[0, 0.82, 0.08]}>
       <mesh position={[0, 0.22, -0.22]} rotation={[-0.92, 0, 0]} castShadow><capsuleGeometry args={[0.19, 0.38, 7, 16]} /><meshStandardMaterial color={color} roughness={0.68}/></mesh>
