@@ -699,20 +699,20 @@ export default function RacingScene({
           <directionalLight position={[8, 18, 10]} intensity={2.2} castShadow shadow-mapSize={[1024, 1024]} />
           <pointLight position={[-10, 8, -25]} color="#248bff" intensity={65} distance={60} />
           <pointLight position={[10, 8, -35]} color="#a22dff" intensity={60} distance={60} />
-          <Suspense fallback={null}>
-            <PerspectiveCamera makeDefault position={showcase ? [0, 7.0, 21] : [0, 11.5, 25]} fov={showcase ? 52 : 60} />
-            <Track />
-            {defaults.map((r) => showcase ? (
-              <MotorcycleModelBoundary key={r.id} fallback={<Bike {...r} showcase />}>
-                <Suspense fallback={<Bike {...r} showcase />}>
-                  <MotoGpShowcaseBike {...r} />
-                </Suspense>
-              </MotorcycleModelBoundary>
-            ) : <Bike key={r.id} {...r} rank={r.rank} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />)}
-            <CameraRig riders={defaults} showcase={showcase} />
-            <ContactShadows position={[0, -0.02, 0]} opacity={0.38} blur={2.8} scale={45} />
-            <Environment preset="night" />
-          </Suspense>
+          {/* Keep the core arena synchronous: optional HDR environment/model downloads
+              must never suspend the entire track and leave a blank canvas. */}
+          <PerspectiveCamera makeDefault position={showcase ? [0, 7.0, 21] : [0, 11.5, 25]} fov={showcase ? 52 : 60} />
+          <Track />
+          {defaults.map((r) => showcase ? (
+            <MotorcycleModelBoundary key={r.id} fallback={<Bike {...r} showcase />}>
+              <Suspense fallback={<Bike {...r} showcase />}>
+                <MotoGpShowcaseBike {...r} />
+              </Suspense>
+            </MotorcycleModelBoundary>
+          ) : <Bike key={r.id} {...r} rank={r.rank} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />)}
+          <CameraRig riders={defaults} showcase={showcase} />
+          <ContactShadows position={[0, -0.02, 0]} opacity={0.38} blur={2.8} scale={45} />
+          {!showcase && <Suspense fallback={null}><Environment preset="night" /></Suspense>}
         </Canvas>
       </RacingCanvasBoundary>
     </div>
