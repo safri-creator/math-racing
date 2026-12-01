@@ -3,6 +3,7 @@ name: Build Next.js and deploy Vercel staging
 # Role-specific sign-in routes are validated by the same production build.
 # Recovery and certificate-verification screens share the same responsive theme.
 # Security smoke tests follow the shared login form module.
+# Public landing links point to the matching destination pages.
 
 on:
   push:
