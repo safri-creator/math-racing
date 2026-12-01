@@ -23,14 +23,16 @@ export default async function TeacherHome() {
     .limit(8);
   if (eventError) throw new Error(eventError.message);
 
-  const eventIds = (events || []).map((event) => event.id);
-  const { count: eventCount, error: eventCountError } = await sb.from("events")
-    .select("id", { count: "exact", head: true })
+  const { data: allEvents, error: allEventsError } = await sb.from("events")
+    .select("id,status")
     .eq("teacher_id", user.id);
+  if (allEventsError) throw new Error(allEventsError.message);
+  const eventIds = (allEvents || []).map((event) => event.id);
+  const eventCount = eventIds.length;
   const { count: questionCount, error: questionError } = await sb.from("questions")
     .select("id", { count: "exact", head: true })
     .eq("owner_id", user.id);
-  if (eventCountError || questionError) throw new Error(eventCountError?.message || questionError?.message);
+  if (questionError) throw new Error(questionError.message);
 
   const { data: competitions, error: competitionError } = eventIds.length
     ? await sb.from("competitions").select("id,status").in("event_id", eventIds)
@@ -44,7 +46,7 @@ export default async function TeacherHome() {
   if (participantError) throw new Error(participantError.message);
 
   const finishedCount = (competitions || []).filter((competition) => ["finished", "completed"].includes(competition.status)).length;
-  const activeCount = (events || []).filter((event) => ["active", "running", "waiting", "scheduled"].includes(event.status)).length;
+  const activeCount = (allEvents || []).filter((event) => ["active", "running", "waiting", "scheduled"].includes(event.status)).length;
   const stats = [
     { icon: Trophy, label: "EVENT SAYA", value: eventCount || 0, tone: "gold" },
     { icon: Users, label: "PESERTA", value: participantCount || 0, tone: "cyan" },
