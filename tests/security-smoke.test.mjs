@@ -206,7 +206,7 @@ test("3D showcase sky remains visible beyond the scene fog and riders are spread
  has(scene,"depthWrite={false} fog={false}");
  has(scene,"const z = -15 - (Math.min(100, Math.max(0, progress)) - 40) * 1.9;");
  has(scene,"new THREE.Vector3(0, 7.0, 21)");
- has(scene,"new THREE.Vector3(0, 1.05, -34)");
+ has(scene,"new THREE.Vector3(0, 1.0, -34)");
 });
 
 
