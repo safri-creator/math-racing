@@ -622,6 +622,12 @@ function Track() {
           <pointLight position={[-side * 0.7, 7.7, 0]} color={i % 2 ? "#45cfff" : "#a65cff"} intensity={5} distance={16} />
         </group>
       )))}
+      {/* Championship flags above the grandstands */}
+      {Array.from({length:12},(_,i)=>[-1,1].map(side=><group key={"stadium-flag-"+i+"-"+side} position={[side*13.6,5.35,13-i*12.5]}>
+        <mesh position={[0,0.75,0]}><cylinderGeometry args={[0.035,0.045,1.5,8]}/><meshStandardMaterial color="#c9d6e8" metalness={0.82}/></mesh>
+        <mesh position={[side*0.48,1.18,0]}><planeGeometry args={[0.96,0.56]}/><meshStandardMaterial color={i%3===0?"#f6f8ff":i%3===1?"#e72c49":"#08234f"} side={THREE.DoubleSide} emissive={i%3===1?"#4a0715":"#07152b"} emissiveIntensity={0.25}/></mesh>
+        <mesh position={[side*0.48,1.18,0.012]}><planeGeometry args={[0.82,0.42]}/><meshBasicMaterial color={i%3===0?"#e52a47":i%3===1?"#f4f7ff":"#ffd33f"} side={THREE.DoubleSide}/></mesh>
+      </group>))}
       {/* Large illuminated circuit identity boards */}
       {[-1, 1].map((side) => (
         <group key={`billboard-${side}`} position={[side * 9.1, 3.1, -35]} rotation={[0, side * -0.18, 0]}>
