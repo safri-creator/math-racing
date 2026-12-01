@@ -1779,3 +1779,157 @@ button:disabled{cursor:not-allowed}
 .mr-motion-rider--green > i { background-position: -65.6cqw -27.75cqw !important; }
 .mr-motion-rider--yellow > i { background-position: -56.4cqw -31.88cqw !important; }
 .mr-motion-rider--purple > i { background-position: -42.4cqw -37.05cqw !important; }
+
+
+/* ================================================================
+   MATH RACING — FINAL VIEWPORT + RIDER MOTION CORRECTION
+   Fit the whole 1677:938 artwork inside the *visible* browser viewport.
+   Fill any unused viewport area with a brightened, blurred copy of the
+   same artwork; never crop the logo, header buttons, finish gate or bikes.
+   ================================================================ */
+.mr-exact-home {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  background: #02091c !important;
+}
+.mr-exact-home::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  inset: -32px !important;
+  pointer-events: none !important;
+  background-image: url("/math-racing-reference.png") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  filter: blur(22px) brightness(.62) saturate(1.28) !important;
+  transform: scale(1.05) !important;
+}
+.mr-exact-artwork {
+  position: relative !important;
+  z-index: 1 !important;
+  container-type: inline-size !important;
+  width: min(100vw, 178.78465dvh) !important;
+  height: auto !important;
+  max-width: 100vw !important;
+  max-height: 100dvh !important;
+  aspect-ratio: 1677 / 938 !important;
+  flex: none !important;
+  margin: 0 auto !important;
+  overflow: visible !important;
+  transform: none !important;
+}
+.mr-exact-reference {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+}
+.mr-exact-motion {
+  position: absolute !important;
+  z-index: 2 !important;
+  inset: 0 !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+.mr-motion-wheel { display: none !important; }
+
+/* Each animated layer uses a full rider-and-bike source window. The blur
+   underlay masks the stationary copy while the complete crop leans as one
+   object around the rear-wheel contact area. */
+.mr-motion-rider {
+  position: absolute !important;
+  z-index: 2 !important;
+  display: block !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  clip-path: var(--rider-clip) !important;
+  -webkit-clip-path: var(--rider-clip) !important;
+  transform-origin: 50% 84% !important;
+  animation: mr-whole-bike-weave 2.65s ease-in-out infinite !important;
+  will-change: transform;
+}
+.mr-motion-rider::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -1.5% !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  clip-path: var(--rider-clip) !important;
+  -webkit-clip-path: var(--rider-clip) !important;
+  backdrop-filter: blur(13px) brightness(.38) saturate(.78) !important;
+  -webkit-backdrop-filter: blur(13px) brightness(.38) saturate(.78) !important;
+}
+.mr-motion-rider > i {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  display: block !important;
+  background-image: url("/math-racing-reference.png") !important;
+  background-repeat: no-repeat !important;
+  background-size: 100cqw 55.9332cqw !important;
+  background-position: var(--rider-bg-x) var(--rider-bg-y) !important;
+  clip-path: var(--rider-clip) !important;
+  -webkit-clip-path: var(--rider-clip) !important;
+  transform-origin: 50% 84% !important;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)) !important;
+  will-change: transform;
+}
+.mr-motion-rider--red {
+  left: 80.2% !important; top: 36.0% !important; width: 10.2% !important; height: 18.4% !important;
+  --rider-bg-x: -80.2cqw !important; --rider-bg-y: -20.13cqw !important;
+  --rider-clip: polygon(42% 0%,61% 3%,77% 13%,91% 27%,100% 43%,96% 60%,87% 77%,76% 94%,61% 100%,45% 98%,31% 89%,19% 76%,8% 61%,3% 45%,12% 28%,26% 12%) !important;
+}
+.mr-motion-rider--blue {
+  left: 71.4% !important; top: 41.0% !important; width: 13.0% !important; height: 20.8% !important;
+  --rider-bg-x: -71.4cqw !important; --rider-bg-y: -22.93cqw !important;
+  --rider-clip: polygon(39% 0%,59% 3%,77% 13%,91% 29%,100% 46%,95% 64%,85% 82%,70% 98%,54% 100%,39% 94%,25% 82%,12% 67%,2% 49%,8% 30%,23% 13%) !important;
+}
+.mr-motion-rider--green {
+  left: 64.0% !important; top: 49.0% !important; width: 13.5% !important; height: 24.5% !important;
+  --rider-bg-x: -64.0cqw !important; --rider-bg-y: -27.41cqw !important;
+  --rider-clip: polygon(39% 0%,58% 3%,76% 13%,91% 28%,100% 45%,96% 64%,86% 82%,72% 97%,55% 100%,39% 94%,24% 82%,11% 66%,1% 48%,8% 29%,23% 12%) !important;
+}
+.mr-motion-rider--yellow {
+  left: 53.5% !important; top: 57.0% !important; width: 17.0% !important; height: 31.5% !important;
+  --rider-bg-x: -53.5cqw !important; --rider-bg-y: -31.88cqw !important;
+  --rider-clip: polygon(38% 0%,55% 2%,72% 10%,87% 23%,98% 39%,100% 56%,92% 73%,79% 89%,65% 100%,49% 99%,34% 91%,20% 78%,8% 63%,0% 46%,11% 28%,25% 12%) !important;
+}
+.mr-motion-rider--purple {
+  left: 40.0% !important; top: 66.0% !important; width: 20.0% !important; height: 34.0% !important;
+  --rider-bg-x: -40.0cqw !important; --rider-bg-y: -36.91cqw !important;
+  --rider-clip: polygon(38% 0%,56% 1%,73% 9%,88% 22%,99% 39%,100% 56%,92% 73%,79% 89%,64% 100%,47% 100%,31% 93%,17% 81%,5% 65%,0% 47%,9% 29%,24% 12%) !important;
+}
+@keyframes mr-whole-bike-weave {
+  0%, 100% { transform: translate3d(-1.7%, 0, 0) rotate(-5.5deg); }
+  50% { transform: translate3d(1.7%, -.35%, 0) rotate(5.5deg); }
+}
+.mr-motion-rider--red { animation-delay: -.10s !important; }
+.mr-motion-rider--blue { animation-delay: -.60s !important; }
+.mr-motion-rider--green { animation-delay: -1.10s !important; }
+.mr-motion-rider--yellow { animation-delay: -1.60s !important; }
+.mr-motion-rider--purple { animation-delay: -2.10s !important; }
+
+@media (max-width: 600px) {
+  .mr-exact-home::before {
+    filter: blur(20px) brightness(.68) saturate(1.3) !important;
+    background-position: center center !important;
+  }
+  .mr-motion-rider { animation-duration: 3.1s !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mr-motion-rider { animation: none !important; transform: none !important; }
+  .mr-motion-streak { animation: none !important; opacity: .16 !important; }
+}
