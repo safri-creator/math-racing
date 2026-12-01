@@ -351,8 +351,10 @@ function MotoGpShowcaseBike({ color, progress, lane, name, rank = 0 }: Rider) {
   const wheels = useMemo(() => { const found: THREE.Object3D[] = []; model.traverse((node) => { if (node.name === "wheel_F" || node.name === "wheel_R") found.push(node); }); return found; }, [model]);
   useFrame((_, delta) => { if (!prefersReducedMotion) wheels.forEach((wheel) => { wheel.rotation.x -= delta * (8 + progress * 0.08); }); });
   const x = (lane - 2) * 2.6;
-  const z = -Math.min(100, Math.max(0, progress)) * PROGRESS_TO_TRACK_UNIT;
-  return <group position={[x, 0.05, z]} rotation={[0, Math.PI, 0]} scale={1.62}>
+  // The landing-page showcase deliberately spreads the five demo riders from
+  // the foreground toward the finish so the labels and motorcycles are legible.
+  const z = -10 - (Math.min(100, Math.max(0, progress)) - 40) * 1.2;
+  return <group position={[x, 0.05, z]} rotation={[0, Math.PI, 0]} scale={1.82}>
     <primitive object={model} />
     <Html position={[0, 2.55, -0.12]} center>
       <div className={"mr-ref-racer-label " + (rank === 1 ? "leader" : "")}><b>{rank || "—"}</b><span>{name}</span><i><span style={{width: Math.max(0, Math.min(100, progress)) + "%"}} /></i></div>
@@ -400,7 +402,7 @@ function ArenaSky() {
     return sky;
   }, []);
   return <mesh geometry={geometry} position={[0, 0, -35]} renderOrder={-10}>
-    <meshBasicMaterial vertexColors side={THREE.BackSide} depthWrite={false} />
+    <meshBasicMaterial vertexColors side={THREE.BackSide} depthWrite={false} fog={false} />
   </mesh>;
 }
 
@@ -653,8 +655,8 @@ function CameraRig({ riders, showcase = false }: { riders: Rider[]; showcase?: b
   const prefersReducedMotion = useReducedMotion();
   useFrame((state, delta) => {
     if (showcase) {
-      const cameraTarget = new THREE.Vector3(0, 5.6, 18);
-      const lookTarget = new THREE.Vector3(0, 1.0, -40);
+      const cameraTarget = new THREE.Vector3(0, 7.0, 21);
+      const lookTarget = new THREE.Vector3(0, 1.05, -34);
       if (prefersReducedMotion) state.camera.position.copy(cameraTarget);
       else state.camera.position.lerp(cameraTarget, 1 - Math.exp(-delta * 2.2));
       state.camera.lookAt(lookTarget);
@@ -690,7 +692,7 @@ export default function RacingScene({
   return (
     <div className={`racing-canvas ${className}`}>
       <RacingCanvasBoundary>
-        <Canvas shadows dpr={showcase ? [1, 1.25] : [1, 1.6]} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }} camera={{ position: showcase ? [0, 5.6, 18] : [0, 11.5, 25], fov: showcase ? 48 : 60 }}>
+        <Canvas shadows dpr={showcase ? [1, 1.25] : [1, 1.6]} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }} camera={{ position: showcase ? [0, 7.0, 21] : [0, 11.5, 25], fov: showcase ? 52 : 60 }}>
           <fog attach="fog" args={["#060b18", 35, 125]} />
           <ambientLight intensity={0.85} />
           <hemisphereLight args={["#a9d7ff", "#11152b", 1.1]} />
@@ -698,7 +700,7 @@ export default function RacingScene({
           <pointLight position={[-10, 8, -25]} color="#248bff" intensity={65} distance={60} />
           <pointLight position={[10, 8, -35]} color="#a22dff" intensity={60} distance={60} />
           <Suspense fallback={null}>
-            <PerspectiveCamera makeDefault position={showcase ? [0, 5.6, 18] : [0, 11.5, 25]} fov={showcase ? 48 : 60} />
+            <PerspectiveCamera makeDefault position={showcase ? [0, 7.0, 21] : [0, 11.5, 25]} fov={showcase ? 52 : 60} />
             <Track />
             {defaults.map((r) => showcase ? (
               <MotorcycleModelBoundary key={r.id} fallback={<Bike {...r} showcase />}>
