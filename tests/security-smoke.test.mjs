@@ -168,3 +168,24 @@ test("landing showcase has five ordered diagonal racers with the reference color
  has(scene,"rank?: number");
  has(scene,"alpha: true");
 });
+
+
+test("3D homepage arena has sunset sky, crowd, illuminated chevrons and a full finish gantry",async()=>{
+ const scene=await read("src/components/racing/RacingScene.tsx");
+ has(scene,"function ArenaSky()");
+ has(scene,"function StadiumCrowd()");
+ has(scene,"<StadiumCrowd />");
+ has(scene,"Long colored light reflections on the wet asphalt");
+ has(scene,"LED cyan chevrons along both track barriers");
+ has(scene,"finish-check-");
+ has(scene,"mr-ref-finish-banner");
+});
+
+test("showcase leaderboard labels are anchored to each 3D motorcycle, not fixed screen coordinates",async()=>{
+ const page=await read("src/app/page.tsx");
+ const scene=await read("src/components/racing/RacingScene.tsx");
+ assert.ok(!page.includes("mr-ref-racer-labels"),"fixed-position overlay labels must not be used");
+ has(scene,'className={"mr-ref-racer-label " + (rank === 1 ? "leader" : "")}');
+ has(scene,'<Html position={[0, 2.55, -0.12]} center>');
+ has(scene,"Math.max(0, Math.min(100, progress))");
+});
