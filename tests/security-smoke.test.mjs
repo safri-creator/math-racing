@@ -190,3 +190,21 @@ test("showcase leaderboard labels are anchored to each 3D motorcycle, not fixed 
  has(scene,'<Html position={[0, 2.55, -0.12]} center>');
  has(scene,"Math.max(0, Math.min(100, progress))");
 });
+
+
+test("desktop homepage stays fully visible at laptop heights and the hero is not dimmed by the frame overlay",async()=>{
+ const css=await read("src/app/globals.css");
+ has(css,".mr-ref-frame:after{z-index:1!important}");
+ has(css,".mr-ref-hero{z-index:2!important}");
+ has(css,".mr-ref-frame{height:100svh!important;min-height:0!important}");
+ has(css,"@media(min-width:761px) and (max-height:820px)");
+ has(css,".mr-ref-features article{");
+});
+
+test("3D showcase sky remains visible beyond the scene fog and riders are spread toward the foreground",async()=>{
+ const scene=await read("src/components/racing/RacingScene.tsx");
+ has(scene,"depthWrite={false} fog={false}");
+ has(scene,"const z = -10 - (Math.min(100, Math.max(0, progress)) - 40) * 1.2;");
+ has(scene,"new THREE.Vector3(0, 7.0, 21)");
+ has(scene,"new THREE.Vector3(0, 1.05, -34)");
+});
