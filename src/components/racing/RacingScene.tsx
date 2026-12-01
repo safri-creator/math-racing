@@ -13,6 +13,7 @@ type Rider = {
   color: string;
   lane: number;
   fallen?: boolean;
+  rank?: number;
 };
 const PROGRESS_TO_TRACK_UNIT = 0.88;
 const TRACK_HALF_WIDTH = 8.1;
@@ -258,9 +259,9 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
         <coneGeometry args={[0.19, 1.25, 16]} />
         <meshBasicMaterial color="#20cfff" transparent opacity={0.72} />
       </mesh>
-      <Html position={[0, 2.2, 0]} center distanceFactor={14}>
+      {!showcase && <Html position={[0, 2.2, 0]} center distanceFactor={14}>
         <div className="racer-tag"><b>#{rank || "—"}</b> {isPlayer ? "ANDA · " : ""}{name}<small>{Math.round(progress)}% PROGRES</small></div>
-      </Html>
+      </Html>}
       {fallen && <Html position={[0, 2.8, 0]} center distanceFactor={14}><div className="racer-fallen">MOTOR JATUH</div></Html>}
     </group>
   );
@@ -574,13 +575,9 @@ export default function RacingScene({
           <Suspense fallback={null}>
             <PerspectiveCamera makeDefault position={showcase ? [0, 4.1, 12.5] : [0, 11.5, 25]} fov={showcase ? 42 : 60} />
             <Track />
-            {defaults.map((r) => showcase ? (
-              <MotorcycleModelBoundary key={r.id} fallback={<Bike {...r} showcase />}>
-                <Suspense fallback={<Bike {...r} showcase />}>
-                  <MotoGpShowcaseBike {...r} />
-                </Suspense>
-              </MotorcycleModelBoundary>
-            ) : <Bike key={r.id} {...r} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />)}
+            {defaults.map((r) => (
+              <Bike key={r.id} {...r} rank={r.rank} showcase={showcase} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />
+            ))}
             <CameraRig riders={defaults} showcase={showcase} />
             <ContactShadows position={[0, -0.02, 0]} opacity={0.38} blur={2.8} scale={45} />
             <Environment preset="night" />
