@@ -406,8 +406,8 @@ function StadiumCrowd() {
         const seed = segment * 127 + row * 29 + col * 13 + (side > 0 ? 7 : 0);
         result.push({
           x: side * 11.4 + (col - 5) * 0.36,
-          y: 2.15 + row * 0.39 + ((seed % 5) * 0.025),
-          z: 7 - segment * 4.7 - 1.4 + row * 0.48 + ((seed % 7) * 0.035),
+          y: 0.92 + row * 0.42 + ((seed % 5) * 0.025),
+          z: 7 - segment * 4.7 - 1.45 + row * 0.45 + ((seed % 7) * 0.035),
           color: palette[seed % palette.length],
           lean: side * -0.1,
         });
@@ -575,17 +575,17 @@ function Track() {
       {/* Grandstands with illuminated seating and crowd silhouettes */}
       {grandstandRows.map((i) => [-1, 1].map((side) => (
         <group key={`stand-${i}-${side}`} position={[side * 11.4, 0, 7 - i * 4.7]}>
-          <mesh position={[0, 1.55, 0]} rotation={[0, 0, side * -0.08]}>
-            <boxGeometry args={[4.4, 3.1, 4.3]} />
+          <mesh position={[0, 0.3, 0]} rotation={[0, 0, side * -0.08]}>
+            <boxGeometry args={[4.4, 0.6, 4.3]} />
             <meshStandardMaterial color="#101a31" metalness={0.22} roughness={0.82} />
           </mesh>
           {[0, 1, 2, 3].map((row) => (
-            <mesh key={row} position={[0, 3.05 + row * 0.25, -1.35 + row * 0.55]}>
+            <mesh key={row} position={[0, 0.9 + row * 0.42, -1.35 + row * 0.55]}>
               <boxGeometry args={[4.15, 0.12, 0.32]} />
               <meshStandardMaterial color={row % 2 ? "#182c50" : "#243a62"} emissive={row % 2 ? "#123c70" : "#532c88"} emissiveIntensity={0.22} />
             </mesh>
           ))}
-          <mesh position={[0, 3.9, 1.95]}>
+          <mesh position={[0, 3.15, 1.95]}>
             <boxGeometry args={[4.5, 0.16, 0.18]} />
             <meshStandardMaterial color={i % 2 ? "#28dfff" : "#b35cff"} emissive={i % 2 ? "#079fff" : "#8a32ff"} emissiveIntensity={2.2} />
           </mesh>
