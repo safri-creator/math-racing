@@ -204,7 +204,7 @@ test("desktop homepage stays fully visible at laptop heights and the hero is not
 test("3D showcase sky remains visible beyond the scene fog and riders are spread toward the foreground",async()=>{
  const scene=await read("src/components/racing/RacingScene.tsx");
  has(scene,"depthWrite={false} fog={false}");
- has(scene,"const z = -10 - (Math.min(100, Math.max(0, progress)) - 40) * 1.2;");
+ has(scene,"const z = -15 - (Math.min(100, Math.max(0, progress)) - 40) * 1.9;");
  has(scene,"new THREE.Vector3(0, 7.0, 21)");
  has(scene,"new THREE.Vector3(0, 1.05, -34)");
 });
