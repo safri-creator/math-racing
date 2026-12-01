@@ -18,7 +18,7 @@ export default function LandingPage() {
       <div className="mr-ref-frame">
         <header className="mr-ref-header">
           <Link href="/" className="mr-ref-brand" aria-label="MATH RACING — Beranda">
-            <span className="mr-ref-brandline"><i aria-hidden="true">▦</i><b>MATH</b><strong>RACING</strong></span>
+            <span className="mr-ref-brandline"><span className="mr-ref-checker" aria-hidden="true"/><b>MATH</b><strong>RACING</strong></span>
             <small>Race Your Brain, Be The Champion</small>
           </Link>
           <nav className="mr-ref-header-actions" aria-label="Akun">
