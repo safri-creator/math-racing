@@ -564,8 +564,7 @@ export default function RacingScene({
   return (
     <div className={`racing-canvas ${className}`}>
       <RacingCanvasBoundary>
-        <Canvas shadows dpr={[1, 1.6]} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: showcase ? [0, 4.9, 15.5] : [0, 11.5, 25], fov: showcase ? 46 : 60 }}>
-          <color attach="background" args={["#060b18"]} />
+        <Canvas shadows dpr={[1, 1.6]} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }} camera={{ position: showcase ? [0, 4.9, 15.5] : [0, 11.5, 25], fov: showcase ? 46 : 60 }}>
           <fog attach="fog" args={["#060b18", 35, 125]} />
           <ambientLight intensity={0.85} />
           <hemisphereLight args={["#a9d7ff", "#11152b", 1.1]} />
