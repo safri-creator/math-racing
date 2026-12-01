@@ -1,12 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, CircleHelp, Flag, Gamepad2, Layers3, Lightbulb, LogIn, Radio, Trophy, Users } from "lucide-react";
+import { ArrowRight, BookOpen, CircleHelp, Flag, Gamepad2, Layers3, Lightbulb, LogIn, Radio, Trophy, Users, ShieldCheck } from "lucide-react";
 import { NeonButton } from "@/components/ui/NeonButton";
 import RacingScene from "@/components/racing/RacingScene";
 
 const features = [
-  { icon: Layers3, value: "3", title: "LEVEL SOAL", detail: "Belajar bertahap" },
-  { icon: Gamepad2, value: "3D", title: "RACING ARENA", detail: "Balapan interaktif" },
-  { icon: Trophy, value: "LIVE", title: "LEADERBOARD", detail: "Rebut posisi juara" },
+  { icon: Layers3, value: "3", title: "LEVEL SOAL", detail: "Turbo · Atraksi · Kecepatan" },
+  { icon: Gamepad2, value: "3D", title: "ARENA 3D", detail: "Lintasan balap realistis" },
+  { icon: Radio, value: "LIVE", title: "LIVE RACE", detail: "Pantauan waktu nyata" },
+  { icon: ShieldCheck, value: "ANTI-CHEAT", title: "MODE KETAT", detail: "Kompetisi lebih adil" },
 ];
 
 export default function LandingPage() {
@@ -31,8 +32,9 @@ export default function LandingPage() {
         <section id="beranda" className="mr-landing-hero">
           <div className="mr-landing-copy">
             <p className="mr-landing-eyebrow"><i/> MATHEMATICS RACING COMPETITION</p>
-            <h1>SAATNYA<br/>TAKLUKKAN<br/><em>TANTANGAN</em><br/><em>MATEMATIKA!</em></h1>
-            <p className="mr-landing-description">Jawab soal, pacu motor, aktifkan turbo, dan rebut posisi juara. Kompetisi matematika terasa seperti kejuaraan balap sungguhan.</p>
+            <h1 className="mr-brand-hero">MATH <em>RACING</em></h1>
+            <p className="mr-landing-tagline">Race Your Brain. Be The Champion</p>
+            <p className="mr-landing-description">Platform Kompetisi Matematika Interaktif Berbasis Game Balap Motor 3D. Jawab tantangan, pacu motor, aktifkan turbo, dan rebut podium juara!</p>
             <div className="mr-landing-ctas">
               <Link href="/register" className="mr-landing-register"><Users size={15}/> DAFTAR SEKARANG <ArrowRight size={16}/></Link>
               <Link href="/login" className="mr-landing-enter"><Gamepad2 size={16}/> MASUK KE ARENA</Link>
