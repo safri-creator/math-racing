@@ -965,3 +965,64 @@ button:disabled{cursor:not-allowed}
   color:#ffe04b;font:900 22px Arial,sans-serif;
   text-shadow:0 0 8px #ffb900,0 0 16px #ff8a00;
 }
+
+
+/* === Laptop viewport correction: keep the complete hero visible above the fold === */
+/* The frame tint belongs behind the hero; the old z-index covered and dimmed
+   all hero copy because the hero itself creates a stacking context. */
+.mr-ref-frame:after{z-index:1!important}
+.mr-ref-hero{z-index:2!important}
+@media(min-width:761px){
+  .mr-ref-frame{height:100svh!important;min-height:0!important}
+  .mr-ref-header{top:18px!important}
+  .mr-ref-copy{
+    justify-content:flex-start!important;
+    padding:142px 0 14px 4.2%!important;
+    min-height:0!important;
+  }
+  .mr-ref-copy h1{
+    font-size:clamp(54px,4.05vw,70px)!important;
+    line-height:.91!important;
+    letter-spacing:-2.8px!important;
+  }
+  .mr-ref-description{
+    max-width:560px!important;
+    margin-top:17px!important;
+    font-size:clamp(18px,1.42vw,24px)!important;
+    line-height:1.24!important;
+  }
+  .mr-ref-ctas{margin-top:22px!important;gap:10px!important}
+  .mr-ref-ctas a{
+    min-height:64px!important;
+    padding-left:clamp(13px,1.45vw,23px)!important;
+    padding-right:clamp(13px,1.45vw,23px)!important;
+    font-size:clamp(14px,1.28vw,21px)!important;
+  }
+  .mr-ref-features{margin-top:26px!important;gap:9px!important;max-width:630px!important}
+  .mr-ref-features article{
+    min-height:96px!important;
+    grid-template-rows:39px 25px!important;
+    padding:7px 5px!important;
+    border-radius:19px!important;
+  }
+  .mr-ref-features article strong{font-size:clamp(25px,2.5vw,42px)!important}
+  .mr-ref-features article b{font-size:clamp(11px,1.05vw,16px)!important}
+}
+@media(min-width:761px) and (max-height:820px){
+  .mr-ref-copy{padding-top:112px!important}
+  .mr-ref-copy h1{font-size:clamp(48px,3.7vw,62px)!important}
+  .mr-ref-description{margin-top:12px!important;font-size:clamp(16px,1.25vw,20px)!important}
+  .mr-ref-ctas{margin-top:16px!important}
+  .mr-ref-ctas a{min-height:54px!important}
+  .mr-ref-features{margin-top:18px!important}
+  .mr-ref-features article{min-height:82px!important;grid-template-rows:32px 21px!important}
+}
+@media(min-width:761px) and (max-height:700px){
+  .mr-ref-copy{padding-top:96px!important}
+  .mr-ref-copy h1{font-size:clamp(42px,3.25vw,54px)!important}
+  .mr-ref-description{margin-top:9px!important;font-size:16px!important}
+  .mr-ref-ctas{margin-top:12px!important}
+  .mr-ref-ctas a{min-height:48px!important}
+  .mr-ref-features{margin-top:12px!important}
+  .mr-ref-features article{min-height:70px!important;grid-template-rows:27px 18px!important}
+}
