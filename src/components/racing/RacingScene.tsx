@@ -267,6 +267,54 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
 }
 
 
+
+function RaceSceneFallback() {
+  return (
+    <div className="mr-race-fallback" role="img" aria-label="Pratinjau arena balap MATH RACING">
+      <div className="mr-race-fallback-sky" />
+      <div className="mr-race-fallback-lights"><i /><i /><i /><i /><i /><i /></div>
+      <div className="mr-race-fallback-stands">MATH RACING · GRAND PRIX · MATH RACING · GRAND PRIX</div>
+      <div className="mr-race-fallback-track"><div className="mr-race-fallback-grid" /></div>
+      <div className="mr-race-fallback-finish"><b>FINISH</b></div>
+      <div className="mr-race-fallback-bike red">
+        <svg viewBox="0 0 260 150" aria-hidden="true">
+          <defs><linearGradient id="bikeRed" x2="0" y2="1"><stop stopColor="#ff647c"/><stop offset="1" stopColor="#a80e35"/></linearGradient></defs>
+          <g fill="none" stroke="#080d17" strokeWidth="15"><circle cx="48" cy="112" r="28"/><circle cx="207" cy="112" r="28"/></g>
+          <g fill="none" stroke="#c8d5e8" strokeWidth="4"><circle cx="48" cy="112" r="17"/><circle cx="207" cy="112" r="17"/></g>
+          <path d="M48 112 93 72 150 76 207 112M93 72 116 112 48 112M150 76 170 44 207 112" fill="none" stroke="#aebed2" strokeWidth="8" strokeLinejoin="round"/>
+          <path d="M84 79 Q103 47 148 58 L182 80 161 99 93 99Z" fill="url(#bikeRed)" stroke="#ff9eaf" strokeWidth="3"/>
+          <path d="M142 60 Q157 33 188 44 L204 62 171 74Z" fill="#e9f3ff" opacity=".75"/>
+          <path d="M104 58 Q117 22 147 28 L166 47 145 58Z" fill="#171d2b" stroke="#e4edf8" strokeWidth="3"/>
+          <path d="M117 28 Q129 5 150 15 L158 33 143 43Z" fill="#0d1729" stroke="#ff405f" strokeWidth="4"/>
+          <path d="M98 83 69 62 54 68 81 91" fill="#151e2d" stroke="#ff405f" strokeWidth="5"/>
+          <path d="M165 42 197 38 210 45" fill="none" stroke="#d5e1f0" strokeWidth="5" strokeLinecap="round"/>
+        </svg>
+      </div>
+      <div className="mr-race-fallback-bike blue">
+        <svg viewBox="0 0 260 150" aria-hidden="true">
+          <defs><linearGradient id="bikeBlue" x2="0" y2="1"><stop stopColor="#55e4ff"/><stop offset="1" stopColor="#0755c7"/></linearGradient></defs>
+          <g fill="none" stroke="#080d17" strokeWidth="15"><circle cx="48" cy="112" r="28"/><circle cx="207" cy="112" r="28"/></g>
+          <g fill="none" stroke="#c8d5e8" strokeWidth="4"><circle cx="48" cy="112" r="17"/><circle cx="207" cy="112" r="17"/></g>
+          <path d="M48 112 93 72 150 76 207 112M93 72 116 112 48 112M150 76 170 44 207 112" fill="none" stroke="#aebed2" strokeWidth="8" strokeLinejoin="round"/>
+          <path d="M84 79 Q103 47 148 58 L182 80 161 99 93 99Z" fill="url(#bikeBlue)" stroke="#9bf0ff" strokeWidth="3"/>
+          <path d="M142 60 Q157 33 188 44 L204 62 171 74Z" fill="#e9f3ff" opacity=".75"/>
+          <path d="M104 58 Q117 22 147 28 L166 47 145 58Z" fill="#171d2b" stroke="#e4edf8" strokeWidth="3"/>
+          <path d="M117 28 Q129 5 150 15 L158 33 143 43Z" fill="#0d1729" stroke="#31cfff" strokeWidth="4"/>
+          <path d="M98 83 69 62 54 68 81 91" fill="#151e2d" stroke="#31cfff" strokeWidth="5"/>
+          <path d="M165 42 197 38 210 45" fill="none" stroke="#d5e1f0" strokeWidth="5" strokeLinecap="round"/>
+        </svg>
+      </div>
+      <div className="mr-race-fallback-caption"><b>3D RACING ARENA</b><span>LIVE · RACE YOUR BRAIN</span></div>
+    </div>
+  );
+}
+
+class RacingCanvasBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  state = { hasError: false };
+  static getDerivedStateFromError() { return { hasError: true }; }
+  render() { return this.state.hasError ? <RaceSceneFallback /> : this.props.children; }
+}
+
 class MotorcycleModelBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { hasError: boolean }> {
   state = { hasError: false };
   static getDerivedStateFromError() { return { hasError: true }; }
@@ -514,29 +562,31 @@ export default function RacingScene({
   ];
   return (
     <div className={`racing-canvas ${className}`}>
-      <Canvas shadows dpr={[1, 1.6]} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: showcase ? [0, 4.9, 15.5] : [0, 11.5, 25], fov: showcase ? 46 : 60 }}>
-        <color attach="background" args={["#060b18"]} />
-        <fog attach="fog" args={["#060b18", 35, 125]} />
-        <ambientLight intensity={0.85} />
-        <hemisphereLight args={["#a9d7ff", "#11152b", 1.1]} />
-        <directionalLight position={[8, 18, 10]} intensity={2.2} castShadow shadow-mapSize={[1024, 1024]} />
-        <pointLight position={[-10, 8, -25]} color="#248bff" intensity={65} distance={60} />
-        <pointLight position={[10, 8, -35]} color="#a22dff" intensity={60} distance={60} />
-        <Suspense fallback={null}>
-          <PerspectiveCamera makeDefault position={showcase ? [0, 4.1, 12.5] : [0, 11.5, 25]} fov={showcase ? 42 : 60} />
-          <Track />
-          {defaults.map((r) => showcase ? (
-            <MotorcycleModelBoundary key={r.id} fallback={<Bike {...r} showcase />}>
-              <Suspense fallback={<Bike {...r} showcase />}>
-                <MotoGpShowcaseBike {...r} />
-              </Suspense>
-            </MotorcycleModelBoundary>
-          ) : <Bike key={r.id} {...r} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />)}
-          <CameraRig riders={defaults} showcase={showcase} />
-          <ContactShadows position={[0, -0.02, 0]} opacity={0.38} blur={2.8} scale={45} />
-          <Environment preset="night" />
-        </Suspense>
-      </Canvas>
+      <RacingCanvasBoundary>
+        <Canvas shadows dpr={[1, 1.6]} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: showcase ? [0, 4.9, 15.5] : [0, 11.5, 25], fov: showcase ? 46 : 60 }}>
+          <color attach="background" args={["#060b18"]} />
+          <fog attach="fog" args={["#060b18", 35, 125]} />
+          <ambientLight intensity={0.85} />
+          <hemisphereLight args={["#a9d7ff", "#11152b", 1.1]} />
+          <directionalLight position={[8, 18, 10]} intensity={2.2} castShadow shadow-mapSize={[1024, 1024]} />
+          <pointLight position={[-10, 8, -25]} color="#248bff" intensity={65} distance={60} />
+          <pointLight position={[10, 8, -35]} color="#a22dff" intensity={60} distance={60} />
+          <Suspense fallback={null}>
+            <PerspectiveCamera makeDefault position={showcase ? [0, 4.1, 12.5] : [0, 11.5, 25]} fov={showcase ? 42 : 60} />
+            <Track />
+            {defaults.map((r) => showcase ? (
+              <MotorcycleModelBoundary key={r.id} fallback={<Bike {...r} showcase />}>
+                <Suspense fallback={<Bike {...r} showcase />}>
+                  <MotoGpShowcaseBike {...r} />
+                </Suspense>
+              </MotorcycleModelBoundary>
+            ) : <Bike key={r.id} {...r} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />)}
+            <CameraRig riders={defaults} showcase={showcase} />
+            <ContactShadows position={[0, -0.02, 0]} opacity={0.38} blur={2.8} scale={45} />
+            <Environment preset="night" />
+          </Suspense>
+        </Canvas>
+      </RacingCanvasBoundary>
     </div>
   );
 }
