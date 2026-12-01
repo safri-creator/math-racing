@@ -219,3 +219,14 @@ test("desktop hero scales proportionally to the 1677x938 reference at common lap
  has(css,"min-height:clamp(70px,min(12.4vh,6.9vw),116px)!important");
  has(css,"height:clamp(44px,min(6.6vh,3.7vw),62px)!important");
 });
+
+
+test("3D arena track renders immediately without waiting for remote HDR or motorcycle assets",async()=>{
+ const scene=await read("src/components/racing/RacingScene.tsx");
+ const core=scene.slice(scene.indexOf("{/* Keep the core arena synchronous"),scene.indexOf("</Canvas>"));
+ has(core,"<Track />");
+ has(core,"<CameraRig riders={defaults} showcase={showcase} />");
+ has(core,"<Suspense fallback={null}><Environment preset=\"night\" /></Suspense>");
+ assert.ok(!core.startsWith("<Suspense fallback={null}>"),"the entire scene must not be wrapped in a remote-asset suspense boundary");
+ has(core,"<Suspense fallback={<Bike {...r} showcase />}>");
+});
