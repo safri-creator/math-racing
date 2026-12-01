@@ -590,3 +590,101 @@
  .mr-question-side{position:relative;order:3;left:auto;bottom:auto;transform:none;width:100%;max-height:none;margin-top:8px}
  .mr-game-boost{font-size:10px}
 }
+
+
+/* Responsive application shells: phone, tablet and laptop */
+.mr-teacher-shell{min-height:100vh}
+.mr-teacher-sidebar{position:sticky;top:0;align-self:start;height:100vh;min-height:100vh;overflow-y:auto;overscroll-behavior:contain}
+.mr-teacher-nav{display:grid;gap:7px}
+.mr-teacher-sidebar .sidebar-link{white-space:nowrap}
+.mr-teacher-sidebar>button,.mr-teacher-sidebar form{margin-top:20px}
+.mr-admin-shell{background:radial-gradient(ellipse at 80% 0,#26175b 0,#080d24 48%,#030817 100%);color:#f6f4ff}
+.mr-admin-sidebar{position:sticky;top:0;align-self:start;height:100vh;min-height:100vh;overflow-y:auto;background:linear-gradient(180deg,#100d31,#080d25);box-shadow:8px 0 28px #0005}
+.mr-admin-nav a{display:flex;align-items:center;min-height:40px;padding:9px 11px;border:1px solid transparent;border-radius:9px;color:#ded8ff;font-weight:800;transition:.18s}
+.mr-admin-nav a:hover{border-color:#a855f766;background:linear-gradient(90deg,#43217c,#17204a);color:white;box-shadow:inset 3px 0 #d66bff,0 0 15px #9b45ff2b}
+.mr-admin-main{min-width:0}
+.mr-student-header nav a{white-space:nowrap}
+.mr-student-shell main{width:100%}
+.mr-live{min-width:0}
+.mr-live-head>*{min-width:0}
+.mr-live-head .mr-meta{max-width:100%;overflow-wrap:anywhere}
+.mr-neon-panel,.glass,.stat-card{min-width:0}
+.mr-table{white-space:nowrap}
+.mr-question-card button{min-width:0;overflow-wrap:anywhere}
+.mr-auth-page{background:radial-gradient(ellipse at 50% 10%,#123c83 0,#07132d 45%,#030817 100%);padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.mr-auth-card{border:1px solid #278eff;box-shadow:0 0 30px #078dff3a,0 20px 55px #0008,inset 0 0 25px #128bff12}
+.mr-auth-card h1{color:#fff;text-shadow:0 0 15px #178dff44}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #55e7ff;outline-offset:3px}
+button:disabled{cursor:not-allowed}
+@media(max-width:1023px){
+ .mr-teacher-shell{display:block!important}
+ .mr-teacher-sidebar{position:relative;top:auto;height:auto;min-height:0;overflow:visible;padding:12px 14px!important;border-right:0!important;border-bottom:1px solid #20baff66}
+ .mr-teacher-sidebar>a:first-child{padding:4px 4px 10px!important}
+ .mr-teacher-nav{display:flex!important;gap:7px!important;margin-top:10px!important;padding:2px 1px 7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#247ec8 #07152d}
+ .mr-teacher-nav .sidebar-link{flex:0 0 auto;min-height:38px;padding:8px 11px;font-size:12px;border:1px solid #2774b755;background:#0a1c3a}
+ .mr-teacher-sidebar>button,.mr-teacher-sidebar form{margin-top:9px}
+ .mr-admin-shell{display:block!important}
+ .mr-admin-sidebar{position:relative;top:auto;height:auto;min-height:0;overflow:visible;padding:13px!important;border-right:0!important;border-bottom:1px solid #b34cff66}
+ .mr-admin-nav{display:flex!important;gap:7px!important;margin-top:10px!important;padding:2px 1px 7px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#a855f7 #100b2a}
+ .mr-admin-nav a{flex:0 0 auto;min-height:38px;padding:8px 12px;border:1px solid #8b5cf655;background:#170f3b;white-space:nowrap}
+ .mr-admin-sidebar>button,.mr-admin-sidebar form{margin-top:9px}
+ .mr-stat-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mr-teacher-grid{grid-template-columns:minmax(0,1fr)}
+ .mr-teacher-arena{height:clamp(300px,42vh,460px)}
+}
+@media(max-width:760px){
+ .mr-landing-nav{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+ .mr-landing-nav nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+ .mr-landing-nav nav>a{flex:0 0 auto;height:auto;padding:6px 2px}
+ .mr-landing-nav nav>a.mr-landing-login{padding:8px 13px}
+ .mr-landing-copy{padding:12px 6px}
+ .mr-landing-copy h1.mr-brand-hero{letter-spacing:-1.5px}
+ .mr-landing-description{font-size:15px}
+ .mr-landing-ctas a{flex:1 1 145px}
+ .mr-landing-race{min-height:350px}
+ .mr-landing-lower{grid-template-columns:1fr!important}
+ .mr-teacher-shell>div>header{padding:12px 14px!important}
+ .mr-teacher-shell>div>main{padding:12px!important}
+ .mr-admin-main{padding:12px!important}
+ .mr-stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mr-stat-strip>div{padding:8px}
+ .mr-stat-strip b{font-size:18px}
+ .mr-live-head{align-items:flex-start}
+ .mr-live-head>div:last-child{width:100%}
+ .mr-live-head .mr-meta{font-size:10px}
+ .mr-section-head{align-items:flex-start;flex-wrap:wrap}
+ .mr-teacher-arena{height:340px}
+ .mr-neon-panel{padding:9px}
+ .mr-control-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mr-game-head{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mr-game-stat{border-radius:12px}
+ .mr-game-stat b{font-size:16px}
+ .mr-game-title h1{font-size:13px}
+ .mr-game-center{min-height:560px}
+ .mr-game-scene,.mr-game-scene .racing-canvas{min-height:360px}
+ .mr-game-levels.mr-corner-controls{width:68px}
+ .mr-game-levels.mr-corner-controls .mr-level{min-height:62px}
+ .mr-question-card{padding:11px}
+ .mr-question-card>p{font-size:16px}
+ .mr-question-card button{padding:10px 5px;font-size:12px}
+ .mr-game-status{flex-wrap:wrap;text-align:center}
+ .mr-auth-card{padding:22px!important}
+}
+@media(max-width:420px){
+ .mr-stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mr-game-head{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:7px}
+ .mr-game-stat{padding:6px 4px}
+ .mr-game-stat small{font-size:8px}
+ .mr-game-stat b{font-size:14px}
+ .mr-game-center{min-height:525px}
+ .mr-game-scene,.mr-game-scene .racing-canvas{min-height:330px}
+ .mr-game-levels.mr-corner-controls{width:60px;right:5px;bottom:5px}
+ .mr-game-levels.mr-corner-controls .mr-level{min-height:56px;padding:5px 2px}
+ .mr-game-levels.mr-corner-controls .mr-level span,.mr-game-levels.mr-corner-controls .mr-level small{font-size:7px}
+ .mr-question-card>p{font-size:14px}
+ .mr-question-card button{font-size:11px}
+ .mr-rank-row{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
