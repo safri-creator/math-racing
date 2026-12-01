@@ -125,3 +125,20 @@ test("a student cannot replace an unanswered active question by switching catego
  has(student,"(question&&!force)");
  has(student,"Boolean(question)||player?.status!==\"playing\"");
 });
+
+
+test("role-specific sign-in checks the database role before opening a dashboard",async()=>{
+ const form=await read("src/components/auth/LoginForm.tsx");
+ const routes=await read("src/app/login/[role]/page.tsx");
+ has(form,"profile.role !== expectedRole");
+ has(form,"await sb.auth.signOut()");
+ has(routes,'role === "student"');
+ has(routes,'role === "teacher"');
+ has(routes,'role === "admin"');
+});
+
+test("teacher Live Race provides an event picker when opened from the sidebar",async()=>{
+ const live=await read("src/app/teacher/live/LivePageClient.tsx");
+ has(live,'aria-label="Pilih event untuk dipantau"');
+ has(live,'router.replace("/teacher/live?event=" + data[0].id)');
+});
