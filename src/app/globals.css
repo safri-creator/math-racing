@@ -563,6 +563,7 @@
 @media(max-width:1100px){
  .mr-game-head{grid-template-columns:repeat(3,minmax(0,1fr))}
  .mr-game-grid{grid-template-columns:160px minmax(0,1fr)}
+ .mr-question-side{left:calc(160px + (100% - 160px)/2)}
  .mr-game-levels.mr-corner-controls{right:10px;width:92px}
  .mr-game-levels.mr-corner-controls .mr-level{min-height:72px}
  .mr-question-side{width:min(700px,78%)}
