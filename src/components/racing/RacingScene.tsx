@@ -348,7 +348,7 @@ function Track() {
       </group>
       <group position={[0, 0, -122]}>
         <mesh position={[0, 6.8, 0]}><boxGeometry args={[14, 1.05, 0.72]} /><meshStandardMaterial color="#08172f" emissive="#173b78" emissiveIntensity={0.85} metalness={0.45} roughness={0.28} /></mesh>
-        {[-1, 1].map((side) => <mesh key={side} position={[side * 6.65, 3.35, 0]}><boxGeometry args={[0.42, 6.7, 0.72] /><meshStandardMaterial color="#152c56" emissive="#1c8dff" emissiveIntensity={1.3} /></mesh>)}
+        {[-1, 1].map((side) => <mesh key={side} position={[side * 6.65, 3.35, 0]}><boxGeometry args={[0.42, 6.7, 0.72]} /><meshStandardMaterial color="#152c56" emissive="#1c8dff" emissiveIntensity={1.3} /></mesh>)}
         <Html position={[0, 6.85, 0.39]} center distanceFactor={22}><div className="racer-finish">▦ FINISH ▦</div></Html>
       </group>
       {/* stadium grandstands and LED boards */}
