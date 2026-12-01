@@ -5,6 +5,7 @@ name: Build Next.js and deploy Vercel staging
 # Security smoke tests follow the shared login form module.
 # Public landing links point to the matching destination pages.
 # Teacher Live Race opens with a database-backed event selector.
+# Smoke tests cover role gating and event selection.
 
 on:
   push:
