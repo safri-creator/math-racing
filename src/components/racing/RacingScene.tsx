@@ -16,9 +16,9 @@ type Rider = {
 const PROGRESS_TO_TRACK_UNIT = 0.88;
 const TRACK_HALF_WIDTH = 8.1;
 const LANE_SPACING = 2.6;
-type BikeProps = Rider & { action?: string; isPlayer?: boolean; row?: number; rank?: number };
+type BikeProps = Rider & { action?: string; isPlayer?: boolean; row?: number; rank?: number; showcase?: boolean };
 
-function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, action = "", isPlayer = false }: BikeProps) {
+function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, action = "", isPlayer = false, showcase = false }: BikeProps) {
   const root = useRef<THREE.Group>(null);
   const wheels = useRef<THREE.Group[]>([]);
   const rider = useRef<THREE.Group>(null);
@@ -63,7 +63,7 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
   });
 
   return (
-    <group ref={root} position={[(lane - 2) * 2.6, 0.08, targetZ]}>
+    <group ref={root} position={[(lane - 2) * 2.6, 0.08, targetZ]} scale={showcase ? 1.48 : 1}>
       {/* MotoGP prototype: slick tires, racing rims, brakes and swingarm */}
       {[{ z: -0.98 }, { z: 0.92 }].map((wheel, i) => (
         <group key={i} position={[0, 0.38, wheel.z]} ref={(node) => { if (node) wheels.current[i] = node; }}>
@@ -346,10 +346,10 @@ function Track() {
           </mesh>
         ))}
       </group>
-      <group position={[0, 0, -88]}>
-        <mesh position={[0, 7, 0]}><boxGeometry args={[15, 0.65, 0.55]} /><meshStandardMaterial color="#111c3c" emissive="#542cff" emissiveIntensity={1.8} /></mesh>
-        {[-1, 1].map((side) => <mesh key={side} position={[side * 7.1, 3.5, 0]}><boxGeometry args={[0.45, 7, 0.55]} /><meshStandardMaterial color="#152c56" emissive="#1c8dff" emissiveIntensity={1.3} /></mesh>)}
-        <Html position={[0, 7.6, 0]} center><div className="racer-finish">FINISH</div></Html>
+      <group position={[0, 0, -122]}>
+        <mesh position={[0, 6.8, 0]}><boxGeometry args={[14, 1.05, 0.72]} /><meshStandardMaterial color="#08172f" emissive="#173b78" emissiveIntensity={0.85} metalness={0.45} roughness={0.28} /></mesh>
+        {[-1, 1].map((side) => <mesh key={side} position={[side * 6.65, 3.35, 0]}><boxGeometry args={[0.42, 6.7, 0.72] /><meshStandardMaterial color="#152c56" emissive="#1c8dff" emissiveIntensity={1.3} /></mesh>)}
+        <Html position={[0, 6.85, 0.39]} center distanceFactor={22}><div className="racer-finish">▦ FINISH ▦</div></Html>
       </group>
       {/* stadium grandstands and LED boards */}
       {lights.map((i) => {
@@ -437,8 +437,8 @@ function Track() {
 function CameraRig({ riders, showcase = false }: { riders: Rider[]; showcase?: boolean }) {
   useFrame((state, delta) => {
     if (showcase) {
-      const cameraTarget = new THREE.Vector3(0, 5.4, 12.5);
-      const lookTarget = new THREE.Vector3(0, 1.0, -27);
+      const cameraTarget = new THREE.Vector3(0, 4.9, 15.5);
+      const lookTarget = new THREE.Vector3(0, 1.05, -34);
       state.camera.position.lerp(cameraTarget, 1 - Math.exp(-delta * 2.2));
       state.camera.lookAt(lookTarget);
       return;
@@ -471,7 +471,7 @@ export default function RacingScene({
   ];
   return (
     <div className={`racing-canvas ${className}`}>
-      <Canvas shadows dpr={[1, 1.6]} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: showcase ? [0, 5.4, 12.5] : [0, 11.5, 25], fov: showcase ? 48 : 60 }}>
+      <Canvas shadows dpr={[1, 1.6]} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: showcase ? [0, 4.9, 15.5] : [0, 11.5, 25], fov: showcase ? 46 : 60 }}>
         <color attach="background" args={["#060b18"]} />
         <fog attach="fog" args={["#060b18", 35, 125]} />
         <ambientLight intensity={0.85} />
@@ -480,10 +480,10 @@ export default function RacingScene({
         <pointLight position={[-10, 8, -25]} color="#248bff" intensity={65} distance={60} />
         <pointLight position={[10, 8, -35]} color="#a22dff" intensity={60} distance={60} />
         <Suspense fallback={null}>
-          <PerspectiveCamera makeDefault position={showcase ? [0, 5.4, 12.5] : [0, 11.5, 25]} fov={showcase ? 48 : 60} />
+          <PerspectiveCamera makeDefault position={showcase ? [0, 4.9, 15.5] : [0, 11.5, 25]} fov={showcase ? 46 : 60} />
           <Track />
           {defaults.map((r) => (
-            <Bike key={r.id} {...r} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />
+            <Bike key={r.id} {...r} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} showcase={showcase} />
           ))}
           <CameraRig riders={defaults} showcase={showcase} />
           <ContactShadows position={[0, -0.02, 0]} opacity={0.38} blur={2.8} scale={45} />
