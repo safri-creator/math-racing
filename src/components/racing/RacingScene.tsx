@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Environment, Html, PerspectiveCamera } from "@react-three/drei";
+import { ContactShadows, Environment, Html, PerspectiveCamera, useGLTF } from "@react-three/drei";
 import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 
@@ -265,6 +265,40 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
   );
 }
 
+function MotoGpShowcaseBike({ color, progress, lane }: Rider) {
+  const { scene } = useGLTF("https://tevy.dev/models/sport-motorcycle/v1/lod0.glb");
+  const model = useMemo(() => {
+    const clone = scene.clone(true);
+    clone.traverse((node) => {
+      if (!(node instanceof THREE.Mesh)) return;
+      node.castShadow = true; node.receiveShadow = true;
+      const tint = (mat: THREE.Material) => { const copy = mat.clone(); if (copy.name.toLowerCase().includes("body")) (copy as THREE.MeshStandardMaterial).color.set(color); return copy; };
+      node.material = Array.isArray(node.material) ? node.material.map(tint) : tint(node.material);
+    });
+    return clone;
+  }, [scene, color]);
+  const wheels = useMemo(() => { const found: THREE.Object3D[] = []; model.traverse((node) => { if (node.name === "wheel_F" || node.name === "wheel_R") found.push(node); }); return found; }, [model]);
+  useFrame((_, delta) => wheels.forEach((wheel) => { wheel.rotation.x -= delta * (8 + progress * 0.08); }));
+  const x = (lane - 2) * 2.6;
+  const z = -Math.min(100, Math.max(0, progress)) * PROGRESS_TO_TRACK_UNIT;
+  return <group position={[x, 0.05, z]} rotation={[0, Math.PI, 0]} scale={1.62}>
+    <primitive object={model} />
+    <group position={[0, 0.82, 0.08]}>
+      <mesh position={[0, 0.22, -0.22]} rotation={[-0.92, 0, 0]} castShadow><capsuleGeometry args={[0.19, 0.38, 7, 16]} /><meshStandardMaterial color={color} roughness={0.68}/></mesh>
+      <mesh position={[0, 0.48, -0.34]}><sphereGeometry args={[0.19, 24, 18]}/><meshStandardMaterial color="#121b2a" metalness={0.55} roughness={0.2}/></mesh>
+      <mesh position={[0, 0.48, -0.505]}><sphereGeometry args={[0.115, 20, 14]}/><meshPhysicalMaterial color="#76dcff" metalness={0.7} roughness={0.08} transparent opacity={0.78} clearcoat={1}/></mesh>
+      {[-1,1].map(side => <group key={side}>
+        <mesh position={[side*0.22,0.2,-0.28]} rotation={[0.15,0,side*-0.78]}><capsuleGeometry args={[0.075,0.32,6,12]}/><meshStandardMaterial color={color}/></mesh>
+        <mesh position={[side*0.32,0.03,-0.45]} rotation={[0.25,0,side*-0.3]}><capsuleGeometry args={[0.055,0.12,5,10]}/><meshStandardMaterial color="#151b27"/></mesh>
+        <mesh position={[side*0.18,-0.12,0.22]} rotation={[0.2,0,side*0.48]}><capsuleGeometry args={[0.09,0.3,6,12]}/><meshStandardMaterial color={color}/></mesh>
+        <mesh position={[side*0.2,-0.29,-0.02]}><boxGeometry args={[0.13,0.12,0.24]}/><meshStandardMaterial color="#111722"/></mesh>
+      </group>)}
+      <mesh position={[0,0.02,0.03]} rotation={[-0.45,0,0]}><capsuleGeometry args={[0.18,0.24,6,12]}/><meshStandardMaterial color="#171e2b"/></mesh>
+    </group>
+  </group>;
+}
+useGLTF.preload("https://tevy.dev/models/sport-motorcycle/v1/lod0.glb");
+
 function Track() {
   const dashes = useMemo(() => Array.from({ length: 72 }, (_, i) => i), []);
   const lights = useMemo(() => Array.from({ length: 34 }, (_, i) => i), []);
@@ -346,7 +380,7 @@ function Track() {
           </mesh>
         ))}
       </group>
-      <group position={[0, 0, -122]}>
+      <group position={[0, 0, -86]}>
         <mesh position={[0, 6.8, 0]}><boxGeometry args={[14, 1.05, 0.72]} /><meshStandardMaterial color="#08172f" emissive="#173b78" emissiveIntensity={0.85} metalness={0.45} roughness={0.28} /></mesh>
         {[-1, 1].map((side) => <mesh key={side} position={[side * 6.65, 3.35, 0]}><boxGeometry args={[0.42, 6.7, 0.72]} /><meshStandardMaterial color="#152c56" emissive="#1c8dff" emissiveIntensity={1.3} /></mesh>)}
         <Html position={[0, 6.85, 0.39]} center distanceFactor={22}><div className="racer-finish">▦ FINISH ▦</div></Html>
@@ -369,7 +403,6 @@ function Track() {
           </group>
         );
       })}
-      <mesh position={[0, 11, -34]}><boxGeometry args={[34, 0.25, 0.25]} /><meshStandardMaterial color="#4d63a5" emissive="#264eff" emissiveIntensity={1.4} /></mesh>
 
       {/* Grandstands with illuminated seating and crowd silhouettes */}
       {grandstandRows.map((i) => [-1, 1].map((side) => (
@@ -437,8 +470,8 @@ function Track() {
 function CameraRig({ riders, showcase = false }: { riders: Rider[]; showcase?: boolean }) {
   useFrame((state, delta) => {
     if (showcase) {
-      const cameraTarget = new THREE.Vector3(0, 4.9, 15.5);
-      const lookTarget = new THREE.Vector3(0, 1.05, -34);
+      const cameraTarget = new THREE.Vector3(0, 4.1, 12.5);
+      const lookTarget = new THREE.Vector3(0, 1.0, -29);
       state.camera.position.lerp(cameraTarget, 1 - Math.exp(-delta * 2.2));
       state.camera.lookAt(lookTarget);
       return;
@@ -480,11 +513,9 @@ export default function RacingScene({
         <pointLight position={[-10, 8, -25]} color="#248bff" intensity={65} distance={60} />
         <pointLight position={[10, 8, -35]} color="#a22dff" intensity={60} distance={60} />
         <Suspense fallback={null}>
-          <PerspectiveCamera makeDefault position={showcase ? [0, 4.9, 15.5] : [0, 11.5, 25]} fov={showcase ? 46 : 60} />
+          <PerspectiveCamera makeDefault position={showcase ? [0, 4.1, 12.5] : [0, 11.5, 25]} fov={showcase ? 42 : 60} />
           <Track />
-          {defaults.map((r) => (
-            <Bike key={r.id} {...r} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} showcase={showcase} />
-          ))}
+          {defaults.map((r) => showcase ? <MotoGpShowcaseBike key={r.id} {...r} /> : <Bike key={r.id} {...r} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />)}
           <CameraRig riders={defaults} showcase={showcase} />
           <ContactShadows position={[0, -0.02, 0]} opacity={0.38} blur={2.8} scale={45} />
           <Environment preset="night" />
