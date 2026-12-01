@@ -14,6 +14,7 @@ type Rider = {
   fallen?: boolean;
 };
 const PROGRESS_TO_TRACK_UNIT = 0.88;
+const TRACK_HALF_WIDTH = 8.1;
 const LANE_SPACING = 2.6;
 type BikeProps = Rider & { action?: string; isPlayer?: boolean; row?: number; rank?: number };
 
@@ -275,19 +276,55 @@ function Track() {
         <meshStandardMaterial color="#080d19" roughness={0.95} />
       </mesh>
       <mesh position={[0, -0.04, -25]} receiveShadow>
-        <boxGeometry args={[15.8, 0.22, 150]} />
-        <meshStandardMaterial color="#242d3d" roughness={0.92} />
+        <boxGeometry args={[TRACK_HALF_WIDTH * 2, 0.22, 150]} />
+        <meshStandardMaterial color="#343a43" roughness={0.98} metalness={0.015} />
       </mesh>
+      <mesh position={[0, 0.075, -25]} receiveShadow>
+        <boxGeometry args={[5.2, 0.008, 145]} />
+        <meshStandardMaterial color="#252b34" roughness={1} transparent opacity={0.56} />
+      </mesh>
+      {Array.from({ length: 150 }, (_, i) => {
+        const x = (((i * 37) % 145) / 145 - 0.5) * 15.2;
+        const z = 46 - ((i * 53) % 148);
+        return <mesh key={"asphalt-grain-" + i} position={[x, 0.076, z]} rotation={[-Math.PI / 2, 0, (i % 7) * 0.2]}>
+          <planeGeometry args={[0.08 + (i % 3) * 0.035, 0.018 + (i % 4) * 0.008]} />
+          <meshBasicMaterial color={i % 2 ? "#737b84" : "#111820"} transparent opacity={0.22} />
+        </mesh>;
+      }}
       {[-1, 1].map((side) => (
         <group key={side}>
+          <mesh position={[side * 7.45, 0.035, -25]}>
+            <boxGeometry args={[1.05, 0.08, 150]} />
+            <meshStandardMaterial color="#e8e8e8" roughness={0.85} />
+          </mesh>
+          {Array.from({ length: 75 }, (_, i) => (
+            <mesh key={"kerb-" + i} position={[side * 7.45, 0.083, 48 - i * 1.98]}>
+              <boxGeometry args={[1.05, 0.035, 0.99]} />
+              <meshStandardMaterial color={i % 2 ? "#d52d43" : "#f1f2f3"} roughness={0.82} />
+            </mesh>
+          ))}
           <mesh position={[side * 5.15, 0.02, -25]}>
-            <boxGeometry args={[0.18, 0.12, 150]} />
-            <meshStandardMaterial color={side < 0 ? "#17d9ff" : "#ffb43b"} emissive={side < 0 ? "#008bff" : "#ff6a00"} emissiveIntensity={1.4} />
+            <boxGeometry args={[0.12, 0.045, 150]} />
+            <meshStandardMaterial color="#f4f6f8" roughness={0.85} />
           </mesh>
           <mesh position={[side * 2.65, 0.085, -25]}>
             <boxGeometry args={[0.045, 0.025, 150]} />
-            <meshStandardMaterial color="#d5e4fa" emissive="#91baff" emissiveIntensity={0.2} />
+            <meshStandardMaterial color="#e8edf4" roughness={0.9} />
           </mesh>
+          <mesh position={[side * 8.55, 0.72, -25]}>
+            <boxGeometry args={[0.28, 1.35, 150]} />
+            <meshStandardMaterial color="#aeb8c3" metalness={0.72} roughness={0.34} />
+          </mesh>
+          <mesh position={[side * 8.55, 1.43, -25]}>
+            <boxGeometry args={[0.34, 0.09, 150]} />
+            <meshStandardMaterial color="#e2e8ef" metalness={0.8} roughness={0.24} />
+          </mesh>
+          {Array.from({ length: 31 }, (_, i) => (
+            <group key={"fence-" + side + "-" + i} position={[side * 8.75, 2.2, 47 - i * 4.8]}>
+              <mesh><boxGeometry args={[0.08, 2.0, 0.08]} /><meshStandardMaterial color="#738296" metalness={0.78} /></mesh>
+              <mesh position={[0, 0.72, 0]}><boxGeometry args={[0.045, 0.035, 4.8]} /><meshStandardMaterial color="#9ba8b8" metalness={0.75} /></mesh>
+            </group>
+          ))}
         </group>
       ))}
       <mesh position={[0, 0.09, -25]}>
@@ -397,8 +434,15 @@ function Track() {
   );
 }
 
-function CameraRig({ riders }: { riders: Rider[] }) {
+function CameraRig({ riders, showcase = false }: { riders: Rider[]; showcase?: boolean }) {
   useFrame((state, delta) => {
+    if (showcase) {
+      const cameraTarget = new THREE.Vector3(0, 5.4, 12.5);
+      const lookTarget = new THREE.Vector3(0, 1.0, -27);
+      state.camera.position.lerp(cameraTarget, 1 - Math.exp(-delta * 2.2));
+      state.camera.lookAt(lookTarget);
+      return;
+    }
     const leader = riders.reduce((best, item) => item.progress > best.progress ? item : best, riders[0]);
     const z = leader ? -Math.min(100, Math.max(0, leader.progress)) * PROGRESS_TO_TRACK_UNIT : 0;
     const target = new THREE.Vector3(0, 7.2, z + 15);
@@ -413,19 +457,21 @@ export default function RacingScene({
   className = "",
   action = "",
   playerId,
+  showcase = false,
 }: {
   riders?: Rider[];
   className?: string;
   action?: string;
   playerId?: string;
+  showcase?: boolean;
 }) {
   const defaults = riders.length ? riders : [
-    { id: "demo-1", name: "Pembalap 01", progress: 8, color: "#ff315a", lane: -1 },
-    { id: "demo-2", name: "Pembalap 02", progress: 5, color: "#20baff", lane: 1 },
+    { id: "demo-1", name: "Pembalap 01", progress: 8, color: "#ff315a", lane: 1 },
+    { id: "demo-2", name: "Pembalap 02", progress: 5, color: "#20baff", lane: 3 },
   ];
   return (
     <div className={`racing-canvas ${className}`}>
-      <Canvas shadows dpr={[1, 1.6]} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: [0, 11.5, 25], fov: 60 }}>
+      <Canvas shadows dpr={[1, 1.6]} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: showcase ? [0, 5.4, 12.5] : [0, 11.5, 25], fov: showcase ? 48 : 60 }}>
         <color attach="background" args={["#060b18"]} />
         <fog attach="fog" args={["#060b18", 35, 125]} />
         <ambientLight intensity={0.85} />
@@ -434,12 +480,12 @@ export default function RacingScene({
         <pointLight position={[-10, 8, -25]} color="#248bff" intensity={65} distance={60} />
         <pointLight position={[10, 8, -35]} color="#a22dff" intensity={60} distance={60} />
         <Suspense fallback={null}>
-          <PerspectiveCamera makeDefault position={[0, 11.5, 25]} fov={60} />
+          <PerspectiveCamera makeDefault position={showcase ? [0, 5.4, 12.5] : [0, 11.5, 25]} fov={showcase ? 48 : 60} />
           <Track />
           {defaults.map((r) => (
             <Bike key={r.id} {...r} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />
           ))}
-          <CameraRig riders={defaults} />
+          <CameraRig riders={defaults} showcase={showcase} />
           <ContactShadows position={[0, -0.02, 0]} opacity={0.38} blur={2.8} scale={45} />
           <Environment preset="night" />
         </Suspense>
