@@ -23,6 +23,7 @@ export default function LandingPage() {
             <a href="#fitur"><Layers3 size={13}/> Fitur</a>
             <a href="#panduan"><BookOpen size={13}/> Panduan</a>
             <a href="#tentang"><CircleHelp size={13}/> Tentang</a>
+            <Link className="mr-landing-register-nav" href="/register"><Users size={13}/> Daftar</Link>
             <Link className="mr-landing-login" href="/login"><LogIn size={13}/> Login</Link>
           </nav>
         </header>
