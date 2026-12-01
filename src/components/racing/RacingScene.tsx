@@ -4,6 +4,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, Environment, Html, PerspectiveCamera, useGLTF } from "@react-three/drei";
 import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
 import * as THREE from "three";
+import { useReducedMotion } from "framer-motion";
 import { KTX2Loader } from "three-stdlib";
 
 type Rider = {
@@ -21,6 +22,7 @@ const LANE_SPACING = 2.6;
 type BikeProps = Rider & { action?: string; isPlayer?: boolean; row?: number; rank?: number; showcase?: boolean };
 
 function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, action = "", isPlayer = false, showcase = false }: BikeProps) {
+  const prefersReducedMotion = useReducedMotion();
   const root = useRef<THREE.Group>(null);
   const wheels = useRef<THREE.Group[]>([]);
   const rider = useRef<THREE.Group>(null);
@@ -32,6 +34,12 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
   useFrame((state, delta) => {
     const g = root.current;
     if (!g) return;
+    if (prefersReducedMotion) {
+      g.position.set((lane - 2) * LANE_SPACING, fallen ? 0.16 : 0.08, targetZ);
+      g.rotation.set(0, 0, fallen ? (lane < 0 ? -1.12 : 1.12) : 0);
+      if (boost.current) boost.current.visible = false;
+      return;
+    }
     if (action !== previousAction.current) {
       previousAction.current = action;
       actionStarted.current = state.clock.elapsedTime;
@@ -325,6 +333,7 @@ class MotorcycleModelBoundary extends Component<{ fallback: ReactNode; children:
 }
 
 function MotoGpShowcaseBike({ color, progress, lane, name, rank = 0 }: Rider) {
+  const prefersReducedMotion = useReducedMotion();
   const gl = useThree((state) => state.gl);
   const { scene } = useGLTF("https://tevy.dev/models/sport-motorcycle/v1/lod0.glb", true, true, (loader) => {
     loader.setKTX2Loader(new KTX2Loader().setTranscoderPath("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/basis/").detectSupport(gl));
@@ -340,7 +349,7 @@ function MotoGpShowcaseBike({ color, progress, lane, name, rank = 0 }: Rider) {
     return clone;
   }, [scene, color]);
   const wheels = useMemo(() => { const found: THREE.Object3D[] = []; model.traverse((node) => { if (node.name === "wheel_F" || node.name === "wheel_R") found.push(node); }); return found; }, [model]);
-  useFrame((_, delta) => wheels.forEach((wheel) => { wheel.rotation.x -= delta * (8 + progress * 0.08); }));
+  useFrame((_, delta) => { if (!prefersReducedMotion) wheels.forEach((wheel) => { wheel.rotation.x -= delta * (8 + progress * 0.08); }); });
   const x = (lane - 2) * 2.6;
   const z = -Math.min(100, Math.max(0, progress)) * PROGRESS_TO_TRACK_UNIT;
   return <group position={[x, 0.05, z]} rotation={[0, Math.PI, 0]} scale={1.62}>
@@ -641,18 +650,21 @@ function Track() {
 }
 
 function CameraRig({ riders, showcase = false }: { riders: Rider[]; showcase?: boolean }) {
+  const prefersReducedMotion = useReducedMotion();
   useFrame((state, delta) => {
     if (showcase) {
       const cameraTarget = new THREE.Vector3(0, 5.6, 18);
       const lookTarget = new THREE.Vector3(0, 1.0, -40);
-      state.camera.position.lerp(cameraTarget, 1 - Math.exp(-delta * 2.2));
+      if (prefersReducedMotion) state.camera.position.copy(cameraTarget);
+      else state.camera.position.lerp(cameraTarget, 1 - Math.exp(-delta * 2.2));
       state.camera.lookAt(lookTarget);
       return;
     }
     const leader = riders.reduce((best, item) => item.progress > best.progress ? item : best, riders[0]);
     const z = leader ? -Math.min(100, Math.max(0, leader.progress)) * PROGRESS_TO_TRACK_UNIT : 0;
     const target = new THREE.Vector3(0, 7.2, z + 15);
-    state.camera.position.lerp(target, 1 - Math.exp(-delta * 1.5));
+    if (prefersReducedMotion) state.camera.position.copy(target);
+    else state.camera.position.lerp(target, 1 - Math.exp(-delta * 1.5));
     state.camera.lookAt(0, 1.15, z - 7);
   });
   return null;
