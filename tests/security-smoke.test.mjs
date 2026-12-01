@@ -72,3 +72,56 @@ test("answer options are shuffled per participant and the shuffled key stays pri
  has(sql,"jsonb_array_elements(v_shuffled) with ordinality");
  has(sql,"v_correct:=p_selected_index=v_correct_shuffled");
 });
+
+
+test("strict mode auto-disqualifies browser focus violations and revokes the race session",async()=>{
+ const sql=await read("supabase/v2_strict_mode_auto_disqualify.sql");
+ const student=await read("src/app/student/race/[eventId]/page.tsx");
+ const scene=await read("src/components/racing/RacingScene.tsx");
+ has(sql,"e.config->>'strict_mode'");
+ has(sql,"and c.status='active'");
+ has(sql,"e.config->>'require_fullscreen'");
+ has(sql,"set status='disqualified'");
+ has(sql,"set revoked_at=coalesce(revoked_at,now())");
+ has(sql,"'auto_disqualified',v_disqualify");
+ has(student,"MOTOR JATUH");
+ has(student,'fallen:p.status==="disqualified"');
+ has(scene,"fallen?: boolean");
+});
+
+
+test("first Super Admin bootstrap requires the trusted owner email and refuses re-bootstrap",async()=>{
+ const sql=await read("supabase/v2_bootstrap_first_super_admin.sql");
+ has(sql,"REPLACE-WITH-OWNER-EMAIL");
+ has(sql,"lower(email)=lower(trim(v_admin_email))");
+ has(sql,"email_confirmed_at is not null");
+ has(sql,"role='super_admin'");
+ has(sql,"A Super Admin already exists");
+ has(sql,"privileged role selector or this SQL through public registration");
+});
+
+
+test("signup and password recovery callbacks stay on the active deployment origin",async()=>{
+ const register=await read("src/app/register/page.tsx");
+ const recovery=await read("src/app/forgot-password/page.tsx");
+ has(register,"emailRedirectTo:`${window.location.origin}/auth/callback`");
+ has(recovery,"redirectTo:`${location.origin}/auth/callback?next=/update-password`");
+});
+
+
+test("starting a competition atomically activates students who joined while waiting",async()=>{
+ const sql=await read("supabase/v2_start_waiting_participants.sql");
+ has(sql,"set status='playing'");
+ has(sql,"where competition_id=c.id and status='waiting'");
+ has(sql,"get diagnostics v_activated = row_count");
+ const student=await read("src/app/student/race/[eventId]/page.tsx");
+ has(student,'player?.status!=="playing"');
+ has(student,'getQuestion(question.difficulty||difficulty,true)');
+});
+
+test("a student cannot replace an unanswered active question by switching categories",async()=>{
+ const student=await read("src/app/student/race/[eventId]/page.tsx");
+ has(student,"async function getQuestion(level:string,force=false)");
+ has(student,"(question&&!force)");
+ has(student,"Boolean(question)||player?.status!==\"playing\"");
+});

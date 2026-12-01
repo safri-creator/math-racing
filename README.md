@@ -42,7 +42,7 @@ Open http://localhost:3000.
 
 ## Database migration — important
 - Earlier `racing_events`, `race_players`, `race_questions`, and `race_answers` tables are legacy V1 and are retained.
-- The V2 database is applied and verified on the Supabase staging project. For a fresh staging project, apply these SQL files in order:
+- The V2 database is applied and verified on the Supabase staging project, including the additive strict-mode migration. For a fresh staging project, apply these SQL files in order:
   1. `supabase/v2_core_schema.sql`
   2. `supabase/v2_security_roles.sql`
   3. `supabase/v2_competition_rpcs.sql`
@@ -61,7 +61,7 @@ Open http://localhost:3000.
   16. `supabase/v2_login_rate_limit.sql`
   17. `supabase/v2_shuffled_options.sql`
   18. `supabase/v2_internal_table_policy_cleanup.sql`
-  19. `supabase/v2_class_roster_write_policies.sql`
+  19. `supabase/v2_class_roster_write_policies.sql`\n  20. `supabase/v2_strict_mode_auto_disqualify.sql`\n  20. `supabase/v2_strict_mode_auto_disqualify.sql`
 - V2 tables: profiles, schools, classes, class_members, questions, question_options, events, event_questions, competitions, competition_participants, answers, scores, race_sessions, activity_logs, anti_cheat_logs, certificates, certificate_templates, notifications, app_settings, login_attempts and race_question_states.
 - Supabase staging has RLS enabled on all 21 public tables, with no public table left without RLS. Realtime is enabled for events, competitions, participants and notifications.
 - Edge Functions deployed to staging: `login-with-identifier` (JWT verification disabled intentionally because this is the login endpoint; failed attempts are rate-limited) and `manage-students` (JWT required; role and ownership are checked server-side; demo seed actions are staging-only).
@@ -74,11 +74,11 @@ Open http://localhost:3000.
 - Vercel project: `math-racing-staging`; project ID: `prj_OLYpUqGkmaYFgzQeHhrnHrAGJPjR`.
 - Supabase project: `math-racing-staging`; project ref: `tipwlnnvijrkffehxrma`.
 - Supabase Auth URL Configuration must be set manually before account registration: Site URL = `https://math-racing-staging-zaenalersaf01-7746.vercel.app`; add `https://math-racing-staging-zaenalersaf01-7746.vercel.app/auth/callback` to Additional Redirect URLs.
-- Vercel already has the staging Supabase URL, publishable key and `NEXT_PUBLIC_APP_URL`. GitHub Actions automatically runs tests, TypeScript and production build. To enable Vercel CLI preview deploys from Actions, add a GitHub repository secret named `VERCEL_TOKEN`.
+- Vercel already has the staging Supabase URL, publishable key and `NEXT_PUBLIC_APP_URL` for its Preview builds. GitHub Actions automatically runs tests, TypeScript and production build. Same-repository PRs, `main` pushes, and manual workflow runs deploy to Vercel's standard Preview target after validation. Add a GitHub repository secret named `VERCEL_TOKEN` to enable the deployment job. This project has no Vercel custom `staging` environment, so the workflow deliberately uses the supported Preview target.
 
 ## First Super Admin bootstrap
 
-After applying all V2 migrations on staging, create or identify the trusted owner's Supabase Auth user, copy that user's Auth UUID from Authentication → Users, replace the placeholder in `supabase/v2_bootstrap_first_super_admin.sql`, and run it once in the staging SQL Editor. This explicit one-time action is the only initial role bootstrap. All later teacher promotions must use the authenticated Super Admin screen/RPC. Never accept `role` from public registration metadata.
+After applying all V2 migrations on staging, register and verify the trusted owner's email through `/register`. In `supabase/v2_bootstrap_first_super_admin.sql`, replace `REPLACE-WITH-OWNER-EMAIL` with that exact email, then run the script once in the staging SQL Editor. The script looks up the Auth UUID internally, refuses to run if a Super Admin already exists, and never exposes a privileged role selector through public registration. This explicit one-time action is the only initial role bootstrap. All later teacher promotions must use the authenticated Super Admin screen/RPC. Never accept `role` from public registration metadata.
 
 ## Deploy the Supabase Edge Function
 The teacher bulk account page uses `manage-students`. After linking the correct Supabase project with the Supabase CLI, deploy it and set secrets:
@@ -91,7 +91,7 @@ supabase functions deploy manage-students
 supabase functions deploy login-with-identifier
 ```
 
-On staging only, optionally set `MATH_RACING_DEMO_MODE=true` to enable the ten demo accounts button. Keep it unset in production. Never place the service-role key in `.env` variables prefixed with `NEXT_PUBLIC_`, in frontend code, or in GitHub source.
+The ten demo accounts and demo competition actions are hard-restricted by the Edge Function to the staging Supabase project URL; they are not enabled by a client-side environment flag. Never place the service-role key in `.env` variables prefixed with `NEXT_PUBLIC_`, in frontend code, or in GitHub source.
 
 ## Deployment
 Connect this repository to Vercel and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_APP_URL` in the Vercel project. For GitHub Actions Vercel deployment, add repository variable `VERCEL_DEPLOY_ENABLED=true`, variables `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`, and secret `VERCEL_TOKEN`. The workflow runs automated security/schema smoke tests, TypeScript checking, and a production build; the Vercel job runs only when enabled. Vercel builds the Next.js App Router project from the repository root.
@@ -100,11 +100,20 @@ Connect this repository to Vercel and set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBL
 - Service role key is server-only.
 - All role decisions must be enforced server-side and by RLS, not by hidden frontend links.
 - Answer correctness must not be exposed to student clients.
-- Focus changes are evidence/indicators, not conclusive proof of cheating.
+- In strict mode, tab/page hiding, focus loss, copy/paste, and required-fullscreen exit automatically disqualify the active rider and revoke the gameplay session. This is limited to signals visible in the current browser; it cannot detect a separate phone/device or guarantee that external AI use is blocked.
 - One active race session per participant is enforced by the V2 schema.
 - Production migrations need backups, staging verification, and policy review.
 
 ## Implementation status
-The repository now includes the Next.js V2 app shell, role-protected teacher/student/admin layouts, the 3D racing arena, teacher live control room, student gameplay, event creation with per-level quotas/timers, question CRUD and Excel/CSV import, scoped leaderboard RPC, server-timed questions, one active race session token, anti-cheat signal logging, XLSX/CSV/PDF reports, PDF certificates with QR verification, username/email login Edge Function, and an initial Super Admin bootstrap script. CI has passed on earlier commits; always check the latest GitHub Actions run after changes.
+The repository now includes the Next.js V2 app shell, role-protected teacher/student/admin layouts, the 3D racing arena (including a fallen-bike state after strict-mode disqualification), teacher live control room, student gameplay, event creation with per-level quotas/timers, question CRUD and Excel/CSV import, scoped leaderboard RPC, server-timed questions, one active race session token, anti-cheat signal logging, XLSX/CSV/PDF reports, PDF certificates with QR verification, username/email login Edge Function, and an initial Super Admin bootstrap script. CI has passed on earlier commits; always check the latest GitHub Actions run after changes.
 
 This does **not** prove production readiness. The V2 SQL files must still be applied and tested on your Supabase staging project; `manage-students` must be deployed as an Edge Function; Vercel variables and secrets must be configured; and the full multi-account classroom flow must pass before production cutover. No real Supabase or Vercel account was accessed from this repository workflow.
+
+### Immersive student race cockpit
+
+The student race route now uses a fixed, viewport-filling game layout: the 3D arena remains visible behind the HUD, the three difficulty/action controls stay anchored at the bottom (not draggable), and question choices appear in a compact overlay without navigating away from the track. A persistent fullscreen control is available before the first question. Answer outcomes are connected to motorcycle action cues (Turbo burst, Atraksi stunt, Kecepatan burst, and a skid response for incorrect answers).
+
+The 3D scene has been upgraded from primitive placeholder bikes to a more detailed motorcycle/rider silhouette, a longer two-lane circuit, illuminated track edges, stadium lighting, a start grid, finish gantry, and a camera that follows the leading rider. These are procedural Three.js models and effects, not imported photorealistic motorcycle assets. Validate visual quality and frame rate on the actual student devices before classroom use.
+
+### Multi-rider broadcast layout
+The 3D race scene supports five lateral lane slots and two staggered depth rows for up to ten visible participants. Teacher Live Race includes a browser fullscreen broadcast mode with a live indicator, rider nameplates and a compact top-five overlay. Fullscreen presentation and multi-device concurrency still require browser/device acceptance testing; this is not a claim of ten-client load-test completion.

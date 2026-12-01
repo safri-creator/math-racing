@@ -1,23 +1,67 @@
 import Link from "next/link";
-import { Flag, Trophy, Zap, ShieldCheck, Users, Timer, ArrowRight } from "lucide-react";
+import { ArrowRight, BookOpen, CircleHelp, Flag, Gamepad2, Layers3, Lightbulb, LogIn, Radio, Trophy, Users } from "lucide-react";
 import { NeonButton } from "@/components/ui/NeonButton";
 import RacingScene from "@/components/racing/RacingScene";
 
+const features = [
+  { icon: Layers3, value: "3", title: "LEVEL SOAL", detail: "Belajar bertahap" },
+  { icon: Gamepad2, value: "3D", title: "RACING ARENA", detail: "Balapan interaktif" },
+  { icon: Trophy, value: "LIVE", title: "LEADERBOARD", detail: "Rebut posisi juara" },
+];
+
 export default function LandingPage() {
-  return <main className="min-h-screen overflow-hidden">
-    <header className="relative z-10 mx-auto flex max-w-[1500px] items-center justify-between px-5 py-5">
-      <Link href="/" className="font-racing text-xl font-black italic tracking-tight">🏁 MATH <span className="text-amber-400">RACING</span><small className="block font-body text-xs tracking-[.22em] text-blue-200">RACE YOUR BRAIN</small></Link>
-      <nav className="flex items-center gap-3"><Link href="/events" className="hidden text-sm font-bold text-blue-100 sm:block">Event Kompetisi</Link><Link href="/login"><NeonButton tone="blue">LOGIN</NeonButton></Link><Link href="/register"><NeonButton tone="gold">DAFTAR</NeonButton></Link></nav>
-    </header>
-    <section className="relative mx-auto grid min-h-[620px] max-w-[1500px] items-center gap-6 px-5 pb-12 pt-4 lg:grid-cols-[.9fr_1.1fr]">
-      <div className="relative z-10 py-12"><div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-400/40 bg-blue-950/70 px-4 py-2 text-xs font-extrabold tracking-[.18em] text-cyan-200"><span className="h-2 w-2 animate-pulse rounded-full bg-green-400"/> MATHEMATICS ESPORTS PLATFORM</div>
-      <h1 className="font-racing text-4xl font-black leading-[1.12] md:text-6xl">SAATNYA TAKLUKKAN <span className="block bg-gradient-to-r from-cyan-300 via-blue-400 to-fuchsia-400 bg-clip-text text-transparent">TANTANGAN MATEMATIKA!</span></h1>
-      <p className="mt-6 max-w-xl text-xl text-blue-100/80">Jawab soal, pacu motor, aktifkan turbo, dan rebut posisi juara. Kompetisi matematika terasa seperti kejuaraan balap sungguhan.</p>
-      <div className="mt-8 flex flex-wrap gap-3"><Link href="/register"><NeonButton tone="gold">DAFTAR SEKARANG <ArrowRight className="ml-2 inline h-4 w-4"/></NeonButton></Link><Link href="/login"><NeonButton tone="blue">MASUK KE ARENA</NeonButton></Link></div>
-      <div className="mt-10 grid max-w-lg grid-cols-3 gap-3">{[["3","LEVEL SOAL"],["3D","RACING ARENA"],["LIVE","LEADERBOARD"]].map(([v,l])=><div className="stat-card" key={l}><div className="stat-value text-cyan-300">{v}</div><div className="stat-label">{l}</div></div>)}</div></div>
-      <div className="relative h-[420px] lg:h-[590px]"><div className="absolute inset-4 rounded-[40%] bg-blue-500/10 blur-3xl"/><RacingScene className="h-full min-h-0 rounded-3xl border border-blue-400/30 shadow-[0_0_65px_#176dff44]"/></div>
-    </section>
-    <section className="mx-auto grid max-w-[1500px] gap-4 px-5 pb-16 md:grid-cols-4">{[[Trophy,"Kompetisi Live","Bersaing dan lihat posisi secara langsung."],[Zap,"Turbo · Atraksi · HOTS","Tantangan bertingkat dari mudah sampai penalaran."],[ShieldCheck,"Fair Play","Validasi skor di server dan catatan aktivitas."],[Users,"Untuk Sekolah","Guru mengelola kelas, event, dan hasil belajar."]].map(([Icon,title,desc]:any)=><article key={title} className="glass p-5"><Icon className="mb-4 h-7 w-7 text-cyan-300"/><h2 className="font-racing text-sm">{title}</h2><p className="mt-2 text-blue-100/65">{desc}</p></article>)}</section>
-    <footer className="border-t border-blue-400/20 px-5 py-7 text-center text-sm text-blue-200/60">© {new Date().getFullYear()} MATH RACING · RACE YOUR BRAIN. BE THE CHAMPION.</footer>
-  </main>;
+  return (
+    <main className="mr-landing">
+      <div className="mr-landing-frame">
+        <header className="mr-landing-nav">
+          <Link href="/" className="mr-landing-brand" aria-label="MATH RACING Beranda">
+            <span className="mr-landing-brandline"><i>▦</i> MATH <b>RACING</b></span>
+            <small>Race Your Brain. Be The Champion</small>
+          </Link>
+          <nav aria-label="Navigasi utama">
+            <a className="active" href="#beranda"><Flag size={13}/> Beranda</a>
+            <a href="#fitur"><Layers3 size={13}/> Fitur</a>
+            <a href="#panduan"><BookOpen size={13}/> Panduan</a>
+            <a href="#tentang"><CircleHelp size={13}/> Tentang</a>
+            <Link className="mr-landing-register-nav" href="/register"><Users size={13}/> Daftar</Link>
+            <Link className="mr-landing-login" href="/login"><LogIn size={13}/> Login</Link>
+          </nav>
+        </header>
+
+        <section id="beranda" className="mr-landing-hero">
+          <div className="mr-landing-copy">
+            <p className="mr-landing-eyebrow"><i/> MATHEMATICS RACING COMPETITION</p>
+            <h1>SAATNYA<br/>TAKLUKKAN<br/><em>TANTANGAN</em><br/><em>MATEMATIKA!</em></h1>
+            <p className="mr-landing-description">Jawab soal, pacu motor, aktifkan turbo, dan rebut posisi juara. Kompetisi matematika terasa seperti kejuaraan balap sungguhan.</p>
+            <div className="mr-landing-ctas">
+              <Link href="/register" className="mr-landing-register"><Users size={15}/> DAFTAR SEKARANG <ArrowRight size={16}/></Link>
+              <Link href="/login" className="mr-landing-enter"><Gamepad2 size={16}/> MASUK KE ARENA</Link>
+            </div>
+            <div id="fitur" className="mr-landing-features">
+              {features.map(({icon:Icon,value,title,detail})=><article key={title}>
+                <Icon size={19}/><strong>{value}</strong><b>{title}</b><small>{detail}</small>
+              </article>)}
+            </div>
+          </div>
+
+          <div className="mr-landing-race">
+            <div className="mr-landing-race-sky"/>
+            <div className="mr-landing-race-glow"/>
+            <div className="mr-landing-race-top"><span><i/> GRAND PRIX · LIVE EXPERIENCE</span><b>🏁 MATH RACING</b></div>
+            
+            <div className="mr-landing-scene"><RacingScene className="h-full min-h-0" showcase/></div>
+            <div className="mr-landing-race-label red"><b>#1</b><span>Pembalap 01<small>87% PROGRESS</small></span></div>
+            <div className="mr-landing-race-label blue"><b>#2</b><span>Pembalap 02<small>72% PROGRESS</small></span></div>
+            <div className="mr-landing-race-bottom"><span>🏟 CIRCUIT GRAND PRIX</span><span>3D RACE · REAL-TIME</span></div>
+          </div>
+        </section>
+
+        <section id="panduan" className="mr-landing-lower">
+          <div><Lightbulb size={16}/><span><b>Belajar sambil berkompetisi</b><small>Jawab benar, tingkatkan kecepatan, dan kejar garis finis.</small></span></div>
+          <div id="tentang"><Radio size={16}/><span><b>Kompetisi real-time</b><small>Guru memantau balapan dan peringkat peserta secara langsung.</small></span></div>
+        </section>
+        <footer>© {new Date().getFullYear()} MATH RACING · RACE YOUR BRAIN. BE THE CHAMPION.</footer>
+      </div>
+    </main>
+  );
 }
