@@ -15,7 +15,7 @@ type Rider = {
 };
 const PROGRESS_TO_TRACK_UNIT = 0.88;
 const LANE_SPACING = 2.6;
-\ntype BikeProps = Rider & { action?: string; isPlayer?: boolean; row?: number; rank?: number };
+type BikeProps = Rider & { action?: string; isPlayer?: boolean; row?: number; rank?: number };
 
 function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, action = "", isPlayer = false }: BikeProps) {
   const root = useRef<THREE.Group>(null);
