@@ -2,8 +2,9 @@
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, Environment, Html, PerspectiveCamera, useGLTF } from "@react-three/drei";
-import { Component, Suspense, useMemo, useRef, type ReactNode } from "react";
+import { Component, Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
 import * as THREE from "three";
+import { useReducedMotion } from "framer-motion";
 import { KTX2Loader } from "three-stdlib";
 
 type Rider = {
@@ -13,6 +14,7 @@ type Rider = {
   color: string;
   lane: number;
   fallen?: boolean;
+  rank?: number;
 };
 const PROGRESS_TO_TRACK_UNIT = 0.88;
 const TRACK_HALF_WIDTH = 8.1;
@@ -20,6 +22,7 @@ const LANE_SPACING = 2.6;
 type BikeProps = Rider & { action?: string; isPlayer?: boolean; row?: number; rank?: number; showcase?: boolean };
 
 function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, action = "", isPlayer = false, showcase = false }: BikeProps) {
+  const prefersReducedMotion = useReducedMotion();
   const root = useRef<THREE.Group>(null);
   const wheels = useRef<THREE.Group[]>([]);
   const rider = useRef<THREE.Group>(null);
@@ -31,6 +34,12 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
   useFrame((state, delta) => {
     const g = root.current;
     if (!g) return;
+    if (prefersReducedMotion) {
+      g.position.set((lane - 2) * LANE_SPACING, fallen ? 0.16 : 0.08, targetZ);
+      g.rotation.set(0, 0, fallen ? (lane < 0 ? -1.12 : 1.12) : 0);
+      if (boost.current) boost.current.visible = false;
+      return;
+    }
     if (action !== previousAction.current) {
       previousAction.current = action;
       actionStarted.current = state.clock.elapsedTime;
@@ -258,9 +267,11 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
         <coneGeometry args={[0.19, 1.25, 16]} />
         <meshBasicMaterial color="#20cfff" transparent opacity={0.72} />
       </mesh>
-      <Html position={[0, 2.2, 0]} center distanceFactor={14}>
+      {showcase ? <Html position={[0, 2.45, -0.18]} center>
+        <div className={"mr-ref-racer-label " + (rank === 1 ? "leader" : "")}><b>{rank || "—"}</b><span>{name}</span><i><span style={{width: Math.max(0, Math.min(100, progress)) + "%"}} /></i></div>
+      </Html> : <Html position={[0, 2.2, 0]} center distanceFactor={14}>
         <div className="racer-tag"><b>#{rank || "—"}</b> {isPlayer ? "ANDA · " : ""}{name}<small>{Math.round(progress)}% PROGRES</small></div>
-      </Html>
+      </Html>}
       {fallen && <Html position={[0, 2.8, 0]} center distanceFactor={14}><div className="racer-fallen">MOTOR JATUH</div></Html>}
     </group>
   );
@@ -321,7 +332,8 @@ class MotorcycleModelBoundary extends Component<{ fallback: ReactNode; children:
   render() { return this.state.hasError ? this.props.fallback : this.props.children; }
 }
 
-function MotoGpShowcaseBike({ color, progress, lane }: Rider) {
+function MotoGpShowcaseBike({ color, progress, lane, name, rank = 0 }: Rider) {
+  const prefersReducedMotion = useReducedMotion();
   const gl = useThree((state) => state.gl);
   const { scene } = useGLTF("https://tevy.dev/models/sport-motorcycle/v1/lod0.glb", true, true, (loader) => {
     loader.setKTX2Loader(new KTX2Loader().setTranscoderPath("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/basis/").detectSupport(gl));
@@ -337,11 +349,16 @@ function MotoGpShowcaseBike({ color, progress, lane }: Rider) {
     return clone;
   }, [scene, color]);
   const wheels = useMemo(() => { const found: THREE.Object3D[] = []; model.traverse((node) => { if (node.name === "wheel_F" || node.name === "wheel_R") found.push(node); }); return found; }, [model]);
-  useFrame((_, delta) => wheels.forEach((wheel) => { wheel.rotation.x -= delta * (8 + progress * 0.08); }));
+  useFrame((_, delta) => { if (!prefersReducedMotion) wheels.forEach((wheel) => { wheel.rotation.x -= delta * (8 + progress * 0.08); }); });
   const x = (lane - 2) * 2.6;
-  const z = -Math.min(100, Math.max(0, progress)) * PROGRESS_TO_TRACK_UNIT;
-  return <group position={[x, 0.05, z]} rotation={[0, Math.PI, 0]} scale={1.62}>
+  // The landing-page showcase deliberately spreads the five demo riders from
+  // the foreground toward the finish so the labels and motorcycles are legible.
+  const z = -12 - (Math.min(100, Math.max(0, progress)) - 40) * 2.2;
+  return <group position={[x, 0.05, z]} rotation={[0, Math.PI, 0]} scale={1.95}>
     <primitive object={model} />
+    <Html position={[0, 2.55, -0.12]} center>
+      <div className={"mr-ref-racer-label " + (rank === 1 ? "leader" : "")}><b>{rank || "—"}</b><span>{name}</span><i><span style={{width: Math.max(0, Math.min(100, progress)) + "%"}} /></i></div>
+    </Html>
     <group position={[0, 0.82, 0.08]}>
       <mesh position={[0, 0.22, -0.22]} rotation={[-0.92, 0, 0]} castShadow><capsuleGeometry args={[0.19, 0.38, 7, 16]} /><meshStandardMaterial color={color} roughness={0.68}/></mesh>
       <mesh position={[0, 0.48, -0.34]}><sphereGeometry args={[0.19, 24, 18]}/><meshStandardMaterial color="#121b2a" metalness={0.55} roughness={0.2}/></mesh>
@@ -357,12 +374,90 @@ function MotoGpShowcaseBike({ color, progress, lane }: Rider) {
   </group>;
 }
 
+
+
+function ArenaSky() {
+  const geometry = useMemo(() => {
+    const sky = new THREE.SphereGeometry(150, 48, 32);
+    const position = sky.attributes.position;
+    const colors: number[] = [];
+    const stops = [
+      { at: 0.34, color: new THREE.Color("#070d2a") },
+      { at: 0.48, color: new THREE.Color("#20245b") },
+      { at: 0.57, color: new THREE.Color("#71316f") },
+      { at: 0.64, color: new THREE.Color("#df527e") },
+      { at: 0.69, color: new THREE.Color("#ff9b58") },
+      { at: 0.74, color: new THREE.Color("#63306e") },
+      { at: 1, color: new THREE.Color("#080d2c") },
+    ];
+    for (let i = 0; i < position.count; i++) {
+      const t = (position.getY(i) / 150 + 1) / 2;
+      let lower = stops[0], upper = stops[stops.length - 1];
+      for (let j = 0; j < stops.length - 1; j++) if (t >= stops[j].at && t <= stops[j + 1].at) { lower = stops[j]; upper = stops[j + 1]; break; }
+      const mix = THREE.MathUtils.clamp((t - lower.at) / Math.max(0.001, upper.at - lower.at), 0, 1);
+      const color = lower.color.clone().lerp(upper.color, mix);
+      colors.push(color.r, color.g, color.b);
+    }
+    sky.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    return sky;
+  }, []);
+  return <mesh geometry={geometry} position={[0, 0, -35]} renderOrder={-10}>
+    <meshBasicMaterial vertexColors side={THREE.BackSide} depthWrite={false} fog={false} />
+  </mesh>;
+}
+
+function StadiumCrowd() {
+  const bodies = useRef<THREE.InstancedMesh>(null);
+  const heads = useRef<THREE.InstancedMesh>(null);
+  const people = useMemo(() => {
+    const palette = ["#e7f2ff", "#ff405f", "#13c9ff", "#ffc34d", "#a66cff", "#38e58c", "#f3a0c4"];
+    const result: { x:number; y:number; z:number; color:string; lean:number }[] = [];
+    for (let segment = 0; segment < 18; segment++) for (const side of [-1, 1]) {
+      for (let row = 0; row < 5; row++) for (let col = 0; col < 11; col++) {
+        const seed = segment * 127 + row * 29 + col * 13 + (side > 0 ? 7 : 0);
+        result.push({
+          x: side * 11.4 + (col - 5) * 0.36,
+          y: 0.92 + row * 0.42 + ((seed % 5) * 0.025),
+          z: 7 - segment * 4.7 - 1.45 + row * 0.45 + ((seed % 7) * 0.035),
+          color: palette[seed % palette.length],
+          lean: side * -0.1,
+        });
+      }
+    }
+    return result;
+  }, []);
+  useEffect(() => {
+    if (!bodies.current || !heads.current) return;
+    const body = new THREE.Object3D(), head = new THREE.Object3D();
+    people.forEach((p, i) => {
+      body.position.set(p.x, p.y, p.z); body.rotation.set(0, p.lean, 0); body.scale.set(1, 1 + (i % 3) * 0.08, 1); body.updateMatrix();
+      bodies.current!.setMatrixAt(i, body.matrix); bodies.current!.setColorAt(i, new THREE.Color(p.color));
+      head.position.set(p.x, p.y + 0.29, p.z - (p.lean > 0 ? 0.035 : -0.035)); head.scale.setScalar(0.12); head.updateMatrix();
+      heads.current!.setMatrixAt(i, head.matrix); heads.current!.setColorAt(i, new THREE.Color(i % 5 === 0 ? "#f3c8a8" : "#cbd8ec"));
+    });
+    bodies.current.instanceMatrix.needsUpdate = true; heads.current.instanceMatrix.needsUpdate = true;
+    if (bodies.current.instanceColor) bodies.current.instanceColor.needsUpdate = true;
+    if (heads.current.instanceColor) heads.current.instanceColor.needsUpdate = true;
+  }, [people]);
+  return <>
+    <instancedMesh ref={bodies} args={[undefined, undefined, people.length]} castShadow>
+      <capsuleGeometry args={[0.105, 0.28, 3, 7]} />
+      <meshStandardMaterial roughness={0.78} metalness={0.05} />
+    </instancedMesh>
+    <instancedMesh ref={heads} args={[undefined, undefined, people.length]} castShadow>
+      <sphereGeometry args={[1, 8, 6]} />
+      <meshStandardMaterial roughness={0.82} />
+    </instancedMesh>
+  </>;
+}
+
 function Track() {
   const dashes = useMemo(() => Array.from({ length: 72 }, (_, i) => i), []);
   const lights = useMemo(() => Array.from({ length: 34 }, (_, i) => i), []);
   const grandstandRows = useMemo(() => Array.from({ length: 18 }, (_, i) => i), []);
   return (
     <group>
+      <ArenaSky />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.16, -24]} receiveShadow>
         <planeGeometry args={[180, 220]} />
         <meshStandardMaterial color="#080d19" roughness={0.95} />
@@ -419,6 +514,16 @@ function Track() {
           ))}
         </group>
       ))}
+      {/* Long colored light reflections on the wet asphalt */}
+      {[
+        {x:-3.6,z:0,color:"#d52cff",w:0.12},
+        {x:-2.4,z:-5,color:"#ffbd26",w:0.1},
+        {x:2.1,z:-10,color:"#17eaff",w:0.12},
+        {x:3.6,z:-16,color:"#23ff78",w:0.1},
+        {x:-4.6,z:-22,color:"#147bff",w:0.1},
+      ].map((streak,i)=><mesh key={"reflection-"+i} position={[streak.x,0.092,streak.z]} rotation={[-Math.PI/2,0,(i%2?0.035:-0.035)]}>
+        <planeGeometry args={[streak.w,66-i*5]}/><meshBasicMaterial color={streak.color} transparent opacity={0.28} depthWrite={false}/>
+      </mesh>)}
       <mesh position={[0, 0.09, -25]}>
         <boxGeometry args={[0.07, 0.04, 150]} />
         <meshStandardMaterial color="#ffd35a" emissive="#ffc13b" emissiveIntensity={0.6} />
@@ -439,9 +544,18 @@ function Track() {
         ))}
       </group>
       <group position={[0, 0, -86]}>
-        <mesh position={[0, 6.8, 0]}><boxGeometry args={[14, 1.05, 0.72]} /><meshStandardMaterial color="#08172f" emissive="#173b78" emissiveIntensity={0.85} metalness={0.45} roughness={0.28} /></mesh>
-        {[-1, 1].map((side) => <mesh key={side} position={[side * 6.65, 3.35, 0]}><boxGeometry args={[0.42, 6.7, 0.72]} /><meshStandardMaterial color="#152c56" emissive="#1c8dff" emissiveIntensity={1.3} /></mesh>)}
-        <Html position={[0, 6.85, 0.39]} center distanceFactor={22}><div className="racer-finish">▦ FINISH ▦</div></Html>
+        {/* Broad portal silhouette with luminous amber outer frame */}
+        <mesh position={[0, 9.15, -0.12]}><boxGeometry args={[18.4, 1.7, 1.02]} /><meshStandardMaterial color="#ff9c25" emissive="#ff7a12" emissiveIntensity={2.8} metalness={0.45} /></mesh>
+        <mesh position={[0, 9.15, 0.48]}><boxGeometry args={[17.2, 1.2, 0.16]} /><meshStandardMaterial color="#071b42" emissive="#123d8a" emissiveIntensity={0.85} metalness={0.55} /></mesh>
+        {[-1, 1].map((side) => <group key={side}>
+          <mesh position={[side * 8.25, 4.7, -0.12]}><boxGeometry args={[0.82, 9.4, 1.02]} /><meshStandardMaterial color="#ff9c25" emissive="#ff7415" emissiveIntensity={2.2} metalness={0.5} /></mesh>
+          <mesh position={[side * 8.25, 4.7, 0.48]}><boxGeometry args={[0.5, 9.0, 0.16]} /><meshStandardMaterial color="#09204a" emissive="#117dff" emissiveIntensity={1.1} /></mesh>
+          <mesh position={[side * 6.2, 9.65, -0.1]} rotation={[0,0,side * -0.17]}><boxGeometry args={[3.3,0.28,0.85]}/><meshStandardMaterial color="#ffb52f" emissive="#ff8a16" emissiveIntensity={2.5}/></mesh>
+        </group>)}
+        {Array.from({length:18},(_,i)=><mesh key={"finish-check-"+i} position={[(i-8.5)*0.82,9.15,0.59]}>
+          <boxGeometry args={[0.64,0.52,0.09]}/><meshBasicMaterial color={i%2===Math.floor(i/9)%2?"#f5f7ff":"#07101f"}/>
+        </mesh>)}
+        <Html position={[0, 9.18, 0.7]} center><div className="racer-finish mr-ref-finish-banner">FINISH</div></Html>
       </group>
       {/* stadium grandstands and LED boards */}
       {lights.map((i) => {
@@ -462,20 +576,26 @@ function Track() {
         );
       })}
 
+      {/* LED cyan chevrons along both track barriers */}
+      {Array.from({length:16},(_,i)=>[-1,1].map(side=><group key={"arrow-"+i+"-"+side} position={[side*7.95,1.28,27-i*7.1]}>
+        <mesh position={[-0.16,0,0]} rotation={[0,0,-Math.PI/4]}><boxGeometry args={[0.16,0.78,0.12]}/><meshStandardMaterial color="#16dfff" emissive="#00bfff" emissiveIntensity={3.1}/></mesh>
+        <mesh position={[0.16,0,0]} rotation={[0,0,Math.PI/4]}><boxGeometry args={[0.16,0.78,0.12]}/><meshStandardMaterial color="#16dfff" emissive="#00bfff" emissiveIntensity={3.1}/></mesh>
+      </group>))}
+      <StadiumCrowd />
       {/* Grandstands with illuminated seating and crowd silhouettes */}
       {grandstandRows.map((i) => [-1, 1].map((side) => (
         <group key={`stand-${i}-${side}`} position={[side * 11.4, 0, 7 - i * 4.7]}>
-          <mesh position={[0, 1.55, 0]} rotation={[0, 0, side * -0.08]}>
-            <boxGeometry args={[4.4, 3.1, 4.3]} />
+          <mesh position={[0, 0.3, 0]} rotation={[0, 0, side * -0.08]}>
+            <boxGeometry args={[4.4, 0.6, 4.3]} />
             <meshStandardMaterial color="#101a31" metalness={0.22} roughness={0.82} />
           </mesh>
           {[0, 1, 2, 3].map((row) => (
-            <mesh key={row} position={[0, 3.05 + row * 0.25, -1.35 + row * 0.55]}>
+            <mesh key={row} position={[0, 0.9 + row * 0.42, -1.35 + row * 0.55]}>
               <boxGeometry args={[4.15, 0.12, 0.32]} />
               <meshStandardMaterial color={row % 2 ? "#182c50" : "#243a62"} emissive={row % 2 ? "#123c70" : "#532c88"} emissiveIntensity={0.22} />
             </mesh>
           ))}
-          <mesh position={[0, 3.9, 1.95]}>
+          <mesh position={[0, 3.15, 1.95]}>
             <boxGeometry args={[4.5, 0.16, 0.18]} />
             <meshStandardMaterial color={i % 2 ? "#28dfff" : "#b35cff"} emissive={i % 2 ? "#079fff" : "#8a32ff"} emissiveIntensity={2.2} />
           </mesh>
@@ -512,6 +632,12 @@ function Track() {
           <pointLight position={[-side * 0.7, 7.7, 0]} color={i % 2 ? "#45cfff" : "#a65cff"} intensity={5} distance={16} />
         </group>
       )))}
+      {/* Championship flags above the grandstands */}
+      {Array.from({length:12},(_,i)=>[-1,1].map(side=><group key={"stadium-flag-"+i+"-"+side} position={[side*13.6,5.35,13-i*12.5]}>
+        <mesh position={[0,0.75,0]}><cylinderGeometry args={[0.035,0.045,1.5,8]}/><meshStandardMaterial color="#c9d6e8" metalness={0.82}/></mesh>
+        <mesh position={[side*0.48,1.18,0]}><planeGeometry args={[0.96,0.56]}/><meshStandardMaterial color={i%3===0?"#f6f8ff":i%3===1?"#e72c49":"#08234f"} side={THREE.DoubleSide} emissive={i%3===1?"#4a0715":"#07152b"} emissiveIntensity={0.25}/></mesh>
+        <mesh position={[side*0.48,1.18,0.012]}><planeGeometry args={[0.82,0.42]}/><meshBasicMaterial color={i%3===0?"#e52a47":i%3===1?"#f4f7ff":"#ffd33f"} side={THREE.DoubleSide}/></mesh>
+      </group>))}
       {/* Large illuminated circuit identity boards */}
       {[-1, 1].map((side) => (
         <group key={`billboard-${side}`} position={[side * 9.1, 3.1, -35]} rotation={[0, side * -0.18, 0]}>
@@ -526,18 +652,21 @@ function Track() {
 }
 
 function CameraRig({ riders, showcase = false }: { riders: Rider[]; showcase?: boolean }) {
+  const prefersReducedMotion = useReducedMotion();
   useFrame((state, delta) => {
     if (showcase) {
-      const cameraTarget = new THREE.Vector3(0, 4.1, 12.5);
-      const lookTarget = new THREE.Vector3(0, 1.0, -29);
-      state.camera.position.lerp(cameraTarget, 1 - Math.exp(-delta * 2.2));
+      const cameraTarget = new THREE.Vector3(0, 7.0, 21);
+      const lookTarget = new THREE.Vector3(0, 1.05, -40);
+      if (prefersReducedMotion) state.camera.position.copy(cameraTarget);
+      else state.camera.position.lerp(cameraTarget, 1 - Math.exp(-delta * 2.2));
       state.camera.lookAt(lookTarget);
       return;
     }
     const leader = riders.reduce((best, item) => item.progress > best.progress ? item : best, riders[0]);
     const z = leader ? -Math.min(100, Math.max(0, leader.progress)) * PROGRESS_TO_TRACK_UNIT : 0;
     const target = new THREE.Vector3(0, 7.2, z + 15);
-    state.camera.position.lerp(target, 1 - Math.exp(-delta * 1.5));
+    if (prefersReducedMotion) state.camera.position.copy(target);
+    else state.camera.position.lerp(target, 1 - Math.exp(-delta * 1.5));
     state.camera.lookAt(0, 1.15, z - 7);
   });
   return null;
@@ -563,28 +692,27 @@ export default function RacingScene({
   return (
     <div className={`racing-canvas ${className}`}>
       <RacingCanvasBoundary>
-        <Canvas shadows dpr={[1, 1.6]} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: showcase ? [0, 4.9, 15.5] : [0, 11.5, 25], fov: showcase ? 46 : 60 }}>
-          <color attach="background" args={["#060b18"]} />
+        <Canvas shadows dpr={showcase ? [1, 1.25] : [1, 1.6]} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }} camera={{ position: showcase ? [0, 7.0, 21] : [0, 11.5, 25], fov: showcase ? 44 : 60 }}>
           <fog attach="fog" args={["#060b18", 35, 125]} />
           <ambientLight intensity={0.85} />
           <hemisphereLight args={["#a9d7ff", "#11152b", 1.1]} />
           <directionalLight position={[8, 18, 10]} intensity={2.2} castShadow shadow-mapSize={[1024, 1024]} />
           <pointLight position={[-10, 8, -25]} color="#248bff" intensity={65} distance={60} />
           <pointLight position={[10, 8, -35]} color="#a22dff" intensity={60} distance={60} />
-          <Suspense fallback={null}>
-            <PerspectiveCamera makeDefault position={showcase ? [0, 4.1, 12.5] : [0, 11.5, 25]} fov={showcase ? 42 : 60} />
-            <Track />
-            {defaults.map((r) => showcase ? (
-              <MotorcycleModelBoundary key={r.id} fallback={<Bike {...r} showcase />}>
-                <Suspense fallback={<Bike {...r} showcase />}>
-                  <MotoGpShowcaseBike {...r} />
-                </Suspense>
-              </MotorcycleModelBoundary>
-            ) : <Bike key={r.id} {...r} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />)}
-            <CameraRig riders={defaults} showcase={showcase} />
-            <ContactShadows position={[0, -0.02, 0]} opacity={0.38} blur={2.8} scale={45} />
-            <Environment preset="night" />
-          </Suspense>
+          {/* Keep the core arena synchronous: optional HDR environment/model downloads
+              must never suspend the entire track and leave a blank canvas. */}
+          <PerspectiveCamera makeDefault position={showcase ? [0, 7.0, 21] : [0, 11.5, 25]} fov={showcase ? 44 : 60} />
+          <Track />
+          {defaults.map((r) => showcase ? (
+            <MotorcycleModelBoundary key={r.id} fallback={<Bike {...r} showcase />}>
+              <Suspense fallback={<Bike {...r} showcase />}>
+                <MotoGpShowcaseBike {...r} />
+              </Suspense>
+            </MotorcycleModelBoundary>
+          ) : <Bike key={r.id} {...r} rank={r.rank} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />)}
+          <CameraRig riders={defaults} showcase={showcase} />
+          <ContactShadows position={[0, -0.02, 0]} opacity={0.38} blur={2.8} scale={45} />
+          {!showcase && <Suspense fallback={null}><Environment preset="night" /></Suspense>}
         </Canvas>
       </RacingCanvasBoundary>
     </div>
