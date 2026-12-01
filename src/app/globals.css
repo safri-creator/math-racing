@@ -472,3 +472,9 @@
  .mr-landing-lower small{font-size:9px}
  .mr-landing footer{padding:5px}
 }
+
+/* Header registration CTA paired with Login, matching the approved gold accent. */
+.mr-landing-nav nav>a.mr-landing-register-nav{height:auto;padding:9px 17px;border:1px solid #ffe17a;border-radius:999px;background:linear-gradient(110deg,#ffb400,#ffe14a);box-shadow:0 0 17px #ffbd3d75;color:#171528;font-weight:1000}
+.mr-landing-nav nav>a.mr-landing-register-nav:hover{filter:brightness(1.12);color:#171528;transform:translateY(-1px)}
+@media(max-width:680px){.mr-landing-nav nav>a.mr-landing-register-nav{display:flex;padding:8px 10px;font-size:10px}}
+@media(min-width:681px) and (max-width:900px){.mr-landing-nav nav>a.mr-landing-register-nav{display:flex;padding:6px 10px;font-size:9px}}
