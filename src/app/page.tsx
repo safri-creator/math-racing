@@ -56,7 +56,6 @@ export default function LandingPage() {
           </div>
 
           <div className="mr-ref-arena" aria-label="Pratinjau arena balap MATH RACING">
-            <div className="mr-ref-finish-sign"><span>▦</span><b>FINISH</b><span>▦</span></div>
             <div className="mr-ref-scene">
               <RacingScene riders={showcaseRiders} className="mr-ref-canvas" showcase/>
             </div>
