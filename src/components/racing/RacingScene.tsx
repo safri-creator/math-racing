@@ -574,9 +574,13 @@ export default function RacingScene({
           <Suspense fallback={null}>
             <PerspectiveCamera makeDefault position={showcase ? [0, 5.6, 18] : [0, 11.5, 25]} fov={showcase ? 48 : 60} />
             <Track />
-            {defaults.map((r) => (
-              <Bike key={r.id} {...r} rank={r.rank} showcase={showcase} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />
-            ))}
+            {defaults.map((r) => showcase ? (
+              <MotorcycleModelBoundary key={r.id} fallback={<Bike {...r} showcase />}>
+                <Suspense fallback={<Bike {...r} showcase />}>
+                  <MotoGpShowcaseBike {...r} />
+                </Suspense>
+              </MotorcycleModelBoundary>
+            ) : <Bike key={r.id} {...r} rank={r.rank} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />)}
             <CameraRig riders={defaults} showcase={showcase} />
             <ContactShadows position={[0, -0.02, 0]} opacity={0.38} blur={2.8} scale={45} />
             <Environment preset="night" />
