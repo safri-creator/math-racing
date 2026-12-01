@@ -745,3 +745,13 @@ button:disabled{cursor:not-allowed}
  .mr-event-status{font-size:9px}
  .mr-event-open{padding:6px 7px}
 }
+
+
+.mr-teacher-nav .sidebar-link.active,.mr-admin-nav a.active,.mr-student-nav-link.active{border-color:#25d9ff;background:linear-gradient(90deg,#0c4c85,#172b60);color:#fff;box-shadow:inset 3px 0 #36e5ff,0 0 17px #168fff35}
+.mr-admin-nav a.active{border-color:#cf78ff;background:linear-gradient(90deg,#51228a,#251b58);box-shadow:inset 3px 0 #e18bff,0 0 17px #a94dff35}
+.mr-student-nav-link{display:inline-flex;align-items:center;min-height:36px;padding:8px 10px;border:1px solid transparent;border-radius:8px;color:#d7e9ff;font-weight:800;white-space:nowrap}
+.mr-student-nav-link:hover{background:#0c3557;color:#7deaff}
+.mr-student-header nav{min-width:0;overflow-x:auto;scrollbar-width:thin}
+@media(max-width:1023px){
+ .mr-student-header nav{display:none}
+}
