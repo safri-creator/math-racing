@@ -125,3 +125,49 @@
  .racer-tag{font-size:8px;padding:3px 5px}
  .racer-tag small{display:none}
 }
+
+
+/* Student race HUD v2: race metadata across the top, floating live ranking, adaptive question dock. */
+.mr-game-head{grid-template-columns:minmax(170px,1.15fr) repeat(4,minmax(100px,.72fr)) auto!important;gap:8px!important}
+.mr-game-head .mr-game-stat{min-width:0;min-height:48px;display:flex;flex-direction:column;justify-content:center}
+.mr-game-head .mr-game-stat b{font-size:clamp(13px,1.35vw,19px);white-space:nowrap}
+.mr-game-head .mr-game-stat.timer b{color:#ffdc4d;text-shadow:0 0 12px #ffbd32aa}
+.mr-game-head .mr-game-stat .mr-code-value{color:#67e4ff;letter-spacing:1.5px}
+.mr-game-head .mr-game-stat b small{display:inline;font:800 9px Rajdhani;color:#9fd9ff}
+.mr-floating-rank{display:block!important;position:absolute!important;z-index:7;left:14px;top:82px;width:min(230px,21vw);max-height:calc(100dvh - 210px);overflow:auto;padding:10px;background:linear-gradient(160deg,#071a35eF,#061126df)!important;border:1px solid #42b9ff!important;border-radius:14px;box-shadow:0 0 24px #087bff55;backdrop-filter:blur(12px);scrollbar-width:thin}
+.mr-floating-rank h2{display:flex;flex-direction:column;gap:3px;font-size:10px;color:#fff}
+.mr-floating-rank h2 small{font:800 8px Rajdhani;color:#55f1a3;letter-spacing:1px}
+.mr-floating-rank .mr-game-rank-row{grid-template-columns:21px minmax(0,1fr) auto;padding:6px 0;font-size:10px}
+.mr-floating-rank .mr-game-rank-row small{font-size:8px}
+.mr-floating-rank .mr-game-rank-row.is-me{background:#0b4d73aa;border-radius:6px;padding-left:4px;padding-right:4px}
+.mr-floating-rank .mr-own-rider{margin-top:8px;padding:7px}
+.mr-floating-rank .mr-own-rider strong{font-size:17px}
+.mr-question-side{max-height:min(39dvh,390px)!important;overscroll-behavior:contain}
+.mr-question-card{max-height:calc(39dvh - 95px);overflow-y:auto;overscroll-behavior:contain}
+.mr-question-card>p{overflow-wrap:anywhere;white-space:pre-wrap}
+.mr-question-card img{max-width:100%;max-height:clamp(80px,17vh,150px);object-fit:contain}
+.mr-question-card .grid{gap:7px}
+.mr-question-card button{min-width:0;overflow-wrap:anywhere;white-space:normal}
+.mr-game-levels{z-index:13}
+@media(max-width:760px){
+ .mr-game-head{grid-template-columns:minmax(92px,1fr) repeat(3,minmax(52px,.65fr))!important}
+ .mr-game-head .mr-fullscreen-toggle{grid-column:1/-1;position:absolute;right:7px;top:64px}
+ .mr-game-head .mr-game-stat{min-height:39px}
+ .mr-game-head .mr-game-stat b{font-size:11px}
+ .mr-floating-rank{left:7px;top:76px;width:clamp(118px,31vw,165px);max-height:34dvh;padding:6px;border-radius:10px}
+ .mr-floating-rank h2{font-size:8px}
+ .mr-floating-rank .mr-game-rank-row{grid-template-columns:17px minmax(0,1fr);gap:3px;padding:4px 0;font-size:9px}
+ .mr-floating-rank .mr-game-rank-row strong{grid-column:2;font-size:8px}
+ .mr-floating-rank .mr-game-rank-row small{font-size:7px}
+ .mr-floating-rank .mr-own-rider{display:none}
+ .mr-question-side{max-height:42dvh!important;bottom:82px!important}
+ .mr-question-card{max-height:calc(42dvh - 90px)}
+}
+@media(max-width:420px){
+ .mr-game-head{grid-template-columns:minmax(78px,1fr) repeat(3,minmax(45px,.6fr))!important}
+ .mr-game-head .mr-game-stat b{font-size:10px}
+ .mr-floating-rank{width:116px;max-height:30dvh}
+ .mr-floating-rank .mr-game-rank-row{font-size:8px}
+ .mr-question-side{max-height:39dvh!important;bottom:78px!important}
+ .mr-question-card{max-height:calc(39dvh - 86px)}
+}
