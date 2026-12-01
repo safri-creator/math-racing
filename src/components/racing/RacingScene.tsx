@@ -259,7 +259,7 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
         <coneGeometry args={[0.19, 1.25, 16]} />
         <meshBasicMaterial color="#20cfff" transparent opacity={0.72} />
       </mesh>
-      {showcase ? <Html position={[0, 2.45, -0.18]} center distanceFactor={18}>
+      {showcase ? <Html position={[0, 2.45, -0.18]} center>
         <div className="mr-ref-racer-label"><b>{rank || "—"}</b><span>{name}</span><i><span style={{width: Math.max(0, Math.min(100, progress)) + "%"}} /></i></div>
       </Html> : <Html position={[0, 2.2, 0]} center distanceFactor={14}>
         <div className="racer-tag"><b>#{rank || "—"}</b> {isPlayer ? "ANDA · " : ""}{name}<small>{Math.round(progress)}% PROGRES</small></div>
@@ -345,7 +345,7 @@ function MotoGpShowcaseBike({ color, progress, lane, name, rank = 0 }: Rider) {
   const z = -Math.min(100, Math.max(0, progress)) * PROGRESS_TO_TRACK_UNIT;
   return <group position={[x, 0.05, z]} rotation={[0, Math.PI, 0]} scale={1.62}>
     <primitive object={model} />
-    <Html position={[0, 2.55, -0.12]} center distanceFactor={20}>
+    <Html position={[0, 2.55, -0.12]} center>
       <div className="mr-ref-racer-label"><b>{rank || "—"}</b><span>{name}</span><i><span style={{width: Math.max(0, Math.min(100, progress)) + "%"}} /></i></div>
     </Html>
     <group position={[0, 0.82, 0.08]}>
@@ -544,7 +544,7 @@ function Track() {
         {Array.from({length:18},(_,i)=><mesh key={"finish-check-"+i} position={[(i-8.5)*0.72,7.14,0.59]}>
           <boxGeometry args={[0.54,0.46,0.09]}/><meshBasicMaterial color={i%2===Math.floor(i/9)%2?"#f5f7ff":"#07101f"}/>
         </mesh>)}
-        <Html position={[0, 7.18, 0.7]} center distanceFactor={22}><div className="racer-finish mr-ref-finish-banner">FINISH</div></Html>
+        <Html position={[0, 7.18, 0.7]} center><div className="racer-finish mr-ref-finish-banner">FINISH</div></Html>
       </group>
       {/* stadium grandstands and LED boards */}
       {lights.map((i) => {
