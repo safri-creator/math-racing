@@ -208,3 +208,14 @@ test("3D showcase sky remains visible beyond the scene fog and riders are spread
  has(scene,"new THREE.Vector3(0, 7.0, 21)");
  has(scene,"new THREE.Vector3(0, 1.05, -34)");
 });
+
+
+test("desktop hero scales proportionally to the 1677x938 reference at common laptop viewport heights",async()=>{
+ const css=await read("src/app/globals.css");
+ has(css,"grid-template-columns:minmax(0,42%) minmax(0,58%)!important");
+ has(css,"font-size:clamp(42px,min(4.55vw,8.1vh),78px)!important");
+ has(css,"font-size:clamp(16px,min(1.68vw,2.95vh),28px)!important");
+ has(css,"min-height:clamp(48px,min(7.9vh,4.4vw),74px)!important");
+ has(css,"min-height:clamp(70px,min(12.4vh,6.9vw),116px)!important");
+ has(css,"height:clamp(44px,min(6.6vh,3.7vw),62px)!important");
+});
