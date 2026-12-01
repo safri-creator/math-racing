@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
-import { Activity, Flag, Gauge, Pause, Play, RefreshCw, ShieldAlert, Trophy, Users, XCircle, CheckCircle2 } from "lucide-react";
+import { Activity, Flag, Gauge, Pause, Play, RefreshCw, ShieldAlert, Trophy, Users, XCircle, CheckCircle2, Maximize2, Minimize2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { NeonButton } from "@/components/ui/NeonButton";
 
@@ -39,6 +39,8 @@ export default function LivePageClient() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [now, setNow] = useState(Date.now());
+  const liveRoot = useRef<HTMLElement>(null);
+  const [theaterMode, setTheaterMode] = useState(false);
 
   async function load() {
     if (!eventId) return;
@@ -82,6 +84,20 @@ export default function LivePageClient() {
       window.clearInterval(clock);
     };
   }, [eventId, sb]);
+
+  useEffect(() => {
+    const onFullscreen = () => setTheaterMode(document.fullscreenElement === liveRoot.current);
+    document.addEventListener("fullscreenchange", onFullscreen);
+    return () => document.removeEventListener("fullscreenchange", onFullscreen);
+  }, []);
+
+  async function toggleTheater() {
+    try {
+      if (document.fullscreenElement === liveRoot.current) await document.exitFullscreen();
+      else if (liveRoot.current?.requestFullscreen) await liveRoot.current.requestFullscreen();
+      else setError("Browser ini belum mendukung fullscreen.");
+    } catch { setError("Fullscreen tidak dapat dibuka. Izinkan mode layar penuh pada browser."); }
+  }
 
   async function start() {
     if (!competition?.id) return setError("Buat kompetisi dari halaman Event Balapan terlebih dahulu.");
@@ -128,13 +144,13 @@ export default function LivePageClient() {
     ? Math.max(0, event.duration_minutes * 60 - Math.floor(elapsedActive / 1000))
     : event?.duration_minutes ? event.duration_minutes * 60 : 0;
 
-  return <main className="mr-live space-y-3">
+  return <main ref={liveRoot} className={"mr-live space-y-3 " + (theaterMode ? "mr-live-theater" : "")}>
     <header className="mr-live-head">
       <div className="flex items-center gap-3"><div className="mr-live-logo">🏁</div><div><p className="mr-kicker">MATH RACING · CONTROL ROOM</p><h1 className="font-racing text-lg md:text-2xl">Dashboard Guru — Live Race</h1></div></div>
       <div className="flex flex-wrap items-center gap-2">
         <span className="mr-meta">🏆 {event?.title || "Pilih Event"}</span>
         <span className="mr-meta">♟ {event?.class_name || "Semua Kelas"}</span>
-        <span className={"mr-live-pill " + (competition?.status === "active" ? "active" : "")}>● {competition?.status === "active" ? "LIVE" : competition?.status?.toUpperCase() || "MENUNGGU"}</span>
+        <span className={"mr-live-pill " + (competition?.status === "active" ? "active" : "")}>● {competition?.status === "active" ? "LIVE" : competition?.status?.toUpperCase() || "MENUNGGU"}</span><button type="button" className="mr-theater-toggle" onClick={toggleTheater}>{theaterMode ? <><Minimize2 size={15}/> KELUAR FULLSCREEN</> : <><Maximize2 size={15}/> MODE SIARAN LIVE</>}</button>
       </div>
     </header>
 
@@ -151,8 +167,8 @@ export default function LivePageClient() {
     <section className="mr-teacher-grid">
       <div className="space-y-3">
         <article className="mr-neon-panel">
-          <div className="mr-section-head"><h2>🏍️ ARENA BALAPAN 3D</h2><span>{players.length} PEMBALAP · DUA LINTASAN</span></div>
-          <div className="mr-teacher-arena"><RacingScene riders={rank.map((p,i)=>({id:p.id,name:p.display_name,progress:Number(p.progress)||0,color:colors[i%colors.length],lane:i%2===0?-1:1}))}/></div>
+          <div className="mr-section-head"><h2>🏍️ ARENA BALAPAN 3D</h2><span>{players.length} PEMBALAP · 5 JALUR</span></div>
+          <div className="mr-teacher-arena"><RacingScene riders={rank.map((p,i)=>({id:p.id,name:p.display_name,progress:Number(p.progress)||0,color:colors[i%colors.length],lane:i%5,row:Math.floor(i/5),rank:i+1,fallen:p.status==="disqualified"}))}/><div className="mr-broadcast-overlay"><div className="mr-broadcast-live"><i/> LIVE RACE · {players.length} PEMBALAP</div><div className="mr-broadcast-leaders">{rank.slice(0,5).map((p,i)=><div key={p.id}><b>{i+1}</b><span>{p.display_name}</span><strong>{Math.round(p.progress||0)}%</strong></div>)}</div></div></div>
           <div className="mr-arena-foot"><span>⚡ Posisi berdasarkan skor server</span><span>🏁 FINISH LINE</span><span>🛡️ SERVER VALIDATION</span></div>
         </article>
         <article className="mr-neon-panel">

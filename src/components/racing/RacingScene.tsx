@@ -5,50 +5,264 @@ import { ContactShadows, Environment, Html, PerspectiveCamera } from "@react-thr
 import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 
-type Rider = { id: string; name: string; progress: number; color: string; lane: number };
-function Bike({ color, progress, lane, name }: Rider) {
-  const group = useRef<THREE.Group>(null);
-  const wheelA = useRef<THREE.Mesh>(null);
-  const wheelB = useRef<THREE.Mesh>(null);
+type Rider = {
+  id: string;
+  name: string;
+  progress: number;
+  color: string;
+  lane: number;
+  fallen?: boolean;
+};
+type BikeProps = Rider & { action?: string; isPlayer?: boolean; row?: number; rank?: number };
+
+function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, action = "", isPlayer = false }: BikeProps) {
+  const root = useRef<THREE.Group>(null);
+  const wheels = useRef<THREE.Group[]>([]);
+  const rider = useRef<THREE.Group>(null);
+  const boost = useRef<THREE.Mesh>(null);
+  const actionStarted = useRef(0);
+  const previousAction = useRef("");
+  const targetZ = -Math.min(100, Math.max(0, progress)) * 0.48 + row * 3.4;
+
   useFrame((state, delta) => {
-    const g = group.current; if (!g) return;
-    const targetZ = 12 - Math.min(100, Math.max(0, progress)) * 0.23;
-    g.position.z = THREE.MathUtils.damp(g.position.z, targetZ, 2.4, delta);
-    g.position.x = THREE.MathUtils.damp(g.position.x, lane * 1.45, 3, delta);
-    g.position.y = 0.1 + Math.sin(state.clock.elapsedTime * 8 + lane) * 0.025;
-    g.rotation.z = THREE.MathUtils.damp(g.rotation.z, Math.sin(state.clock.elapsedTime * 2 + lane) * 0.035, 3, delta);
-    if (wheelA.current) wheelA.current.rotation.x -= delta * (4 + progress * .05);
-    if (wheelB.current) wheelB.current.rotation.x -= delta * (4 + progress * .05);
+    const g = root.current;
+    if (!g) return;
+    if (action !== previousAction.current) {
+      previousAction.current = action;
+      actionStarted.current = state.clock.elapsedTime;
+    }
+    const elapsed = state.clock.elapsedTime - actionStarted.current;
+    const wrong = action.includes("wrong") && elapsed < 0.9 && !fallen;
+    const stunt = action.includes("atraksi") && elapsed < 1.25 && !fallen && !wrong;
+    const turbo = action.includes("turbo") && elapsed < 1.1 && !fallen && !wrong;
+    const speed = action.includes("kecepatan") && elapsed < 1.1 && !fallen && !wrong;
+    const targetX = (lane - 2) * 2.6 + (wrong ? Math.sin(elapsed * 22) * 0.22 : 0);
+    g.position.x = THREE.MathUtils.damp(g.position.x, targetX, 4, delta);
+    g.position.z = THREE.MathUtils.damp(g.position.z, targetZ, 2.5, delta);
+    g.position.y = THREE.MathUtils.damp(g.position.y, fallen ? 0.16 : stunt ? 0.65 : 0.08 + Math.sin(state.clock.elapsedTime * 11 + lane) * 0.018, 5, delta);
+    const lean = fallen ? (lane < 0 ? -1.12 : 1.12) : wrong ? Math.sin(elapsed * 22) * 0.18 : stunt ? -0.18 : turbo ? lane * -0.08 : Math.sin(state.clock.elapsedTime * 2.5 + lane) * 0.025;
+    g.rotation.z = THREE.MathUtils.damp(g.rotation.z, lean, 5, delta);
+    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, stunt ? -0.48 : 0, 4, delta);
+    if (rider.current) {
+      rider.current.rotation.x = THREE.MathUtils.damp(rider.current.rotation.x, turbo ? -0.28 : stunt ? -0.65 : 0, 5, delta);
+    }
+    wheels.current.forEach((wheel) => {
+      wheel.rotation.x -= delta * (fallen ? 0.4 : 7 + progress * 0.08);
+    });
+    if (boost.current) {
+      boost.current.visible = turbo || speed;
+      const pulse = 0.75 + Math.sin(state.clock.elapsedTime * 28) * 0.2;
+      boost.current.scale.set(1, pulse, pulse);
+    }
   });
-  return <group ref={group} position={[lane * 1.45, 0, 12]}>
-    <mesh position={[0,.48,0]} castShadow><capsuleGeometry args={[.2,.85,5,10]}/><meshStandardMaterial color={color} metalness={.65} roughness={.28}/></mesh>
-    <mesh position={[0,.71,-.18]} castShadow><boxGeometry args={[.34,.2,.55]}/><meshStandardMaterial color="#10192d" metalness={.5}/></mesh>
-    {[{z:-.65,ref:wheelA},{z:.65,ref:wheelB}].map((w,i)=><mesh key={i} ref={w.ref} position={[0,.32,w.z]} rotation={[0,0,Math.PI/2]} castShadow><cylinderGeometry args={[.29,.29,.16,24]}/><meshStandardMaterial color="#111827" roughness={.8}/></mesh>)}
-    <group position={[0,.93,-.02]}><mesh castShadow><capsuleGeometry args={[.17,.34,4,10]}/><meshStandardMaterial color="#202c42"/></mesh><mesh position={[0,.42,.02]} castShadow><sphereGeometry args={[.18,20,16]}/><meshStandardMaterial color={color} metalness={.3}/></mesh><mesh position={[0,.43,.17]}><sphereGeometry args={[.11,14,10]}/><meshStandardMaterial color="#07111f" metalness={.8}/></mesh></group>
-    <Html position={[0,1.7,0]} center distanceFactor={13}><div className="racer-tag">{name} · {Math.round(progress)}%</div></Html>
-  </group>;
+
+  return (
+    <group ref={root} position={[(lane - 2) * 2.6, 0.08, targetZ]}>
+      {/* motorcycle wheels */}
+      {[{ z: -0.92 }, { z: 0.88 }].map((wheel, i) => (
+        <group key={i} position={[0, 0.36, wheel.z]} ref={(node) => { if (node) wheels.current[i] = node; }}>
+          <mesh rotation={[0, 0, Math.PI / 2]} castShadow>
+            <cylinderGeometry args={[0.39, 0.39, 0.2, 32]} />
+            <meshStandardMaterial color="#080c14" roughness={0.92} />
+          </mesh>
+          <mesh rotation={[0, 0, Math.PI / 2]}>
+            <cylinderGeometry args={[0.2, 0.2, 0.205, 24]} />
+            <meshStandardMaterial color="#8b9db5" metalness={0.8} roughness={0.25} />
+          </mesh>
+          <mesh rotation={[0, 0, Math.PI / 2]} position={[0, 0, 0.11]}>
+            <cylinderGeometry args={[0.09, 0.09, 0.215, 20]} />
+            <meshStandardMaterial color="#26364c" metalness={0.65} />
+          </mesh>
+        </group>
+      ))}
+      {/* chassis and bodywork */}
+      <mesh position={[0, 0.78, -0.02]} castShadow>
+        <capsuleGeometry args={[0.22, 0.92, 6, 14]} />
+        <meshStandardMaterial color={color} metalness={0.58} roughness={0.24} />
+      </mesh>
+      <mesh position={[0, 0.92, -0.43]} rotation={[-0.2, 0, 0]} castShadow>
+        <boxGeometry args={[0.72, 0.32, 0.62]} />
+        <meshStandardMaterial color={color} metalness={0.5} roughness={0.2} />
+      </mesh>
+      <mesh position={[0, 1.02, 0.28]} castShadow>
+        <boxGeometry args={[0.52, 0.25, 0.64]} />
+        <meshStandardMaterial color="#111c30" metalness={0.65} roughness={0.25} />
+      </mesh>
+      <mesh position={[0, 1.22, -0.64]} rotation={[-0.25, 0, 0]}>
+        <boxGeometry args={[0.62, 0.12, 0.34]} />
+        <meshStandardMaterial color="#17243a" metalness={0.7} />
+      </mesh>
+      {/* handlebar, fork and exhaust */}
+      <mesh position={[0, 1.04, -0.83]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.045, 0.045, 0.88, 12]} />
+        <meshStandardMaterial color="#c5d4e7" metalness={0.85} />
+      </mesh>
+      <mesh position={[0.28, 0.62, -0.75]} rotation={[0.22, 0, -0.18]}>
+        <cylinderGeometry args={[0.045, 0.055, 0.72, 12]} />
+        <meshStandardMaterial color="#aabbd0" metalness={0.85} />
+      </mesh>
+      <mesh position={[-0.24, 0.48, 0.53]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.09, 0.12, 0.68, 12]} />
+        <meshStandardMaterial color="#8999ad" metalness={0.9} roughness={0.25} />
+      </mesh>
+      {/* rider */}
+      <group ref={rider} position={[0, 1.35, 0.02]}>
+        <mesh position={[0, 0.12, 0.08]} rotation={[0.5, 0, 0]} castShadow>
+          <capsuleGeometry args={[0.22, 0.48, 5, 10]} />
+          <meshStandardMaterial color="#1d2b43" roughness={0.62} />
+        </mesh>
+        <mesh position={[0, 0.54, -0.1]} castShadow>
+          <sphereGeometry args={[0.22, 20, 16]} />
+          <meshStandardMaterial color={color} metalness={0.4} roughness={0.2} />
+        </mesh>
+        <mesh position={[0, 0.55, 0.08]}>
+          <sphereGeometry args={[0.16, 16, 12]} />
+          <meshStandardMaterial color="#07101d" metalness={0.75} roughness={0.12} />
+        </mesh>
+        {[-1, 1].map((side) => (
+          <mesh key={side} position={[side * 0.28, 0.06, -0.27]} rotation={[0.2, 0, side * -0.35]}>
+            <capsuleGeometry args={[0.075, 0.43, 4, 8]} />
+            <meshStandardMaterial color="#263954" />
+          </mesh>
+        ))}
+      </group>
+      {/* headlight and boost flame */}
+      <mesh position={[0, 1.02, -0.99]}>
+        <sphereGeometry args={[0.12, 16, 12]} />
+        <meshBasicMaterial color="#dff8ff" />
+      </mesh>
+      <pointLight position={[0, 1, -1.1]} color="#9deaff" intensity={3} distance={5} />
+      <mesh ref={boost} position={[0, 0.68, 1.08]} rotation={[Math.PI / 2, 0, 0]} visible={false}>
+        <coneGeometry args={[0.19, 1.25, 16]} />
+        <meshBasicMaterial color="#20cfff" transparent opacity={0.72} />
+      </mesh>
+      <Html position={[0, 2.2, 0]} center distanceFactor={14}>
+        <div className="racer-tag"><b>#{rank || "—"}</b> {isPlayer ? "ANDA · " : ""}{name}<small>{Math.round(progress)}% PROGRES</small></div>
+      </Html>
+      {fallen && <Html position={[0, 2.8, 0]} center distanceFactor={14}><div className="racer-fallen">MOTOR JATUH</div></Html>}
+    </group>
+  );
 }
+
 function Track() {
-  const dashes = useMemo(() => Array.from({length:28},(_,i)=>i),[]);
-  return <group>
-    <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.14,-2]} receiveShadow><planeGeometry args={[90,90]}/><meshStandardMaterial color="#070c1e"/></mesh>
-    {[-1,1].map((lane)=><group key={lane} position={[lane*1.5,0,0]}>
-      <mesh position={[0,-.02,-2]} receiveShadow><boxGeometry args={[2.8,.18,34]}/><meshStandardMaterial color="#242d43" roughness={.88}/></mesh>
-      {[-1.35,1.35].map((x,i)=><mesh key={i} position={[x,.07,-2]}><boxGeometry args={[.045,.04,34]}/><meshStandardMaterial color={i?"#ffad32":"#35ddff"} emissive={i?"#ff7b20":"#00bfff"} emissiveIntensity={1.8}/></mesh>)}
-      {dashes.map(i=><mesh key={i} position={[0,.08,14-i*1.15]}><boxGeometry args={[.035,.02,.48]}/><meshStandardMaterial color="#d6e8ff"/></mesh>)}
-      <mesh position={[0,.13,-19]}><boxGeometry args={[2.8,.16,.25]}/><meshStandardMaterial color="#f7f7ff" emissive="#d5e7ff"/></mesh>
-    </group>)}
-    <mesh position={[0,2,-20]}><boxGeometry args={[10,.45,.25]}/><meshStandardMaterial color="#151d3e" emissive="#582cff" emissiveIntensity={1.2}/></mesh>
-    {Array.from({length:16},(_,i)=><mesh key={i} position={[(i%2?1:-1)*(6+Math.floor(i/2)*1.4),1.1,-10-Math.floor(i/2)*2]}><boxGeometry args={[.14,2.2,.2]}/><meshStandardMaterial color={i%3===0?"#6d35ff":"#143a74"} emissive="#243cff" emissiveIntensity={.6}/></mesh>)}
-  </group>;
+  const dashes = useMemo(() => Array.from({ length: 72 }, (_, i) => i), []);
+  const lights = useMemo(() => Array.from({ length: 34 }, (_, i) => i), []);
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.16, -24]} receiveShadow>
+        <planeGeometry args={[180, 220]} />
+        <meshStandardMaterial color="#080d19" roughness={0.95} />
+      </mesh>
+      <mesh position={[0, -0.04, -25]} receiveShadow>
+        <boxGeometry args={[15.8, 0.22, 150]} />
+        <meshStandardMaterial color="#242d3d" roughness={0.92} />
+      </mesh>
+      {[-1, 1].map((side) => (
+        <group key={side}>
+          <mesh position={[side * 5.15, 0.02, -25]}>
+            <boxGeometry args={[0.18, 0.12, 150]} />
+            <meshStandardMaterial color={side < 0 ? "#17d9ff" : "#ffb43b"} emissive={side < 0 ? "#008bff" : "#ff6a00"} emissiveIntensity={1.4} />
+          </mesh>
+          <mesh position={[side * 2.65, 0.085, -25]}>
+            <boxGeometry args={[0.045, 0.025, 150]} />
+            <meshStandardMaterial color="#d5e4fa" emissive="#91baff" emissiveIntensity={0.2} />
+          </mesh>
+        </group>
+      ))}
+      <mesh position={[0, 0.09, -25]}>
+        <boxGeometry args={[0.07, 0.04, 150]} />
+        <meshStandardMaterial color="#ffd35a" emissive="#ffc13b" emissiveIntensity={0.6} />
+      </mesh>
+      {dashes.map((i) => (
+        <mesh key={i} position={[0, 0.095, 12 - i * 1.9]}>
+          <boxGeometry args={[0.1, 0.035, 0.95]} />
+          <meshStandardMaterial color="#dce8fa" emissive="#dce8fa" emissiveIntensity={0.15} />
+        </mesh>
+      ))}
+      {/* start grid and finish gantry */}
+      <group position={[0, 0.12, 7]}>
+        {Array.from({ length: 16 }, (_, i) => (
+          <mesh key={i} position={[(i % 8) * 1.25 - 4.375, 0, Math.floor(i / 8) * 0.48]}>
+            <boxGeometry args={[0.62, 0.035, 0.24]} />
+            <meshBasicMaterial color={(i + Math.floor(i / 8)) % 2 ? "#111827" : "#f5f8ff"} />
+          </mesh>
+        ))}
+      </group>
+      <group position={[0, 0, -88]}>
+        <mesh position={[0, 7, 0]}><boxGeometry args={[15, 0.65, 0.55]} /><meshStandardMaterial color="#111c3c" emissive="#542cff" emissiveIntensity={1.8} /></mesh>
+        {[-1, 1].map((side) => <mesh key={side} position={[side * 7.1, 3.5, 0]}><boxGeometry args={[0.45, 7, 0.55]} /><meshStandardMaterial color="#152c56" emissive="#1c8dff" emissiveIntensity={1.3} /></mesh>)}
+        <Html position={[0, 7.6, 0]} center><div className="racer-finish">FINISH</div></Html>
+      </group>
+      {/* stadium grandstands and LED boards */}
+      {lights.map((i) => {
+        const side = i % 2 === 0 ? -1 : 1;
+        const row = Math.floor(i / 2);
+        return (
+          <group key={i} position={[side * (8 + (row % 3) * 0.35), 0, 8 - row * 4.3]}>
+            <mesh position={[0, 1.2, 0]} rotation={[0, side * 0.08, 0]}>
+              <boxGeometry args={[1.8, 2.4, 0.55]} />
+              <meshStandardMaterial color="#111b34" metalness={0.35} roughness={0.7} />
+            </mesh>
+            <mesh position={[0, 2.55, 0]}>
+              <boxGeometry args={[1.45, 0.13, 0.16]} />
+              <meshStandardMaterial color={row % 2 ? "#26dfff" : "#a45cff"} emissive={row % 2 ? "#087dff" : "#792cff"} emissiveIntensity={2.5} />
+            </mesh>
+            <pointLight position={[0, 2.4, 0]} color={row % 2 ? "#16bfff" : "#8a35ff"} intensity={1.2} distance={7} />
+          </group>
+        );
+      })}
+      <mesh position={[0, 11, -34]}><boxGeometry args={[34, 0.25, 0.25]} /><meshStandardMaterial color="#4d63a5" emissive="#264eff" emissiveIntensity={1.4} /></mesh>
+    </group>
+  );
 }
-export default function RacingScene({ riders = [], className = "" }: { riders?: Rider[]; className?: string }) {
-  const defaults = riders.length ? riders : [{id:"demo-1",name:"Pembalap",progress:28,color:"#ff335d",lane:-1},{id:"demo-2",name:"Rival",progress:18,color:"#20baff",lane:1}];
-  return <div className={`racing-canvas ${className}`}>
-    <Canvas shadows dpr={[1,1.5]} gl={{ antialias:true, powerPreference:"high-performance" }} camera={{position:[0,8,20],fov:45}}>
-      <color attach="background" args={["#071025"]}/><fog attach="fog" args={["#071025",24,58]}/>
-      <ambientLight intensity={1.1}/><directionalLight position={[8,14,8]} intensity={2.3} castShadow/><pointLight position={[-7,4,-12]} color="#3b8cff" intensity={75}/><pointLight position={[7,3,-10]} color="#c026ff" intensity={60}/>
-      <Suspense fallback={null}><PerspectiveCamera makeDefault position={[0,8,20]} fov={45}/><Track/>{defaults.map((r)=><Bike key={r.id} {...r}/>)}<ContactShadows position={[0,-.03,0]} opacity={.45} blur={2.5} scale={35}/><Environment preset="night"/></Suspense>
-    </Canvas>
-  </div>;
+
+function CameraRig({ riders }: { riders: Rider[] }) {
+  useFrame((state, delta) => {
+    const leader = riders.reduce((best, item) => item.progress > best.progress ? item : best, riders[0]);
+    const z = leader ? -Math.min(100, Math.max(0, leader.progress)) * 0.48 : 0;
+    const target = new THREE.Vector3(0, 7.2, z + 15);
+    state.camera.position.lerp(target, 1 - Math.exp(-delta * 1.5));
+    state.camera.lookAt(0, 1.15, z - 7);
+  });
+  return null;
+}
+
+export default function RacingScene({
+  riders = [],
+  className = "",
+  action = "",
+  playerId,
+}: {
+  riders?: Rider[];
+  className?: string;
+  action?: string;
+  playerId?: string;
+}) {
+  const defaults = riders.length ? riders : [
+    { id: "demo-1", name: "Pembalap 01", progress: 8, color: "#ff315a", lane: -1 },
+    { id: "demo-2", name: "Pembalap 02", progress: 5, color: "#20baff", lane: 1 },
+  ];
+  return (
+    <div className={`racing-canvas ${className}`}>
+      <Canvas shadows dpr={[1, 1.6]} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ position: [0, 11.5, 25], fov: 60 }}>
+        <color attach="background" args={["#060b18"]} />
+        <fog attach="fog" args={["#060b18", 35, 125]} />
+        <ambientLight intensity={0.85} />
+        <hemisphereLight args={["#a9d7ff", "#11152b", 1.1]} />
+        <directionalLight position={[8, 18, 10]} intensity={2.2} castShadow shadow-mapSize={[1024, 1024]} />
+        <pointLight position={[-10, 8, -25]} color="#248bff" intensity={65} distance={60} />
+        <pointLight position={[10, 8, -35]} color="#a22dff" intensity={60} distance={60} />
+        <Suspense fallback={null}>
+          <PerspectiveCamera makeDefault position={[0, 11.5, 25]} fov={60} />
+          <Track />
+          {defaults.map((r) => (
+            <Bike key={r.id} {...r} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />
+          ))}
+          <CameraRig riders={defaults} />
+          <ContactShadows position={[0, -0.02, 0]} opacity={0.38} blur={2.8} scale={45} />
+          <Environment preset="night" />
+        </Suspense>
+      </Canvas>
+    </div>
+  );
 }
