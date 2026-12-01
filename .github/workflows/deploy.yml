@@ -1,4 +1,5 @@
 name: Build Next.js and deploy Vercel staging
+# Keep preview uploads compressed to reduce Vercel API request volume.
 
 on:
   push:
