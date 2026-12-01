@@ -478,3 +478,23 @@
 .mr-landing-nav nav>a.mr-landing-register-nav:hover{filter:brightness(1.12);color:#171528;transform:translateY(-1px)}
 @media(max-width:680px){.mr-landing-nav nav>a.mr-landing-register-nav{display:flex;padding:8px 10px;font-size:10px}}
 @media(min-width:681px) and (max-width:900px){.mr-landing-nav nav>a.mr-landing-register-nav{display:flex;padding:6px 10px;font-size:9px}}
+
+
+/* Accessible visual fallback for devices where WebGL is unavailable. */
+.mr-race-fallback{position:relative;width:100%;height:100%;min-height:260px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#10234d 0%,#49325e 36%,#e16c4e 57%,#12284e 75%,#050d1e 100%)}
+.mr-race-fallback-sky{position:absolute;inset:0;background:radial-gradient(ellipse at 52% 52%,#ffc06b 0%,#ef795b 17%,transparent 48%),linear-gradient(180deg,#142d5b44,#07162b88)}
+.mr-race-fallback-lights{position:absolute;top:13%;left:4%;right:4%;display:flex;justify-content:space-around}
+.mr-race-fallback-lights i{width:3px;height:70px;background:#536b8e;position:relative;box-shadow:0 0 3px #fff}
+.mr-race-fallback-lights i:after{content:"";position:absolute;top:0;left:-18px;width:39px;height:9px;background:#eafaff;box-shadow:0 0 17px 5px #b6f2ff}
+.mr-race-fallback-stands{position:absolute;top:26%;left:0;right:0;padding:8px 0;text-align:center;background:repeating-linear-gradient(90deg,#0c1c37 0 18px,#18345a 18px 24px);border-block:2px solid #4a719d;color:#8ca8ce;font:900 10px Orbitron;letter-spacing:4px;opacity:.8}
+.mr-race-fallback-track{position:absolute;left:-8%;right:-8%;bottom:-38%;height:80%;transform:perspective(260px) rotateX(47deg);transform-origin:top center;background:repeating-linear-gradient(90deg,#202c42 0 48px,#26364e 48px 50px);border-top:8px solid #f3f5f8;box-shadow:0 -10px 25px #0008}
+.mr-race-fallback-grid{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 36px,#d5dfeb22 36px 38px),linear-gradient(90deg,transparent 49.5%,#fff8 49.7% 50.3%,transparent 50.5%)}
+.mr-race-fallback-finish{position:absolute;top:40%;left:34%;right:34%;height:26%;border:9px solid #111c31;border-bottom:0;box-shadow:0 0 0 2px #8da9cc,0 0 22px #41bfff77}
+.mr-race-fallback-finish b{position:absolute;top:-19px;left:0;right:0;padding:5px 0;text-align:center;background:#101a2f;color:#fff;border:2px solid #ffd24d;font:1000 12px Orbitron;letter-spacing:2px;text-shadow:0 0 8px #ffb42e}
+.mr-race-fallback-bike{position:absolute;width:36%;max-width:260px;filter:drop-shadow(0 13px 9px #000a);animation:mr-fallback-ride 3.6s ease-in-out infinite alternate}
+.mr-race-fallback-bike svg{display:block;width:100%;height:auto;overflow:visible}
+.mr-race-fallback-bike.red{left:8%;bottom:17%;z-index:4}
+.mr-race-fallback-bike.blue{right:5%;bottom:7%;z-index:3;transform:scale(.82);animation-delay:-1.4s}
+.mr-race-fallback-caption{position:absolute;left:12px;right:12px;bottom:10px;z-index:5;display:flex;justify-content:space-between;color:#d9eaff;font:900 9px Orbitron;letter-spacing:1px;text-shadow:0 2px 5px #000}
+@keyframes mr-fallback-ride{from{translate:0 0}to{translate:0 -9px}}
+@media(max-width:680px){.mr-race-fallback{min-height:320px}.mr-race-fallback-bike{width:43%}.mr-race-fallback-finish{left:31%;right:31%;top:38%}.mr-race-fallback-stands{font-size:7px;letter-spacing:2px}.mr-race-fallback-caption{font-size:7px}}
