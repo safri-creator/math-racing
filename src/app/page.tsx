@@ -49,7 +49,7 @@ export default function LandingPage() {
             <div className="mr-landing-race-glow"/>
             <div className="mr-landing-race-top"><span><i/> GRAND PRIX · LIVE EXPERIENCE</span><b>🏁 MATH RACING</b></div>
             <div className="mr-landing-finish"><span>▦ FINISH ▦</span></div>
-            <div className="mr-landing-scene"><RacingScene className="h-full min-h-0"/></div>
+            <div className="mr-landing-scene"><RacingScene className="h-full min-h-0" showcase/></div>
             <div className="mr-landing-race-label red"><b>#1</b><span>Pembalap 01<small>87% PROGRESS</small></span></div>
             <div className="mr-landing-race-label blue"><b>#2</b><span>Pembalap 02<small>72% PROGRESS</small></span></div>
             <div className="mr-landing-race-bottom"><span>🏟 CIRCUIT GRAND PRIX</span><span>3D RACE · REAL-TIME</span></div>
