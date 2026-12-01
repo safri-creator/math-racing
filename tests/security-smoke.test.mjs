@@ -142,3 +142,29 @@ test("teacher Live Race provides an event picker when opened from the sidebar",a
  has(live,'aria-label="Pilih event untuk dipantau"');
  has(live,'router.replace("/teacher/live?event=" + data[0].id)');
 });
+
+
+test("landing page follows the approved hero copy, three feature cards and working entry routes",async()=>{
+ const page=await read("src/app/page.tsx");
+ has(page,"SAATNYA");
+ has(page,"TAKLUKKAN");
+ has(page,"TANTANGAN");
+ has(page,"MATEMATIKA!");
+ has(page,"Jawab soal, pacu motor, aktifkan turbo, dan rebut posisi juara. Kompetisi matematika terasa seperti kejuaraan balap sungguhan.");
+ has(page,'href="/register"');
+ has(page,'href="/roles"');
+ has(page,"LEVEL SOAL");
+ has(page,"RACING ARENA");
+ has(page,"LEADERBOARD");
+ assert.equal((page.match(/<article>/g)||[]).length,3,"homepage must show exactly three feature cards");
+});
+
+test("landing showcase has five ordered diagonal racers with the reference colors",async()=>{
+ const page=await read("src/app/page.tsx");
+ const scene=await read("src/components/racing/RacingScene.tsx");
+ for(const name of ["Zaenal04","Syafiq","Riafky","Rizky","Fajar"]) has(page,name);
+ for(const rank of ["rank: 1","rank: 2","rank: 3","rank: 4","rank: 5"]) has(page,rank);
+ for(const lane of ["lane: 4","lane: 3","lane: 2","lane: 1","lane: 0"]) has(page,lane);
+ has(scene,"rank?: number");
+ has(scene,"alpha: true");
+});
