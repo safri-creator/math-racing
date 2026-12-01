@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
 import { Activity, Flag, Gauge, Pause, Play, RefreshCw, ShieldAlert, Trophy, Users, XCircle, CheckCircle2, Maximize2, Minimize2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -30,8 +30,11 @@ const colors = ["#ff315a", "#21b8ff", "#ffd13b", "#a45cff", "#55ed9a", "#ff8c36"
 
 export default function LivePageClient() {
   const params = useSearchParams();
+  const router = useRouter();
   const eventId = params.get("event");
   const sb = useMemo(() => createClient(), []);
+  const [availableEvents, setAvailableEvents] = useState<any[]>([]);
+  const [eventsLoading, setEventsLoading] = useState(true);
   const [event, setEvent] = useState<any>(null);
   const [competition, setCompetition] = useState<any>(null);
   const [players, setPlayers] = useState<Participant[]>([]);
@@ -68,6 +71,29 @@ export default function LivePageClient() {
     setLogs((l||[]).map((log:any)=>({...log,display_name:enriched.find((player:any)=>player.id===log.participant_id)?.display_name||"Peserta"})));
     setError("");
   }
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      setEventsLoading(true);
+      const { data: { user } } = await sb.auth.getUser();
+      if (!user) throw new Error("Sesi guru tidak ditemukan. Silakan login kembali.");
+      const { data, error } = await sb.from("events")
+        .select("id,title,code,status,class_name,created_at")
+        .eq("teacher_id", user.id)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      if (!alive) return;
+      setAvailableEvents(data || []);
+      if (!eventId && data?.[0]) router.replace("/teacher/live?event=" + data[0].id);
+      setEventsLoading(false);
+    })().catch((e) => {
+      if (!alive) return;
+      setError(e instanceof Error ? e.message : "Daftar event gagal dimuat.");
+      setEventsLoading(false);
+    });
+    return () => { alive = false; };
+  }, [eventId, router, sb]);
 
   useEffect(() => {
     load().catch((e) => setError(e.message || "Gagal memuat kompetisi."));
@@ -148,6 +174,10 @@ export default function LivePageClient() {
     <header className="mr-live-head">
       <div className="flex items-center gap-3"><div className="mr-live-logo">🏁</div><div><p className="mr-kicker">MATH RACING · CONTROL ROOM</p><h1 className="font-racing text-lg md:text-2xl">Dashboard Guru — Live Race</h1></div></div>
       <div className="flex flex-wrap items-center gap-2">
+        <select aria-label="Pilih event untuk dipantau" className="input-neon max-w-xs" value={eventId || ""} onChange={(e) => { if (e.target.value) router.push("/teacher/live?event=" + e.target.value); }}>
+          <option value="">{eventsLoading ? "Memuat event…" : "Pilih event"}</option>
+          {availableEvents.map((item) => <option key={item.id} value={item.id}>{item.title} · {item.code}</option>)}
+        </select>
         <span className="mr-meta">🏆 {event?.title || "Pilih Event"}</span>
         <span className="mr-meta">♟ {event?.class_name || "Semua Kelas"}</span>
         <span className={"mr-live-pill " + (competition?.status === "active" ? "active" : "")}>● {competition?.status === "active" ? "LIVE" : competition?.status?.toUpperCase() || "MENUNGGU"}</span><button type="button" className="mr-theater-toggle" onClick={toggleTheater}>{theaterMode ? <><Minimize2 size={15}/> KELUAR FULLSCREEN</> : <><Maximize2 size={15}/> MODE SIARAN LIVE</>}</button>
@@ -155,6 +185,12 @@ export default function LivePageClient() {
     </header>
 
     {error && <div className="mr-error"><ShieldAlert size={17}/><span>{error}</span></div>}
+    {!eventId && <section className="mr-neon-panel grid justify-items-center gap-3 p-8 text-center">
+      <Trophy size={38} className="text-amber-300"/>
+      <h2 className="font-racing text-lg">PILIH EVENT BALAPAN</h2>
+      <p className="max-w-lg text-sm text-blue-100/65">{eventsLoading ? "Memuat daftar event milik Anda…" : availableEvents.length ? "Pilih event pada menu di atas untuk membuka control room." : "Anda belum memiliki event. Buat event terlebih dahulu untuk memulai pemantauan."}</p>
+      {!eventsLoading && !availableEvents.length && <a href="/teacher/events" className="neon-button neon-gold">＋ BUAT EVENT BARU</a>}
+    </section>}
 
     <section className="mr-stat-strip">
       <div><small>◷ WAKTU RACE</small><b className="text-amber-300">{String(Math.floor(remaining / 60)).padStart(2,"0")}:{String(remaining % 60).padStart(2,"0")}</b></div>
