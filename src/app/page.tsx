@@ -6,7 +6,7 @@ export default function LandingPage() {
       <div className="mr-exact-artwork">
         <img
           className="mr-exact-reference"
-          src="/math-racing-reference.webp"
+          src="/math-racing-reference.png"
           alt="MATH RACING — Race Your Brain, Be The Champion"
           fetchPriority="high"
         />
