@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, math-racing-strict-mode]
   pull_request:
-    branches: [main]
+    branches: [main, math-racing-strict-mode]
   workflow_dispatch:
 
 permissions:
@@ -79,7 +79,7 @@ jobs:
           VERCEL_PROJECT_ID: prj_OLYpUqGkmaYFgzQeHhrnHrAGJPjR
       - name: Deploy staging preview (Vercel Preview target)
         if: steps.credential.outputs.enabled == 'true'
-        run: vercel deploy --prebuilt --token="$VERCEL_TOKEN"
+        run: vercel deploy --prebuilt --archive=tgz --token="$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: team_86UKRBKUi16xTZzQ4aUSseaG
