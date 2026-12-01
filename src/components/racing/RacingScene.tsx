@@ -44,7 +44,10 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
     g.rotation.z = THREE.MathUtils.damp(g.rotation.z, lean, 5, delta);
     g.rotation.x = THREE.MathUtils.damp(g.rotation.x, stunt ? -0.48 : 0, 4, delta);
     if (rider.current) {
-      rider.current.rotation.x = THREE.MathUtils.damp(rider.current.rotation.x, turbo ? -0.28 : stunt ? -0.65 : 0, 5, delta);
+      const tuck = turbo || speed;
+      rider.current.rotation.x = THREE.MathUtils.damp(rider.current.rotation.x, fallen ? 0.45 : tuck ? -0.34 : stunt ? -0.65 : -0.08, 5, delta);
+      rider.current.rotation.z = THREE.MathUtils.damp(rider.current.rotation.z, fallen ? (lane < 0 ? -0.35 : 0.35) : wrong ? Math.sin(elapsed * 22) * 0.1 : lean * 0.22, 5, delta);
+      rider.current.position.y = 1.34 + Math.sin(state.clock.elapsedTime * 7 + lane) * (fallen ? 0.005 : 0.014);
     }
     wheels.current.forEach((wheel) => {
       wheel.rotation.x -= delta * (fallen ? 0.4 : 7 + progress * 0.08);
