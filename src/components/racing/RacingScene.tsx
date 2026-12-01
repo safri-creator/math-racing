@@ -99,11 +99,11 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
         <meshStandardMaterial color="#151d2b" metalness={0.8} roughness={0.3} />
       </mesh>
       {/* Sculpted aerodynamic fuel tank and one-piece MotoGP fairing */}
-      <mesh position={[0, 0.96, 0.16]} rotation={[0.18, 0, 0]} castShadow>
+      <mesh position={[0, 0.96, 0.16]} rotation={[0.18, 0, 0]} scale={[0.43, 0.3, 0.66]} castShadow>
         <sphereGeometry args={[1, 32, 24]} />
         <meshStandardMaterial color={color} metalness={0.62} roughness={0.22} />
       </mesh>
-      <mesh position={[0, 0.91, -0.42]} rotation={[-0.12, 0, 0]} castShadow>
+      <mesh position={[0, 0.91, -0.42]} rotation={[-0.12, 0, 0]} scale={[0.42, 0.35, 0.7]} castShadow>
         <sphereGeometry args={[1, 24, 18]} />
         <meshStandardMaterial color={color} metalness={0.58} roughness={0.2} />
       </mesh>
