@@ -56,7 +56,7 @@ test("certificate issuance and QR verification are server-side",async()=>{
 
 test("username login is rate-limited and service-role credentials stay server-side",async()=>{
  const edge=await read("supabase/functions/login-with-identifier/index.ts");
- const login=await read("src/app/login/page.tsx");
+ const login=await read("src/components/auth/LoginForm.tsx");
  has(edge,"auth.signInWithPassword");
  has(edge,'from("login_attempts")');
  has(edge,'.eq("succeeded",false)');
