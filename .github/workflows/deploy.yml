@@ -7,6 +7,7 @@ name: Build Next.js and deploy Vercel staging
 # Teacher Live Race opens with a database-backed event selector.
 # Smoke tests cover role gating and event selection.
 # Visual regression checks cover the new arena sky, crowd, finish gate and rider labels.
+# Final preview build also checks reduced-motion support in the 3D scene.
 
 on:
   push:
