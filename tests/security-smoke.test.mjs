@@ -144,31 +144,34 @@ test("teacher Live Race provides an event picker when opened from the sidebar",a
 });
 
 
-test("landing page follows the approved hero copy, three feature cards and working entry routes",async()=>{
+test("landing page uses the approved full reference artwork and keeps all entry routes functional",async()=>{
  const page=await read("src/app/page.tsx");
- has(page,"SAATNYA");
- has(page,"TAKLUKKAN");
- has(page,"TANTANGAN");
- has(page,"MATEMATIKA!");
- has(page,"Jawab soal, pacu motor, aktifkan turbo, dan rebut posisi juara. Kompetisi matematika terasa seperti kejuaraan balap sungguhan.");
+ const css=await read("src/app/globals.css");
+ const artwork=await read("public/math-racing-reference.png");
+ has(page,'src="/math-racing-reference.png"');
  has(page,'href="/register"');
  has(page,'href="/roles"');
- has(page,"LEVEL SOAL");
- has(page,"RACING ARENA");
- has(page,"LEADERBOARD");
- assert.equal((page.match(/<article>/g)||[]).length,3,"homepage must show exactly three feature cards");
+ has(page,'aria-label="Daftar"');
+ has(page,'aria-label="Login"');
+ has(page,'aria-label="Daftar sekarang"');
+ has(page,'aria-label="Masuk ke arena"');
+ has(css,"aspect-ratio:1677 / 938");
+ has(css,".mr-exact-top-register");
+ has(css,".mr-exact-top-login");
+ has(css,".mr-exact-main-register");
+ has(css,".mr-exact-enter-arena");
+ assert.ok(artwork.length>1000000,"full-resolution reference image must be committed");
 });
 
-test("landing showcase has five ordered diagonal racers with the reference colors",async()=>{
+test("landing reference image preserves the original 1677x938 canvas and accessible hotspots",async()=>{
  const page=await read("src/app/page.tsx");
- const scene=await read("src/components/racing/RacingScene.tsx");
- for(const name of ["Zaenal04","Syafiq","Riafky","Rizky","Fajar"]) has(page,name);
- for(const rank of ["rank: 1","rank: 2","rank: 3","rank: 4","rank: 5"]) has(page,rank);
- for(const lane of ["lane: 4","lane: 3","lane: 2","lane: 1","lane: 0"]) has(page,lane);
- has(scene,"rank?: number");
- has(scene,"alpha: true");
+ const css=await read("src/app/globals.css");
+ has(page,"fetchPriority=\"high\"");
+ has(page,'alt="MATH RACING — Race Your Brain, Be The Champion"');
+ has(css,".mr-exact-hotspot:focus-visible");
+ has(css,"object-fit:fill");
+ has(css,"width:min(100vw,178.78465vh)");
 });
-
 
 test("3D homepage arena has sunset sky, crowd, illuminated chevrons and a full finish gantry",async()=>{
  const scene=await read("src/components/racing/RacingScene.tsx");
