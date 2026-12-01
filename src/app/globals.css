@@ -365,3 +365,18 @@
 .mr-events-info small{font:600 12px Rajdhani;color:#9db9d7}
 .mr-events-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 @media(max-width:600px){.mr-auth-card{padding:22px!important}.mr-events-info{grid-template-columns:1fr}.mr-events-panel{border-radius:17px}.mr-events-description{font-size:16px}}
+
+
+/* Consistent teacher control-room and student portal navigation. */
+.mr-teacher-shell,.mr-student-shell{background:radial-gradient(ellipse at 80% 0%,#102c52 0%,#07152c 42%,#030817 100%);color:#edf6ff}
+.mr-teacher-sidebar{position:relative;background:linear-gradient(180deg,#091a36 0%,#061126 100%);border-color:#3986c744}
+.mr-teacher-sidebar>a:first-child{display:block;padding:8px 7px 17px;border-bottom:1px solid #3986c744}
+.mr-teacher-sidebar .sidebar-link{display:flex;align-items:center;gap:11px;min-height:42px;padding:10px 12px;border:1px solid transparent;border-radius:10px;color:#b7d1ec;font:800 13px Rajdhani;letter-spacing:.25px;transition:all .18s}
+.mr-teacher-sidebar .sidebar-link:hover,.mr-teacher-sidebar .sidebar-link[aria-current=page]{border-color:#2bbce955;background:linear-gradient(90deg,#0c3557,#102347);color:#e9faff;box-shadow:inset 3px 0 #39d9f5,0 0 18px #168fff12}
+.mr-teacher-shell header{background:linear-gradient(90deg,#08172fef,#0b1d3aef);border-color:#3986c744}
+.mr-teacher-shell header p{color:#f0f7ff}
+.mr-student-header{background:linear-gradient(90deg,#07162eef,#0b2040f2)!important;border-color:#3986c755!important;box-shadow:0 8px 28px #0004}
+.mr-student-header nav a{font:800 12px Rajdhani;letter-spacing:.3px;padding:8px 9px;border-radius:8px;transition:all .18s}
+.mr-student-header nav a:hover{background:#0c3557;color:#7deaff}
+.mr-student-shell main{min-height:calc(100vh - 68px)}
+@media(max-width:767px){.mr-teacher-sidebar{border-right:0;border-bottom:1px solid #3986c744}.mr-teacher-shell>div>main{padding:14px}.mr-student-header{padding-left:14px;padding-right:14px}.mr-student-shell main{padding:14px}}
