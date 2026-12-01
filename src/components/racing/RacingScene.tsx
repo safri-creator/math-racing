@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, Environment, Html, PerspectiveCamera, useGLTF } from "@react-three/drei";
-import { Suspense, useMemo, useRef } from "react";
+import { Component, Suspense, useMemo, useRef, type ReactNode } from "react";
 import * as THREE from "three";
 import { KTX2Loader } from "three-stdlib";
 
@@ -266,6 +266,13 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
   );
 }
 
+
+class MotorcycleModelBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { hasError: boolean }> {
+  state = { hasError: false };
+  static getDerivedStateFromError() { return { hasError: true }; }
+  render() { return this.state.hasError ? this.props.fallback : this.props.children; }
+}
+
 function MotoGpShowcaseBike({ color, progress, lane }: Rider) {
   const gl = useThree((state) => state.gl);
   const { scene } = useGLTF("https://tevy.dev/models/sport-motorcycle/v1/lod0.glb", true, true, (loader) => {
@@ -518,7 +525,13 @@ export default function RacingScene({
         <Suspense fallback={null}>
           <PerspectiveCamera makeDefault position={showcase ? [0, 4.1, 12.5] : [0, 11.5, 25]} fov={showcase ? 42 : 60} />
           <Track />
-          {defaults.map((r) => showcase ? <MotoGpShowcaseBike key={r.id} {...r} /> : <Bike key={r.id} {...r} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />)}
+          {defaults.map((r) => showcase ? (
+            <MotorcycleModelBoundary key={r.id} fallback={<Bike {...r} showcase />}>
+              <Suspense fallback={<Bike {...r} showcase />}>
+                <MotoGpShowcaseBike {...r} />
+              </Suspense>
+            </MotorcycleModelBoundary>
+          ) : <Bike key={r.id} {...r} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />)}
           <CameraRig riders={defaults} showcase={showcase} />
           <ContactShadows position={[0, -0.02, 0]} opacity={0.38} blur={2.8} scale={45} />
           <Environment preset="night" />
