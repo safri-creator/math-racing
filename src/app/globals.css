@@ -234,3 +234,19 @@
  .mr-question-side{width:calc(100vw - 132px)!important}
  .mr-floating-rank{max-height:24dvh}
 }
+
+
+/* Visual refresh: same race world in the teacher broadcast and student cockpit. */
+.mr-teacher-arena{height:clamp(380px,58vh,680px);background:#050a17}
+.mr-teacher-arena .racing-canvas{height:100%;min-height:380px}
+.mr-neon-panel{background:linear-gradient(150deg,#0b1d3b,#071126 72%);border-color:#2879bd;box-shadow:0 12px 32px #0008,0 0 22px #087bff16}
+.mr-live-head{border-color:#2879bd;background:linear-gradient(100deg,#06132b,#102b53 52%,#07142b);box-shadow:0 10px 30px #0005}
+.mr-stat-strip>div{background:linear-gradient(145deg,#102b52,#07162e);border-color:#2866a5}
+.mr-broadcast-leaders{box-shadow:0 8px 24px #0009}
+.mr-game-head{border-bottom-color:#3aa9f0;background:linear-gradient(90deg,#030b19f7,#0a2450f2 50%,#030b19f7)}
+.mr-floating-rank{box-shadow:0 12px 30px #0009,0 0 26px #087bff66}
+.mr-question-side{box-shadow:0 14px 40px #000c,0 0 32px #168cff66}
+@media(max-width:760px){
+ .mr-teacher-arena{height:clamp(320px,52vh,520px)}
+ .mr-teacher-arena .racing-canvas{min-height:320px}
+}
