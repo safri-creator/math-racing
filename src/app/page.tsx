@@ -63,7 +63,7 @@ export default function LandingPage() {
             <div className="mr-ref-racer-labels" aria-label="Contoh urutan pembalap">
               {racerLabels.map((rider) => (
                 <div key={rider.rank} className={"mr-ref-racer-label " + rider.className}>
-                  <b>{rider.rank}</b><span>{rider.name</span><i><span style={{ width: rider.progress + "%" }}/></i>
+                  <b>{rider.rank}</b><span>{rider.name}</span><i><span style={{ width: rider.progress + "%" }}/></i>
                 </div>
               ))}
             </div>
