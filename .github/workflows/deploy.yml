@@ -1,5 +1,6 @@
 name: Build Next.js and deploy Vercel staging
 # Keep preview uploads compressed to reduce Vercel API request volume.
+# Role-specific sign-in routes are validated by the same production build.
 
 on:
   push:
