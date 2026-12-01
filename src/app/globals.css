@@ -1772,3 +1772,10 @@ button:disabled{cursor:not-allowed}
   animation-name: mr-complete-rider-lean !important;
   animation-duration: 2.7s !important;
 }
+
+/* Keep each extracted foreground crop registered to its enlarged source window. */
+.mr-motion-rider--red > i { background-position: -81.7cqw -20.25cqw !important; }
+.mr-motion-rider--blue > i { background-position: -73.8cqw -23.25cqw !important; }
+.mr-motion-rider--green > i { background-position: -65.6cqw -27.75cqw !important; }
+.mr-motion-rider--yellow > i { background-position: -56.4cqw -31.88cqw !important; }
+.mr-motion-rider--purple > i { background-position: -42.4cqw -37.05cqw !important; }
