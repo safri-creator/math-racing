@@ -916,3 +916,8 @@ button:disabled{cursor:not-allowed}
 @media(prefers-reduced-motion:reduce){
  .mr-ref-header-actions a,.mr-ref-ctas a{transition:none}
 }
+
+
+/* The 3D finish gantry itself carries the finish banner. */
+.mr-ref-scene .racer-finish{font-size:clamp(19px,2.25vw,36px)!important;letter-spacing:4px!important;padding:8px 22px!important;border:3px solid #ffbd38!important;border-radius:12px!important;background:linear-gradient(180deg,#0b2a61,#06122d)!important;box-shadow:0 0 9px #fff,0 0 20px #ffbd38,0 0 32px #ff7b1b!important;text-shadow:0 0 12px #288fff}
+@media(max-width:760px){.mr-ref-scene .racer-finish{font-size:clamp(15px,4vw,24px)!important;letter-spacing:2px!important;padding:5px 12px!important}}
