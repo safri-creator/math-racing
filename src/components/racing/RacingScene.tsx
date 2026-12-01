@@ -259,7 +259,9 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
         <coneGeometry args={[0.19, 1.25, 16]} />
         <meshBasicMaterial color="#20cfff" transparent opacity={0.72} />
       </mesh>
-      {!showcase && <Html position={[0, 2.2, 0]} center distanceFactor={14}>
+      {showcase ? <Html position={[0, 2.45, -0.18]} center distanceFactor={18}>
+        <div className="mr-ref-racer-label"><b>{rank || "—"}</b><span>{name}</span><i><span style={{width: Math.max(0, Math.min(100, progress)) + "%"}} /></i></div>
+      </Html> : <Html position={[0, 2.2, 0]} center distanceFactor={14}>
         <div className="racer-tag"><b>#{rank || "—"}</b> {isPlayer ? "ANDA · " : ""}{name}<small>{Math.round(progress)}% PROGRES</small></div>
       </Html>}
       {fallen && <Html position={[0, 2.8, 0]} center distanceFactor={14}><div className="racer-fallen">MOTOR JATUH</div></Html>}
@@ -322,7 +324,7 @@ class MotorcycleModelBoundary extends Component<{ fallback: ReactNode; children:
   render() { return this.state.hasError ? this.props.fallback : this.props.children; }
 }
 
-function MotoGpShowcaseBike({ color, progress, lane }: Rider) {
+function MotoGpShowcaseBike({ color, progress, lane, name, rank = 0 }: Rider) {
   const gl = useThree((state) => state.gl);
   const { scene } = useGLTF("https://tevy.dev/models/sport-motorcycle/v1/lod0.glb", true, true, (loader) => {
     loader.setKTX2Loader(new KTX2Loader().setTranscoderPath("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/basis/").detectSupport(gl));
@@ -343,6 +345,9 @@ function MotoGpShowcaseBike({ color, progress, lane }: Rider) {
   const z = -Math.min(100, Math.max(0, progress)) * PROGRESS_TO_TRACK_UNIT;
   return <group position={[x, 0.05, z]} rotation={[0, Math.PI, 0]} scale={1.62}>
     <primitive object={model} />
+    <Html position={[0, 2.55, -0.12]} center distanceFactor={20}>
+      <div className="mr-ref-racer-label"><b>{rank || "—"}</b><span>{name}</span><i><span style={{width: Math.max(0, Math.min(100, progress)) + "%"}} /></i></div>
+    </Html>
     <group position={[0, 0.82, 0.08]}>
       <mesh position={[0, 0.22, -0.22]} rotation={[-0.92, 0, 0]} castShadow><capsuleGeometry args={[0.19, 0.38, 7, 16]} /><meshStandardMaterial color={color} roughness={0.68}/></mesh>
       <mesh position={[0, 0.48, -0.34]}><sphereGeometry args={[0.19, 24, 18]}/><meshStandardMaterial color="#121b2a" metalness={0.55} roughness={0.2}/></mesh>
