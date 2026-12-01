@@ -353,8 +353,8 @@ function MotoGpShowcaseBike({ color, progress, lane, name, rank = 0 }: Rider) {
   const x = (lane - 2) * 2.6;
   // The landing-page showcase deliberately spreads the five demo riders from
   // the foreground toward the finish so the labels and motorcycles are legible.
-  const z = -15 - (Math.min(100, Math.max(0, progress)) - 40) * 1.9;
-  return <group position={[x, 0.05, z]} rotation={[0, Math.PI, 0]} scale={2.2}>
+  const z = -10 - (Math.min(100, Math.max(0, progress)) - 40) * 1.2;
+  return <group position={[x, 0.05, z]} rotation={[0, Math.PI, 0]} scale={1.82}>
     <primitive object={model} />
     <Html position={[0, 2.55, -0.12]} center>
       <div className={"mr-ref-racer-label " + (rank === 1 ? "leader" : "")}><b>{rank || "—"}</b><span>{name}</span><i><span style={{width: Math.max(0, Math.min(100, progress)) + "%"}} /></i></div>
@@ -378,7 +378,7 @@ function MotoGpShowcaseBike({ color, progress, lane, name, rank = 0 }: Rider) {
 
 function ArenaSky() {
   const geometry = useMemo(() => {
-    const sky = new THREE.SphereGeometry(150, 128, 64);
+    const sky = new THREE.SphereGeometry(150, 48, 32);
     const position = sky.attributes.position;
     const colors: number[] = [];
     const stops = [
@@ -396,19 +396,6 @@ function ArenaSky() {
       for (let j = 0; j < stops.length - 1; j++) if (t >= stops[j].at && t <= stops[j + 1].at) { lower = stops[j]; upper = stops[j + 1]; break; }
       const mix = THREE.MathUtils.clamp((t - lower.at) / Math.max(0.001, upper.at - lower.at), 0, 1);
       const color = lower.color.clone().lerp(upper.color, mix);
-      // Layered procedural cloud bands give the stadium the purple-magenta
-      // championship sunset from the reference without loading an HDR image.
-      const azimuth = Math.atan2(position.getZ(i), position.getX(i));
-      const cloudNoise =
-        Math.sin(azimuth * 11.5 + t * 26) * Math.cos(azimuth * 3.2 - t * 13) * 0.58 +
-        Math.sin(azimuth * 24 + t * 51) * 0.24 +
-        Math.cos(azimuth * 5.4 + t * 68) * 0.18;
-      const cloudBand = Math.exp(-Math.pow((t - 0.67) / 0.19, 2));
-      const cloud = THREE.MathUtils.smoothstep(cloudNoise, 0.08, 0.72) * cloudBand;
-      const cloudColor = new THREE.Color(t > 0.66 ? "#5141bd" : "#f044a1");
-      color.lerp(cloudColor, cloud * 0.72);
-      const duskGlow = Math.exp(-Math.pow((t - 0.59) / 0.075, 2));
-      color.lerp(new THREE.Color("#ff8d64"), duskGlow * 0.12);
       colors.push(color.r, color.g, color.b);
     }
     sky.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
@@ -669,7 +656,7 @@ function CameraRig({ riders, showcase = false }: { riders: Rider[]; showcase?: b
   useFrame((state, delta) => {
     if (showcase) {
       const cameraTarget = new THREE.Vector3(0, 7.0, 21);
-      const lookTarget = new THREE.Vector3(0, 1.0, -34);
+      const lookTarget = new THREE.Vector3(0, 1.05, -40);
       if (prefersReducedMotion) state.camera.position.copy(cameraTarget);
       else state.camera.position.lerp(cameraTarget, 1 - Math.exp(-delta * 2.2));
       state.camera.lookAt(lookTarget);
@@ -705,7 +692,7 @@ export default function RacingScene({
   return (
     <div className={`racing-canvas ${className}`}>
       <RacingCanvasBoundary>
-        <Canvas shadows dpr={showcase ? [1, 1.25] : [1, 1.6]} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }} camera={{ position: showcase ? [0, 7.0, 21] : [0, 11.5, 25], fov: showcase ? 30 : 60 }}>
+        <Canvas shadows dpr={showcase ? [1, 1.25] : [1, 1.6]} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }} camera={{ position: showcase ? [0, 7.0, 21] : [0, 11.5, 25], fov: showcase ? 48 : 60 }}>
           <fog attach="fog" args={["#060b18", 35, 125]} />
           <ambientLight intensity={0.85} />
           <hemisphereLight args={["#a9d7ff", "#11152b", 1.1]} />
@@ -714,7 +701,7 @@ export default function RacingScene({
           <pointLight position={[10, 8, -35]} color="#a22dff" intensity={60} distance={60} />
           {/* Keep the core arena synchronous: optional HDR environment/model downloads
               must never suspend the entire track and leave a blank canvas. */}
-          <PerspectiveCamera makeDefault position={showcase ? [0, 7.0, 21] : [0, 11.5, 25]} fov={showcase ? 30 : 60} />
+          <PerspectiveCamera makeDefault position={showcase ? [0, 7.0, 21] : [0, 11.5, 25]} fov={showcase ? 48 : 60} />
           <Track />
           {defaults.map((r) => showcase ? (
             <MotorcycleModelBoundary key={r.id} fallback={<Bike {...r} showcase />}>
