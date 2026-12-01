@@ -10,13 +10,7 @@ const showcaseRiders = [
   { id: "showcase-5", name: "Fajar", progress: 40, color: "#bd35ff", lane: 0, rank: 5 },
 ];
 
-const racerLabels = [
-  { rank: 1, name: "Zaenal04", progress: 72, className: "r1" },
-  { rank: 2, name: "Syafiq", progress: 64, className: "r2" },
-  { rank: 3, name: "Riafky", progress: 56, className: "r3" },
-  { rank: 4, name: "Rizky", progress: 48, className: "r4" },
-  { rank: 5, name: "Fajar", progress: 40, className: "r5" },
-];
+
 
 export default function LandingPage() {
   return (
@@ -58,13 +52,6 @@ export default function LandingPage() {
           <div className="mr-ref-arena" aria-label="Pratinjau arena balap MATH RACING">
             <div className="mr-ref-scene">
               <RacingScene riders={showcaseRiders} className="mr-ref-canvas" showcase/>
-            </div>
-            <div className="mr-ref-racer-labels" aria-label="Contoh urutan pembalap">
-              {racerLabels.map((rider) => (
-                <div key={rider.rank} className={"mr-ref-racer-label " + rider.className}>
-                  <b>{rider.rank}</b><span>{rider.name}</span><i><span style={{ width: rider.progress + "%" }}/></i>
-                </div>
-              ))}
             </div>
             <div className="mr-ref-arena-glow" aria-hidden="true"/>
           </div>
