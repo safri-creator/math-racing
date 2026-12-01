@@ -1516,3 +1516,68 @@ button:disabled{cursor:not-allowed}
     transform: translateY(calc((100svh - 55.9332vw) / 2)) !important;
   }
 }
+
+/* === RESPONSIVE FINAL COMPOSITION ===
+   The reference is always shown at its full native ratio and fills the
+   viewport width. A softened copy of the same art fills any surplus area,
+   so no black/empty gutters appear and no part of the approved design is cut. */
+.mr-exact-home {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100svh !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  background: #02091c !important;
+}
+.mr-exact-home::before {
+  position: absolute !important;
+  inset: -34px !important;
+  background-image: url("/math-racing-reference.png") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  filter: blur(28px) brightness(.48) saturate(1.18) !important;
+  transform: scale(1.06) !important;
+  pointer-events: none !important;
+}
+.mr-exact-artwork {
+  position: relative !important;
+  z-index: 1 !important;
+  width: 100vw !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: 1677 / 938 !important;
+  overflow: hidden !important;
+  transform: none !important;
+}
+.mr-exact-reference {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: fill !important;
+}
+.mr-motion-rider > i {
+  background-size: 100vw 55.9332vw !important;
+  animation: mr-rider-race-weave 2.35s ease-in-out infinite !important;
+  will-change: transform;
+}
+.mr-motion-rider--red > i { background-position: -81.7vw -20.25vw !important; animation-delay: -.10s !important; }
+.mr-motion-rider--blue > i { background-position: -74.2vw -23.25vw !important; animation-delay: -.56s !important; }
+.mr-motion-rider--green > i { background-position: -66.2vw -27.75vw !important; animation-delay: -1.02s !important; }
+.mr-motion-rider--yellow > i { background-position: -57.5vw -31.88vw !important; animation-delay: -1.48s !important; }
+.mr-motion-rider--purple > i { background-position: -43.5vw -37.87vw !important; animation-delay: -1.94s !important; }
+@keyframes mr-rider-race-weave {
+  0%, 100% { transform: translate3d(-6%, 0, 0) rotate(-7deg) scale(1.015); }
+  50% { transform: translate3d(6%, -1%, 0) rotate(7deg) scale(1.025); }
+}
+.mr-motion-wheel { display: none !important; }
+@media (max-width: 600px) {
+  .mr-exact-home::before { filter: blur(22px) brightness(.42) saturate(1.12) !important; }
+  .mr-motion-rider > i { animation-duration: 2.7s !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mr-motion-rider > i { animation: none !important; transform: none !important; }
+  .mr-motion-streak { animation: none !important; opacity: .25 !important; }
+}
