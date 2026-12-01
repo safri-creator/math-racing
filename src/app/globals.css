@@ -1102,3 +1102,15 @@ button:disabled{cursor:not-allowed}
   }
   .mr-ref-header-actions svg{width:clamp(16px,min(1.25vw,21px),21px)!important;height:clamp(16px,min(1.25vw,21px),21px)!important}
 }
+
+
+/* Final desktop alignment against the reference's independent header/copy gutters. */
+@media(min-width:761px){
+  .mr-ref-copy{padding-left:3.3vw!important}
+  .mr-ref-copy h1{transform:scaleX(1.08);transform-origin:left center}
+  .mr-ref-ctas a{
+    padding-left:clamp(12px,min(1.8vw,2.65vh),30px)!important;
+    padding-right:clamp(12px,min(1.8vw,2.65vh),30px)!important;
+    font-size:clamp(13px,min(1.6vw,2.7vh),24px)!important;
+  }
+}
