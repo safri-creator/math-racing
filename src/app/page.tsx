@@ -3,11 +3,11 @@ import { Flag, Layers3, Trophy, UserRoundPlus, LogIn, ArrowRight } from "lucide-
 import RacingScene from "@/components/racing/RacingScene";
 
 const showcaseRiders = [
-  { id: "showcase-1", name: "Zaenal04", progress: 82, color: "#ff263f", lane: 4, rank: 1 },
-  { id: "showcase-2", name: "Syafiq", progress: 67, color: "#126dff", lane: 3, rank: 2 },
-  { id: "showcase-3", name: "Riafky", progress: 52, color: "#18d45c", lane: 2, rank: 3 },
-  { id: "showcase-4", name: "Rizky", progress: 37, color: "#ffc21d", lane: 1, rank: 4 },
-  { id: "showcase-5", name: "Fajar", progress: 22, color: "#bd35ff", lane: 0, rank: 5 },
+  { id: "showcase-1", name: "Zaenal04", progress: 72, color: "#ff263f", lane: 4, rank: 1 },
+  { id: "showcase-2", name: "Syafiq", progress: 64, color: "#126dff", lane: 3, rank: 2 },
+  { id: "showcase-3", name: "Riafky", progress: 56, color: "#18d45c", lane: 2, rank: 3 },
+  { id: "showcase-4", name: "Rizky", progress: 48, color: "#ffc21d", lane: 1, rank: 4 },
+  { id: "showcase-5", name: "Fajar", progress: 40, color: "#bd35ff", lane: 0, rank: 5 },
 ];
 
 const racerLabels = [
