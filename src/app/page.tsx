@@ -37,7 +37,7 @@ export default function LandingPage() {
             <p className="mr-landing-description">Platform Kompetisi Matematika Interaktif Berbasis Game Balap Motor 3D. Jawab tantangan, pacu motor, aktifkan turbo, dan rebut podium juara!</p>
             <div className="mr-landing-ctas">
               <Link href="/roles" className="mr-landing-register"><Gamepad2 size={15}/> MULAI SEKARANG <ArrowRight size={16}/></Link>
-              <Link href="/events" className="mr-landing-enter"><Radio size={16}/> LIHAT DEMO</Link>
+              <Link href="/events" className="mr-landing-enter"><Radio size={16}/> LIHAT EVENT</Link>
             </div>
             <div id="fitur" className="mr-landing-features">
               {features.map(({icon:Icon,value,title,detail})=><article key={title}>
