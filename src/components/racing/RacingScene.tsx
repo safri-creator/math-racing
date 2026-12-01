@@ -569,7 +569,6 @@ function Track() {
       {Array.from({length:16},(_,i)=>[-1,1].map(side=><group key={"arrow-"+i+"-"+side} position={[side*7.95,1.28,27-i*7.1]}>
         <mesh position={[-0.16,0,0]} rotation={[0,0,-Math.PI/4]}><boxGeometry args={[0.16,0.78,0.12]}/><meshStandardMaterial color="#16dfff" emissive="#00bfff" emissiveIntensity={3.1}/></mesh>
         <mesh position={[0.16,0,0]} rotation={[0,0,Math.PI/4]}><boxGeometry args={[0.16,0.78,0.12]}/><meshStandardMaterial color="#16dfff" emissive="#00bfff" emissiveIntensity={3.1}/></mesh>
-        <pointLight position={[0,0,0.5]} color="#00aaff" intensity={0.7} distance={3}/>
       </group>))}
       <StadiumCrowd />
       {/* Grandstands with illuminated seating and crowd silhouettes */}
