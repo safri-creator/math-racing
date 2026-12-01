@@ -921,3 +921,40 @@ button:disabled{cursor:not-allowed}
 /* The 3D finish gantry itself carries the finish banner. */
  .mr-ref-scene .mr-ref-finish-banner{font-size:clamp(19px,2.25vw,36px)!important;letter-spacing:4px!important;padding:8px 22px!important;border:3px solid #ffbd38!important;border-radius:12px!important;background:linear-gradient(180deg,#0b2a61,#06122d)!important;box-shadow:0 0 9px #fff,0 0 20px #ffbd38,0 0 32px #ff7b1b!important;text-shadow:0 0 12px #288fff}
 @media(max-width:760px){.mr-ref-scene .mr-ref-finish-banner{font-size:clamp(15px,4vw,24px)!important;letter-spacing:2px!important;padding:5px 12px!important}}
+
+
+/* Labels are projected by the 3D camera and stay anchored to their own bikes. */
+.mr-ref-scene .mr-ref-racer-label{
+  position:relative!important;left:auto!important;top:auto!important;
+  display:grid;grid-template-columns:42px minmax(72px,auto);grid-template-rows:30px 7px;
+  min-width:136px;padding:5px 11px 6px 5px;column-gap:8px;
+  border:2px solid #078dff;border-radius:999px;
+  background:linear-gradient(105deg,#07152ff5,#092d60f5);
+  box-shadow:0 0 10px #009dff,0 0 22px #087dff99,inset 0 0 9px #168dff33;
+  color:#fff;pointer-events:none;white-space:nowrap;
+}
+.mr-ref-scene .mr-ref-racer-label>b{
+  grid-column:1;grid-row:1/3;display:grid;place-items:center;
+  width:39px;height:39px;border-radius:50%;
+  background:linear-gradient(145deg,#ffe72c,#ffad00);color:#151827;
+  font:1000 21px Orbitron,Arial,sans-serif;box-shadow:0 0 12px #ffc400;
+}
+.mr-ref-scene .mr-ref-racer-label>span{
+  grid-column:2;grid-row:1;color:#fff;
+  font:900 18px Rajdhani,Arial,sans-serif;line-height:1;white-space:nowrap;
+}
+.mr-ref-scene .mr-ref-racer-label>i{
+  grid-column:2;grid-row:2;display:block;width:100%;height:7px;
+  overflow:hidden;border-radius:99px;background:#244a77;
+}
+.mr-ref-scene .mr-ref-racer-label>i span{
+  display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#00f52f,#6cff19);
+  box-shadow:0 0 9px #16ff46;
+}
+@media(max-width:760px){
+  .mr-ref-scene .mr-ref-racer-label{grid-template-columns:26px minmax(42px,auto);grid-template-rows:19px 4px;min-width:84px;padding:3px 6px 3px 3px;column-gap:4px;border-width:1px}
+  .mr-ref-scene .mr-ref-racer-label>b{width:24px;height:24px;font-size:12px}
+  .mr-ref-scene .mr-ref-racer-label>span{font-size:10px}
+  .mr-ref-scene .mr-ref-racer-label>i{height:4px}
+}
