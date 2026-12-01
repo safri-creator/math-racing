@@ -230,3 +230,21 @@ test("3D arena track renders immediately without waiting for remote HDR or motor
  assert.ok(!core.startsWith("<Suspense fallback={null}>"),"the entire scene must not be wrapped in a remote-asset suspense boundary");
  has(core,"<Suspense fallback={<Bike {...r} showcase />}>");
 });
+
+
+test("showcase 3D composition uses sunset cloud bands, closer motorcycles and separated rider depths",async()=>{
+ const scene=await read("src/components/racing/RacingScene.tsx");
+ has(scene,"new THREE.SphereGeometry(150, 128, 64)");
+ has(scene,"const cloudBand = Math.exp(-Math.pow((t - 0.67) / 0.19, 2))");
+ has(scene,"const z = -15 - (Math.min(100, Math.max(0, progress)) - 40) * 1.9;");
+ has(scene,"scale={2.2}");
+ has(scene,"fov: showcase ? 30 : 60");
+ has(scene,"fov={showcase ? 30 : 60}");
+});
+
+test("desktop hero copy gutter and CTA width follow the reference image margins",async()=>{
+ const css=await read("src/app/globals.css");
+ has(css,".mr-ref-copy{padding-left:3.3vw!important}");
+ has(css,"transform:scaleX(1.08);transform-origin:left center");
+ has(css,"font-size:clamp(13px,min(1.6vw,2.7vh),24px)!important");
+});
