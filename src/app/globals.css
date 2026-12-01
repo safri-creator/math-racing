@@ -1152,3 +1152,54 @@ button:disabled{cursor:not-allowed}
   .mr-exact-artwork{width:100vw;max-height:none}
   .mr-exact-home{overflow:auto;align-items:start}
 }
+
+
+/* Responsive reference-artwork presentation: preserve every pixel of the approved composition. */
+.mr-exact-home{
+  isolation:isolate;
+  background:#02091c;
+}
+.mr-exact-home::before{
+  content:"";
+  position:fixed;
+  inset:-28px;
+  z-index:-1;
+  pointer-events:none;
+  background-image:url("/math-racing-reference.png");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  filter:blur(24px) brightness(.42) saturate(1.12);
+  transform:scale(1.04);
+}
+.mr-exact-artwork{
+  width:min(100vw,178.78465vh);
+  max-height:100svh;
+}
+.mr-exact-reference{
+  object-fit:contain;
+}
+@media(max-aspect-ratio:1677/938){
+  .mr-exact-home{
+    min-height:100svh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    align-items:start;
+  }
+  .mr-exact-artwork{
+    width:100vw;
+    max-height:none;
+    margin-inline:auto;
+  }
+  .mr-exact-reference{
+    width:100%;
+    height:auto;
+    object-fit:contain;
+  }
+}
+@media(max-width:600px){
+  .mr-exact-home::before{
+    background-position:center top;
+    filter:blur(30px) brightness(.34) saturate(1.18);
+  }
+}
