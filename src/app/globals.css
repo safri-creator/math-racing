@@ -425,7 +425,7 @@
 .mr-landing-finish{position:absolute;z-index:3;top:13%;left:50%;transform:translateX(-50%);padding:8px 23px;border:4px solid #ffcb38;border-radius:14px;background:linear-gradient(90deg,#061128,#142b56);box-shadow:0 0 25px #ffb52b,0 0 70px #ff9c2d77;color:#fff;font:italic 1000 clamp(18px,2vw,29px) Orbitron;white-space:nowrap}
 .mr-landing-finish:before,.mr-landing-finish:after{content:"";position:absolute;top:100%;width:7px;height:105px;background:linear-gradient(90deg,#e7a52d,#253b68);box-shadow:0 0 14px #ffc34b}
 .mr-landing-finish:before{left:9px}.mr-landing-finish:after{right:9px}
-.mr-landing-scene{position:absolute;z-index:2;inset:23% 0 0;overflow:hidden;opacity:.98;mix-blend-mode:screen}
+.mr-landing-scene{position:absolute;z-index:2;inset:23% 0 0;overflow:hidden;opacity:1;filter:saturate(1.12) contrast(1.08)}
 .mr-landing-scene>.racing-canvas,.mr-landing-scene>div{width:100%;height:100%;min-height:0!important}
 .mr-landing-race-label{position:absolute;z-index:7;display:flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid #6de4ff;border-radius:8px;background:#071a35ed;box-shadow:0 0 15px #008cff66;color:#fff;font:800 9px Rajdhani}
 .mr-landing-race-label b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#ffca22;color:#13172a;font:1000 10px Orbitron}
