@@ -267,6 +267,7 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
 function Track() {
   const dashes = useMemo(() => Array.from({ length: 72 }, (_, i) => i), []);
   const lights = useMemo(() => Array.from({ length: 34 }, (_, i) => i), []);
+  const grandstandRows = useMemo(() => Array.from({ length: 18 }, (_, i) => i), []);
   return (
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.16, -24]} receiveShadow>
@@ -332,6 +333,66 @@ function Track() {
         );
       })}
       <mesh position={[0, 11, -34]}><boxGeometry args={[34, 0.25, 0.25]} /><meshStandardMaterial color="#4d63a5" emissive="#264eff" emissiveIntensity={1.4} /></mesh>
+
+      {/* Grandstands with illuminated seating and crowd silhouettes */}
+      {grandstandRows.map((i) => [-1, 1].map((side) => (
+        <group key={`stand-${i}-${side}`} position={[side * 11.4, 0, 7 - i * 4.7]}>
+          <mesh position={[0, 1.55, 0]} rotation={[0, 0, side * -0.08]}>
+            <boxGeometry args={[4.4, 3.1, 4.3]} />
+            <meshStandardMaterial color="#101a31" metalness={0.22} roughness={0.82} />
+          </mesh>
+          {[0, 1, 2, 3].map((row) => (
+            <mesh key={row} position={[0, 3.05 + row * 0.25, -1.35 + row * 0.55]}>
+              <boxGeometry args={[4.15, 0.12, 0.32]} />
+              <meshStandardMaterial color={row % 2 ? "#182c50" : "#243a62"} emissive={row % 2 ? "#123c70" : "#532c88"} emissiveIntensity={0.22} />
+            </mesh>
+          ))}
+          <mesh position={[0, 3.9, 1.95]}>
+            <boxGeometry args={[4.5, 0.16, 0.18]} />
+            <meshStandardMaterial color={i % 2 ? "#28dfff" : "#b35cff"} emissive={i % 2 ? "#079fff" : "#8a32ff"} emissiveIntensity={2.2} />
+          </mesh>
+        </group>
+      )))}
+      {/* Distant low-poly hills keep the circuit from appearing as a floating strip */}
+      {[-1, 1].map((side) => (
+        <group key={`hills-${side}`}>
+          {[0, 1, 2, 3, 4].map((i) => (
+            <mesh key={i} position={[side * (24 + (i % 2) * 7), 1.8 + (i % 3), -18 - i * 19]} scale={[1.8 + (i % 2) * 0.5, 1.5 + (i % 3) * 0.45, 2.8]}>
+              <coneGeometry args={[3.8, 8, 5]} />
+              <meshStandardMaterial color={i % 2 ? "#101c39" : "#17264a"} roughness={1} />
+            </mesh>
+          ))}
+        </group>
+      ))}
+      {/* Floodlight pylons and overhead race lighting */}
+      {[-1, 1].map((side) => Array.from({ length: 7 }, (_, i) => (
+        <group key={`flood-${side}-${i}`} position={[side * 13.9, 0, 2 - i * 12]}>
+          <mesh position={[0, 4.1, 0]}>
+            <boxGeometry args={[0.22, 8.2, 0.22]} />
+            <meshStandardMaterial color="#536783" metalness={0.8} />
+          </mesh>
+          <mesh position={[-side * 0.7, 8.1, 0]}>
+            <boxGeometry args={[2.1, 0.22, 0.55]} />
+            <meshStandardMaterial color="#1b2b4b" emissive="#1c4c87" emissiveIntensity={0.7} />
+          </mesh>
+          {Array.from({ length: 4 }, (_, lamp) => (
+            <mesh key={lamp} position={[-side * 0.25 - lamp * 0.28, 7.92, 0.04]}>
+              <boxGeometry args={[0.18, 0.08, 0.32]} />
+              <meshBasicMaterial color="#c8f3ff" />
+            </mesh>
+          ))}
+          <pointLight position={[-side * 0.7, 7.7, 0]} color={i % 2 ? "#45cfff" : "#a65cff"} intensity={5} distance={16} />
+        </group>
+      )))}
+      {/* Large illuminated circuit identity boards */}
+      {[-1, 1].map((side) => (
+        <group key={`billboard-${side}`} position={[side * 9.1, 3.1, -35]} rotation={[0, side * -0.18, 0]}>
+          <mesh><boxGeometry args={[0.22, 3.2, 7.8]} /><meshStandardMaterial color="#08142c" emissive="#123f7b" emissiveIntensity={0.55} /></mesh>
+          <Html position={[side * -0.14, 0, 0]} center rotation={[0, side * -Math.PI / 2, 0]} transform>
+            <div className="racer-finish" style={{fontSize: "12px", letterSpacing: "2px"}}>MATH RACING</div>
+          </Html>
+        </group>
+      ))}
     </group>
   );
 }
