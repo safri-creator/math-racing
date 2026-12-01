@@ -1508,3 +1508,11 @@ button:disabled{cursor:not-allowed}
 @media (prefers-reduced-motion: reduce) {
   .mr-motion-rider > i { animation: none !important; transform: none !important; }
 }
+
+/* Chromium-safe fixed ratio sizing (avoid CSS calc multiplication). */
+@media (min-aspect-ratio: 1677/938) {
+  .mr-exact-artwork {
+    height: 55.9332vw !important;
+    transform: translateY(calc((100svh - 55.9332vw) / 2)) !important;
+  }
+}
