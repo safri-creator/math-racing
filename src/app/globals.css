@@ -1026,3 +1026,79 @@ button:disabled{cursor:not-allowed}
   .mr-ref-features{margin-top:12px!important}
   .mr-ref-features article{min-height:70px!important;grid-template-rows:27px 18px!important}
 }
+
+
+/* Reference-proportional desktop layout.
+   The supplied 1677x938 composition is the design canvas; viewport dimensions
+   scale typography, spacing and controls together so laptop browser chrome
+   does not trigger an unrelated, overly compressed layout. */
+@media(min-width:761px){
+  .mr-ref-hero{grid-template-columns:minmax(0,42%) minmax(0,58%)!important}
+  .mr-ref-copy{
+    padding-top:clamp(96px,min(15.1vh,8.45vw),142px)!important;
+    padding-bottom:clamp(10px,min(1.5vh,1vw),14px)!important;
+    padding-left:4.2%!important;
+  }
+  .mr-ref-copy h1{
+    font-size:clamp(42px,min(4.55vw,8.1vh),78px)!important;
+    line-height:.91!important;
+    letter-spacing:clamp(-3.2px,-.19vw,-2px)!important;
+  }
+  .mr-ref-description{
+    width:min(37vw,620px)!important;
+    max-width:min(37vw,620px)!important;
+    margin-top:clamp(16px,min(2.55vh,1.45vw),24px)!important;
+    font-size:clamp(16px,min(1.68vw,2.95vh),28px)!important;
+    line-height:1.3!important;
+  }
+  .mr-ref-ctas{
+    gap:clamp(7px,min(.72vw,12px),12px)!important;
+    margin-top:clamp(12px,min(3.6vh,2.1vw),34px)!important;
+  }
+  .mr-ref-ctas a{
+    min-height:clamp(48px,min(7.9vh,4.4vw),74px)!important;
+    padding-left:clamp(10px,min(1.65vw,28px),28px)!important;
+    padding-right:clamp(10px,min(1.65vw,28px),28px)!important;
+    gap:clamp(5px,min(.6vw,10px),10px)!important;
+    font-size:clamp(12px,min(1.45vw,2.45vh),23px)!important;
+  }
+  .mr-ref-ctas svg{width:clamp(16px,min(1.4vw,23px),23px)!important;height:clamp(16px,min(1.4vw,23px),23px)!important}
+  .mr-ref-features{
+    width:min(100%,38.8vw)!important;
+    max-width:650px!important;
+    gap:clamp(6px,min(.66vw,11px),11px)!important;
+    margin-top:clamp(12px,min(4.5vh,2.5vw),42px)!important;
+  }
+  .mr-ref-features article{
+    min-height:clamp(70px,min(12.4vh,6.9vw),116px)!important;
+    grid-template-columns:clamp(27px,min(2.7vw,45px),45px) minmax(0,1fr)!important;
+    grid-template-rows:clamp(27px,min(2.87vw,5.1vh),48px) clamp(18px,min(1.67vw,3vh),28px)!important;
+    padding:clamp(5px,min(.6vw,10px),10px) clamp(3px,min(.42vw,7px),7px)!important;
+    border-width:clamp(2px,min(.18vw,3px),3px)!important;
+    border-radius:clamp(12px,min(1.32vw,22px),22px)!important;
+  }
+  .mr-ref-features article svg{width:clamp(21px,min(2.03vw,34px),34px)!important;height:clamp(21px,min(2.03vw,34px),34px)!important}
+  .mr-ref-features article strong{font-size:clamp(23px,min(2.8vw,4.9vh),48px)!important}
+  .mr-ref-features article b{font-size:clamp(10px,min(1.2vw,1.92vh),18px)!important}
+  .mr-ref-header{top:clamp(14px,min(2.35vh,1.32vw),22px)!important}
+  .mr-ref-brandline{
+    font-size:clamp(26px,min(2.87vw,5.1vh),48px)!important;
+    padding:clamp(6px,min(.48vw,8px),8px) clamp(10px,min(.9vw,15px),15px)!important;
+  }
+  .mr-ref-brandline .mr-ref-checker{
+    width:clamp(25px,min(2.15vw,36px),36px)!important;
+    height:clamp(19px,min(1.62vw,27px),27px)!important;
+  }
+  .mr-ref-brand small{
+    font-size:clamp(10px,min(1.14vw,2.03vh),19px)!important;
+    padding-left:clamp(24px,min(2.63vw,44px),44px)!important;
+  }
+  .mr-ref-header-actions{gap:clamp(6px,min(.72vw,12px),12px)!important}
+  .mr-ref-header-actions a{
+    height:clamp(44px,min(6.6vh,3.7vw),62px)!important;
+    min-width:clamp(112px,min(9.2vw,154px),154px)!important;
+    padding:0 clamp(12px,min(1.38vw,23px),23px)!important;
+    font-size:clamp(14px,min(1.55vw,2.66vh),25px)!important;
+  }
+  .mr-ref-header-actions svg{width:clamp(16px,min(1.25vw,21px),21px)!important;height:clamp(16px,min(1.25vw,21px),21px)!important}
+}
