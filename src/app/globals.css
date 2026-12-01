@@ -1114,3 +1114,41 @@ button:disabled{cursor:not-allowed}
     font-size:clamp(13px,min(1.6vw,2.7vh),24px)!important;
   }
 }
+
+
+/* Exact reference-artwork landing page. All visible artwork is a single,
+   proportion-preserving image; transparent links preserve real navigation. */
+.mr-exact-home{
+  position:fixed;inset:0;z-index:1000;
+  display:grid;place-items:center;overflow:hidden;
+  background:#02091c;
+}
+.mr-exact-artwork{
+  position:relative;
+  width:min(100vw,178.78465vh);
+  aspect-ratio:1677 / 938;
+  max-height:100svh;
+  flex:none;
+  overflow:hidden;
+}
+.mr-exact-reference{
+  display:block;width:100%;height:100%;object-fit:fill;
+  user-select:none;-webkit-user-drag:none;
+}
+.mr-exact-hotspot{
+  position:absolute;display:block;z-index:2;
+  border:0;border-radius:999px;background:transparent;
+  outline-offset:3px;
+}
+.mr-exact-hotspot:focus-visible{
+  outline:3px solid #fff;
+  box-shadow:0 0 0 6px #00cfff,0 0 22px #00cfff;
+}
+.mr-exact-top-register{left:75.37%;top:2.35%;width:10.74%;height:6.9%}
+.mr-exact-top-login{left:86.70%;top:2.35%;width:10.70%;height:6.9%}
+.mr-exact-main-register{left:3.20%;top:63.0%;width:19.75%;height:8.9%}
+.mr-exact-enter-arena{left:23.25%;top:63.0%;width:18.55%;height:8.9%}
+@media(max-aspect-ratio:1677/938){
+  .mr-exact-artwork{width:100vw;max-height:none}
+  .mr-exact-home{overflow:auto;align-items:start}
+}
