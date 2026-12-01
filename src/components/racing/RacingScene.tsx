@@ -529,8 +529,8 @@ function Track() {
 function CameraRig({ riders, showcase = false }: { riders: Rider[]; showcase?: boolean }) {
   useFrame((state, delta) => {
     if (showcase) {
-      const cameraTarget = new THREE.Vector3(0, 4.1, 12.5);
-      const lookTarget = new THREE.Vector3(0, 1.0, -29);
+      const cameraTarget = new THREE.Vector3(0, 5.6, 18);
+      const lookTarget = new THREE.Vector3(0, 1.0, -40);
       state.camera.position.lerp(cameraTarget, 1 - Math.exp(-delta * 2.2));
       state.camera.lookAt(lookTarget);
       return;
@@ -564,7 +564,7 @@ export default function RacingScene({
   return (
     <div className={`racing-canvas ${className}`}>
       <RacingCanvasBoundary>
-        <Canvas shadows dpr={[1, 1.6]} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }} camera={{ position: showcase ? [0, 4.9, 15.5] : [0, 11.5, 25], fov: showcase ? 46 : 60 }}>
+        <Canvas shadows dpr={showcase ? [1, 1.25] : [1, 1.6]} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }} camera={{ position: showcase ? [0, 5.6, 18] : [0, 11.5, 25], fov: showcase ? 48 : 60 }}>
           <fog attach="fog" args={["#060b18", 35, 125]} />
           <ambientLight intensity={0.85} />
           <hemisphereLight args={["#a9d7ff", "#11152b", 1.1]} />
@@ -572,7 +572,7 @@ export default function RacingScene({
           <pointLight position={[-10, 8, -25]} color="#248bff" intensity={65} distance={60} />
           <pointLight position={[10, 8, -35]} color="#a22dff" intensity={60} distance={60} />
           <Suspense fallback={null}>
-            <PerspectiveCamera makeDefault position={showcase ? [0, 4.1, 12.5] : [0, 11.5, 25]} fov={showcase ? 42 : 60} />
+            <PerspectiveCamera makeDefault position={showcase ? [0, 5.6, 18] : [0, 11.5, 25]} fov={showcase ? 48 : 60} />
             <Track />
             {defaults.map((r) => (
               <Bike key={r.id} {...r} rank={r.rank} showcase={showcase} action={r.id === playerId ? action : ""} isPlayer={r.id === playerId} />
