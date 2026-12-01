@@ -301,7 +301,6 @@ function MotoGpShowcaseBike({ color, progress, lane }: Rider) {
     </group>
   </group>;
 }
-useGLTF.preload("https://tevy.dev/models/sport-motorcycle/v1/lod0.glb");
 
 function Track() {
   const dashes = useMemo(() => Array.from({ length: 72 }, (_, i) => i), []);
