@@ -11,11 +11,11 @@ const showcaseRiders = [
 ];
 
 const racerLabels = [
-  { rank: 1, name: "Zaenal04", progress: 82, className: "r1" },
-  { rank: 2, name: "Syafiq", progress: 67, className: "r2" },
-  { rank: 3, name: "Riafky", progress: 52, className: "r3" },
-  { rank: 4, name: "Rizky", progress: 37, className: "r4" },
-  { rank: 5, name: "Fajar", progress: 22, className: "r5" },
+  { rank: 1, name: "Zaenal04", progress: 72, className: "r1" },
+  { rank: 2, name: "Syafiq", progress: 64, className: "r2" },
+  { rank: 3, name: "Riafky", progress: 56, className: "r3" },
+  { rank: 4, name: "Rizky", progress: 48, className: "r4" },
+  { rank: 5, name: "Fajar", progress: 40, className: "r5" },
 ];
 
 export default function LandingPage() {
