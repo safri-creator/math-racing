@@ -23,9 +23,9 @@ export default function LandingPage() {
             <a className="active" href="#beranda"><Flag size={13}/> Beranda</a>
             <a href="#fitur"><Layers3 size={13}/> Fitur</a>
             <a href="#panduan"><BookOpen size={13}/> Panduan</a>
-            <a href="#tentang"><CircleHelp size={13}/> Tentang</a>
+            <a href="#tentang"><CircleHelp size={13}/> Kontak</a>
+            <Link className="mr-landing-login" href="/roles"><LogIn size={13}/> Masuk</Link>
             <Link className="mr-landing-register-nav" href="/register"><Users size={13}/> Daftar</Link>
-            <Link className="mr-landing-login" href="/login"><LogIn size={13}/> Login</Link>
           </nav>
         </header>
 
@@ -36,8 +36,8 @@ export default function LandingPage() {
             <p className="mr-landing-tagline">Race Your Brain. Be The Champion</p>
             <p className="mr-landing-description">Platform Kompetisi Matematika Interaktif Berbasis Game Balap Motor 3D. Jawab tantangan, pacu motor, aktifkan turbo, dan rebut podium juara!</p>
             <div className="mr-landing-ctas">
-              <Link href="/register" className="mr-landing-register"><Users size={15}/> DAFTAR SEKARANG <ArrowRight size={16}/></Link>
-              <Link href="/login" className="mr-landing-enter"><Gamepad2 size={16}/> MASUK KE ARENA</Link>
+              <Link href="/roles" className="mr-landing-register"><Gamepad2 size={15}/> MULAI SEKARANG <ArrowRight size={16}/></Link>
+              <Link href="/events" className="mr-landing-enter"><Radio size={16}/> LIHAT DEMO</Link>
             </div>
             <div id="fitur" className="mr-landing-features">
               {features.map(({icon:Icon,value,title,detail})=><article key={title}>
