@@ -958,3 +958,9 @@ button:disabled{cursor:not-allowed}
   .mr-ref-scene .mr-ref-racer-label>span{font-size:10px}
   .mr-ref-scene .mr-ref-racer-label>i{height:4px}
 }
+
+.mr-ref-scene .mr-ref-racer-label.leader:before{
+  content:"♛";position:absolute;right:12px;top:-24px;
+  color:#ffe04b;font:900 22px Arial,sans-serif;
+  text-shadow:0 0 8px #ffb900,0 0 16px #ff8a00;
+}
