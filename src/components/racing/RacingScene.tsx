@@ -534,17 +534,17 @@ function Track() {
       </group>
       <group position={[0, 0, -86]}>
         {/* Broad portal silhouette with luminous amber outer frame */}
-        <mesh position={[0, 7.15, -0.12]}><boxGeometry args={[14.7, 1.38, 1.02]} /><meshStandardMaterial color="#ff9c25" emissive="#ff7a12" emissiveIntensity={2.8} metalness={0.45} /></mesh>
-        <mesh position={[0, 7.15, 0.48]}><boxGeometry args={[13.7, 0.94, 0.16]} /><meshStandardMaterial color="#071b42" emissive="#123d8a" emissiveIntensity={0.85} metalness={0.55} /></mesh>
+        <mesh position={[0, 9.15, -0.12]}><boxGeometry args={[18.4, 1.7, 1.02]} /><meshStandardMaterial color="#ff9c25" emissive="#ff7a12" emissiveIntensity={2.8} metalness={0.45} /></mesh>
+        <mesh position={[0, 9.15, 0.48]}><boxGeometry args={[17.2, 1.2, 0.16]} /><meshStandardMaterial color="#071b42" emissive="#123d8a" emissiveIntensity={0.85} metalness={0.55} /></mesh>
         {[-1, 1].map((side) => <group key={side}>
-          <mesh position={[side * 6.65, 3.65, -0.12]}><boxGeometry args={[0.82, 7.3, 1.02]} /><meshStandardMaterial color="#ff9c25" emissive="#ff7415" emissiveIntensity={2.2} metalness={0.5} /></mesh>
-          <mesh position={[side * 6.65, 3.65, 0.48]}><boxGeometry args={[0.5, 6.9, 0.16]} /><meshStandardMaterial color="#09204a" emissive="#117dff" emissiveIntensity={1.1} /></mesh>
-          <mesh position={[side * 5.15, 7.65, -0.1]} rotation={[0,0,side * -0.17]}><boxGeometry args={[3.3,0.28,0.85]}/><meshStandardMaterial color="#ffb52f" emissive="#ff8a16" emissiveIntensity={2.5}/></mesh>
+          <mesh position={[side * 8.25, 4.7, -0.12]}><boxGeometry args={[0.82, 9.4, 1.02]} /><meshStandardMaterial color="#ff9c25" emissive="#ff7415" emissiveIntensity={2.2} metalness={0.5} /></mesh>
+          <mesh position={[side * 8.25, 4.7, 0.48]}><boxGeometry args={[0.5, 9.0, 0.16]} /><meshStandardMaterial color="#09204a" emissive="#117dff" emissiveIntensity={1.1} /></mesh>
+          <mesh position={[side * 6.2, 9.65, -0.1]} rotation={[0,0,side * -0.17]}><boxGeometry args={[3.3,0.28,0.85]}/><meshStandardMaterial color="#ffb52f" emissive="#ff8a16" emissiveIntensity={2.5}/></mesh>
         </group>)}
-        {Array.from({length:18},(_,i)=><mesh key={"finish-check-"+i} position={[(i-8.5)*0.72,7.14,0.59]}>
-          <boxGeometry args={[0.54,0.46,0.09]}/><meshBasicMaterial color={i%2===Math.floor(i/9)%2?"#f5f7ff":"#07101f"}/>
+        {Array.from({length:18},(_,i)=><mesh key={"finish-check-"+i} position={[(i-8.5)*0.82,9.15,0.59]}>
+          <boxGeometry args={[0.64,0.52,0.09]}/><meshBasicMaterial color={i%2===Math.floor(i/9)%2?"#f5f7ff":"#07101f"}/>
         </mesh>)}
-        <Html position={[0, 7.18, 0.7]} center><div className="racer-finish mr-ref-finish-banner">FINISH</div></Html>
+        <Html position={[0, 9.18, 0.7]} center><div className="racer-finish mr-ref-finish-banner">FINISH</div></Html>
       </group>
       {/* stadium grandstands and LED boards */}
       {lights.map((i) => {
