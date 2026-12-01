@@ -1,9 +1,10 @@
 "use client";
 
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, Environment, Html, PerspectiveCamera, useGLTF } from "@react-three/drei";
 import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { KTX2Loader } from "three/examples/jsm/loaders/KTX2Loader.js";
 
 type Rider = {
   id: string;
@@ -266,7 +267,10 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
 }
 
 function MotoGpShowcaseBike({ color, progress, lane }: Rider) {
-  const { scene } = useGLTF("https://tevy.dev/models/sport-motorcycle/v1/lod0.glb");
+  const gl = useThree((state) => state.gl);
+  const { scene } = useGLTF("https://tevy.dev/models/sport-motorcycle/v1/lod0.glb", true, true, (loader) => {
+    loader.setKTX2Loader(new KTX2Loader().setTranscoderPath("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/basis/").detectSupport(gl));
+  });
   const model = useMemo(() => {
     const clone = scene.clone(true);
     clone.traverse((node) => {
