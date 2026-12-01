@@ -177,6 +177,7 @@ test("3D homepage arena has sunset sky, crowd, illuminated chevrons and a full f
  has(scene,"<StadiumCrowd />");
  has(scene,"Long colored light reflections on the wet asphalt");
  has(scene,"LED cyan chevrons along both track barriers");
+ has(scene,"Championship flags above the grandstands");
  has(scene,"finish-check-");
  has(scene,"mr-ref-finish-banner");
 });
