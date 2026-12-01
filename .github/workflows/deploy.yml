@@ -65,21 +65,21 @@ jobs:
         run: npm install --global vercel@latest
       - name: Pull Vercel preview environment
         if: steps.credential.outputs.enabled == 'true'
-        run: vercel pull --yes --environment=preview
+        run: vercel pull --yes --environment=preview --token="$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: team_86UKRBKUi16xTZzQ4aUSseaG
           VERCEL_PROJECT_ID: prj_OLYpUqGkmaYFgzQeHhrnHrAGJPjR
       - name: Build for Vercel preview
         if: steps.credential.outputs.enabled == 'true'
-        run: vercel build
+        run: vercel build --token="$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: team_86UKRBKUi16xTZzQ4aUSseaG
           VERCEL_PROJECT_ID: prj_OLYpUqGkmaYFgzQeHhrnHrAGJPjR
       - name: Deploy staging preview (Vercel Preview target)
         if: steps.credential.outputs.enabled == 'true'
-        run: vercel deploy --prebuilt
+        run: vercel deploy --prebuilt --token="$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: team_86UKRBKUi16xTZzQ4aUSseaG
