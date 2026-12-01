@@ -157,50 +157,89 @@ function Bike({ color, progress, lane, row = 0, rank = 0, name, fallen = false, 
           <meshStandardMaterial color="#111722" roughness={0.7} />
         </mesh>
       ))}
-      {/* Racing rider: tucked torso, elbows out, knees gripping the tank */}
+      {/* Detailed racing rider in a tucked MotoGP riding posture */}
       <group ref={rider} position={[0, 1.34, 0.02]}>
+        {/* leather racing suit torso, shoulder hump and chest protector */}
         <mesh position={[0, 0.16, -0.22]} rotation={[-0.82, 0, 0]} castShadow>
-          <capsuleGeometry args={[0.235, 0.48, 6, 14]} />
-          <meshStandardMaterial color={color} metalness={0.18} roughness={0.58} />
+          <capsuleGeometry args={[0.235, 0.5, 8, 18]} />
+          <meshStandardMaterial color={color} metalness={0.12} roughness={0.72} />
         </mesh>
-        <mesh position={[0, 0.52, -0.48]} rotation={[-0.18, 0, 0]} castShadow>
-          <sphereGeometry args={[0.205, 24, 18]} />
-          <meshStandardMaterial color="#111a2a" metalness={0.5} roughness={0.25} />
+        <mesh position={[0, 0.35, -0.34]} rotation={[-0.82, 0, 0]}>
+          <boxGeometry args={[0.32, 0.24, 0.08]} />
+          <meshStandardMaterial color="#202b3c" metalness={0.35} roughness={0.62} />
         </mesh>
-        <mesh position={[0, 0.53, -0.65]} rotation={[-0.08, 0, 0]}>
-          <sphereGeometry args={[0.145, 20, 14]} />
-          <meshPhysicalMaterial color="#6edfff" transparent opacity={0.76} metalness={0.55} roughness={0.12} />
+        <mesh position={[0, 0.28, -0.27]} rotation={[-0.82, 0, 0]}>
+          <boxGeometry args={[0.16, 0.22, 0.035]} />
+          <meshStandardMaterial color="#e8edf4" metalness={0.25} roughness={0.55} />
         </mesh>
-        {/* helmet crown stripe */}
-        <mesh position={[0, 0.69, -0.48]} rotation={[-0.12, 0, 0]}>
-          <boxGeometry args={[0.055, 0.025, 0.2]} />
-          <meshStandardMaterial color="#f4f7ff" emissive="#456bff" emissiveIntensity={0.35} />
+        <mesh position={[0, 0.43, 0.03]} rotation={[-0.1, 0, 0]}>
+          <capsuleGeometry args={[0.14, 0.24, 5, 12]} />
+          <meshStandardMaterial color="#252d3b" roughness={0.8} />
         </mesh>
+        {/* full-face racing helmet, visor, chin bar and crown */}
+        <group position={[0, 0.54, -0.48]} rotation={[-0.16, 0, 0]}>
+          <mesh castShadow>
+            <sphereGeometry args={[0.225, 32, 24]} />
+            <meshStandardMaterial color="#151d2b" metalness={0.48} roughness={0.23} />
+          </mesh>
+          <mesh position={[0, -0.105, -0.085]} rotation={[0.28, 0, 0]}>
+            <boxGeometry args={[0.25, 0.13, 0.22]} />
+            <meshStandardMaterial color={color} metalness={0.42} roughness={0.28} />
+          </mesh>
+          <mesh position={[0, 0.015, -0.185]} rotation={[0.12, 0, 0]}>
+            <sphereGeometry args={[0.145, 24, 14]} />
+            <meshPhysicalMaterial color="#72dfff" transparent opacity={0.78} metalness={0.62} roughness={0.1} clearcoat={1} />
+          </mesh>
+          <mesh position={[0, 0.205, 0.005]} rotation={[0, 0, 0]}>
+            <boxGeometry args={[0.07, 0.018, 0.25]} />
+            <meshStandardMaterial color="#f4f7ff" emissive="#315dff" emissiveIntensity={0.45} />
+          </mesh>
+          {[-1, 1].map((side) => (
+            <mesh key={side} position={[side * 0.205, -0.015, 0.005]}>
+              <sphereGeometry args={[0.065, 16, 12]} />
+              <meshStandardMaterial color="#303b4e" metalness={0.45} />
+            </mesh>
+          ))}
+        </group>
+        {/* arms: shoulder pads, bent forearms, gauntlet gloves on clip-ons */}
         {[-1, 1].map((side) => (
           <group key={side}>
-            <mesh position={[side * 0.23, 0.22, -0.35]} rotation={[-0.72, 0, side * -0.72]} castShadow>
-              <capsuleGeometry args={[0.075, 0.39, 5, 10]} />
-              <meshStandardMaterial color="#202b3e" roughness={0.62} />
+            <mesh position={[side * 0.205, 0.29, -0.27]} rotation={[-0.62, 0, side * -0.52]} castShadow>
+              <capsuleGeometry args={[0.095, 0.27, 6, 12]} />
+              <meshStandardMaterial color={color} roughness={0.68} />
             </mesh>
-            <mesh position={[side * 0.39, 0.02, -0.62]} rotation={[0.2, 0, side * 0.18]}>
-              <sphereGeometry args={[0.085, 14, 10]} />
-              <meshStandardMaterial color="#171e2b" />
+            <mesh position={[side * 0.34, 0.12, -0.48]} rotation={[-0.35, 0, side * 0.12]} castShadow>
+              <capsuleGeometry args={[0.072, 0.3, 6, 12]} />
+              <meshStandardMaterial color="#202b3c" roughness={0.66} />
             </mesh>
-            <mesh position={[side * 0.2, -0.12, 0.18]} rotation={[0.72, 0, side * 0.3]} castShadow>
-              <capsuleGeometry args={[0.09, 0.36, 5, 10]} />
-              <meshStandardMaterial color="#202b3e" roughness={0.62} />
+            <mesh position={[side * 0.43, 0.015, -0.67]} rotation={[0.1, 0, side * 0.18]}>
+              <boxGeometry args={[0.14, 0.105, 0.15]} />
+              <meshStandardMaterial color="#101722" metalness={0.28} roughness={0.65} />
             </mesh>
-            <mesh position={[side * 0.25, -0.2, 0.42]} rotation={[0.3, 0, side * 0.1]}>
-              <boxGeometry args={[0.16, 0.12, 0.32]} />
-              <meshStandardMaterial color="#080d17" metalness={0.35} roughness={0.65} />
+            {/* thigh and knee slider tucked against the tank */}
+            <mesh position={[side * 0.19, -0.12, 0.12]} rotation={[0.72, 0, side * 0.32]} castShadow>
+              <capsuleGeometry args={[0.105, 0.31, 6, 12]} />
+              <meshStandardMaterial color={color} roughness={0.72} />
+            </mesh>
+            <mesh position={[side * 0.28, -0.2, 0.32]} rotation={[0.2, 0, side * 0.2]}>
+              <sphereGeometry args={[0.105, 16, 12]} />
+              <meshStandardMaterial color="#252d3b" metalness={0.18} roughness={0.62} />
+            </mesh>
+            {/* shin and armored racing boot */}
+            <mesh position={[side * 0.27, -0.3, 0.43]} rotation={[0.35, 0, side * 0.12]} castShadow>
+              <capsuleGeometry args={[0.075, 0.27, 6, 12]} />
+              <meshStandardMaterial color="#171f2c" roughness={0.7} />
+            </mesh>
+            <mesh position={[side * 0.28, -0.42, 0.58]} rotation={[0.18, 0, 0]}>
+              <boxGeometry args={[0.16, 0.17, 0.3]} />
+              <meshStandardMaterial color="#080e18" metalness={0.32} roughness={0.58} />
+            </mesh>
+            <mesh position={[side * 0.36, -0.35, 0.52]}>
+              <sphereGeometry args={[0.055, 12, 10]} />
+              <meshStandardMaterial color="#c7d2df" metalness={0.75} />
             </mesh>
           </group>
         ))}
-        {/* chest armor and suit accent */}
-        <mesh position={[0, 0.1, -0.44]} rotation={[-0.82, 0, 0]}>
-          <boxGeometry args={[0.2, 0.18, 0.06]} />
-          <meshStandardMaterial color="#e6edf8" metalness={0.25} roughness={0.55} />
-        </mesh>
       </group>
       {/* headlight and boost flame */}
       <mesh position={[0, 1.02, -0.99]}>
