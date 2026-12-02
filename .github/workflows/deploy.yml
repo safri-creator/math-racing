@@ -1,10 +1,19 @@
 name: Build Next.js and deploy Vercel staging
+# Keep preview uploads compressed to reduce Vercel API request volume.
+# Role-specific sign-in routes are validated by the same production build.
+# Recovery and certificate-verification screens share the same responsive theme.
+# Security smoke tests follow the shared login form module.
+# Public landing links point to the matching destination pages.
+# Teacher Live Race opens with a database-backed event selector.
+# Smoke tests cover role gating and event selection.
+# Visual regression checks cover the new arena sky, crowd, finish gate and rider labels.
+# Final preview build also checks reduced-motion support in the 3D scene.
 
 on:
   push:
-    branches: [main, math-racing-strict-mode]
+    branches: [main, math-racing-strict-mode, design-reference-grand-prix]
   pull_request:
-    branches: [main]
+    branches: [main, math-racing-strict-mode]
   workflow_dispatch:
 
 permissions:
@@ -38,7 +47,7 @@ jobs:
   deploy-vercel-staging:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/math-racing-strict-mode')) ||
+      (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/math-racing-strict-mode' || github.ref == 'refs/heads/design-reference-grand-prix')) ||
       (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     needs: validate
     runs-on: ubuntu-latest
@@ -79,7 +88,7 @@ jobs:
           VERCEL_PROJECT_ID: prj_OLYpUqGkmaYFgzQeHhrnHrAGJPjR
       - name: Deploy staging preview (Vercel Preview target)
         if: steps.credential.outputs.enabled == 'true'
-        run: vercel deploy --prebuilt --token="$VERCEL_TOKEN"
+        run: vercel deploy --prebuilt --archive=tgz --token="$VERCEL_TOKEN"
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: team_86UKRBKUi16xTZzQ4aUSseaG

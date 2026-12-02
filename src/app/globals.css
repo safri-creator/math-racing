@@ -498,3 +498,1578 @@
 .mr-race-fallback-caption{position:absolute;left:12px;right:12px;bottom:10px;z-index:5;display:flex;justify-content:space-between;color:#d9eaff;font:900 9px Orbitron;letter-spacing:1px;text-shadow:0 2px 5px #000}
 @keyframes mr-fallback-ride{from{translate:0 0}to{translate:0 -9px}}
 @media(max-width:680px){.mr-race-fallback{min-height:320px}.mr-race-fallback-bike{width:43%}.mr-race-fallback-finish{left:31%;right:31%;top:38%}.mr-race-fallback-stands{font-size:7px;letter-spacing:2px}.mr-race-fallback-caption{font-size:7px}}
+
+
+/* GRAND PRIX VISUAL SYSTEM — approved reference alignment */
+:root{--mr-cyan:#21d9ff;--mr-electric:#168dff;--mr-violet:#b34cff;--mr-pink:#ff3c91;--mr-gold:#ffd52e;--mr-lime:#22f05c}
+.mr-landing{background:radial-gradient(ellipse at 50% 0,#092d69 0,#030817 58%);padding:8px}
+.mr-landing-frame{border-color:#168dff;border-radius:16px;box-shadow:0 0 28px #078dff55,inset 0 0 30px #078dff18}
+.mr-landing-nav{height:62px;background:linear-gradient(90deg,#06152f,#09275a 55%,#07162e);border-bottom-color:#20baff88}
+.mr-landing-brandline{font-size:clamp(18px,2.15vw,29px);text-shadow:0 0 15px #0caaff}
+.mr-landing-brandline b{color:#ff294d}
+.mr-landing-hero{min-height:570px;grid-template-columns:minmax(310px,.86fr) minmax(0,1.14fr);padding:16px}
+.mr-landing-copy h1.mr-brand-hero{font-size:clamp(38px,5vw,76px);line-height:1.02;letter-spacing:-3px;white-space:nowrap;color:#f7fbff;text-shadow:0 0 22px #138dff88}
+.mr-landing-copy h1.mr-brand-hero em{color:#ff304d;text-shadow:0 0 20px #ff304d77}
+.mr-landing-tagline{margin-top:5px;color:#f7fbff;font:italic 800 clamp(15px,1.5vw,21px) Rajdhani;letter-spacing:.5px}
+.mr-landing-description{margin-top:14px;max-width:440px}
+.mr-landing-features{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:18px}
+.mr-landing-features article{min-height:86px;grid-template-columns:1fr;grid-template-rows:23px 22px auto;justify-items:center;padding:8px 5px;border-color:#287dff;background:linear-gradient(145deg,#0a2b5b,#08162f);box-shadow:0 0 14px #098fff2a,inset 0 0 14px #2dbfff17}
+.mr-landing-features article>svg{grid-row:1;grid-column:1;color:#2bdcff}
+.mr-landing-features article strong{grid-row:2;grid-column:1;font:900 15px Orbitron;color:#ffe05b}
+.mr-landing-features article b{grid-row:3;grid-column:1;font-size:9px}
+.mr-landing-race{border:2px solid #248fff;box-shadow:0 0 30px #168dff66,0 0 60px #9b36ff22}
+.mr-landing-race-label{box-shadow:0 0 18px #00aaff99}
+.mr-landing-lower>div{border:1px solid #168dff88;background:linear-gradient(140deg,#0b2550,#07142b);box-shadow:0 0 16px #078dff22}
+.mr-teacher-shell,.mr-student-shell{background:radial-gradient(ellipse at 75% -10%,#123f7b 0,#07152e 48%,#030817 100%)}
+.mr-teacher-sidebar{box-shadow:8px 0 30px #0005}
+.mr-teacher-sidebar>a:first-child{color:#f6fbff;text-shadow:0 0 14px #168dff}
+.mr-teacher-sidebar .sidebar-link{min-height:44px;border-radius:9px}
+.mr-teacher-sidebar .sidebar-link:hover,.mr-teacher-sidebar .sidebar-link[aria-current=page]{border-color:#20cfff;background:linear-gradient(90deg,#0c4c85,#14285c);box-shadow:inset 3px 0 #25dcff,0 0 18px #168fff30}
+.mr-teacher-shell header{border-bottom:1px solid #21cfff66;box-shadow:0 8px 25px #0003}
+.mr-teacher-shell .stat-card,.mr-student-shell .stat-card{border:1px solid #258dff;background:linear-gradient(145deg,#12346b,#091a3b);box-shadow:0 0 18px #078dff22,inset 0 0 18px #29cfff10}
+.mr-teacher-shell .glass,.mr-student-shell .glass{border:1px solid #258dff99;background:linear-gradient(145deg,#102a55f2,#07152ff5);box-shadow:0 12px 30px #0006,0 0 18px #078dff18,inset 0 1px #ffffff12}
+.mr-game{position:relative;border:2px solid #168dff;border-radius:14px;background:#030b1d;box-shadow:0 0 32px #078dff3d}
+.mr-game-head{grid-template-columns:minmax(185px,1.15fr) repeat(4,minmax(110px,.8fr)) auto;background:linear-gradient(100deg,#06142e,#0a2d60 48%,#07152d);border-bottom:2px solid #13cfff;box-shadow:0 5px 22px #0007}
+.mr-game-stat{border:1px solid #18bfff;border-radius:22px;background:linear-gradient(145deg,#082a56,#07152f);box-shadow:0 0 14px #0baaff35}
+.mr-game-stat b{font-size:clamp(16px,1.65vw,25px);color:#ffe13b}
+.mr-game-stat:nth-of-type(5) b{color:#24eaff}
+.mr-game-grid{position:relative;grid-template-columns:190px minmax(0,1fr);gap:12px;padding:12px;min-height:calc(100vh - 112px)}
+.mr-game-rank{border:2px solid #258dff;border-radius:16px;background:linear-gradient(180deg,#0c2a5b,#06132d);box-shadow:0 0 22px #168dff44}
+.mr-game-rank h2{color:#fff;font-size:12px;text-shadow:0 0 10px #0cbcff}
+.mr-game-rank-row{border-bottom-color:#1b477b}
+.mr-game-rank-row>b{background:linear-gradient(145deg,#126bc0,#092a5c);color:#fff}
+.mr-game-rank-row.is-me{background:#0a3c59;border-radius:8px;outline:1px solid #24eaff}
+.mr-game-center{position:relative;min-width:0;min-height:calc(100vh - 160px);padding-bottom:6px}
+.mr-game-title{padding:2px 4px 8px}
+.mr-game-scene{min-height:clamp(390px,58vh,690px);border:2px solid #208fff;border-radius:14px;box-shadow:0 0 30px #168dff55}
+.mr-game-scene .racing-canvas{min-height:clamp(390px,58vh,690px)}
+.mr-game-boost{border-color:#1aaeff;background:#071b3a;box-shadow:0 0 14px #078dff2c}
+.mr-game-levels.mr-corner-controls{position:absolute;z-index:16;right:18px;bottom:16px;display:flex;flex-direction:column;width:112px;gap:10px}
+.mr-game-levels.mr-corner-controls .mr-level{min-height:84px;border-radius:50%;aspect-ratio:1;padding:9px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 0 20px currentColor, inset 0 0 14px #ffffff18}
+.mr-game-levels.mr-corner-controls .mr-level span{font-size:9px}
+.mr-game-levels.mr-corner-controls .mr-level small{font-size:9px;margin-top:0}
+.mr-question-side{position:absolute;z-index:15;left:calc(190px + (100% - 190px)/2);bottom:72px;transform:translateX(-50%);width:min(760px,76%);max-height:38vh;overflow:auto;border:2px solid #19caff;border-radius:20px;background:linear-gradient(180deg,#082b5dF5,#06132ff7);box-shadow:0 0 28px #098dff99,0 0 50px #9d35ff33;padding:13px 16px}
+.mr-question-head{border-bottom-color:#168dff}
+.mr-question-head h2{font-size:14px;color:#fff;text-shadow:0 0 10px #168dff}
+.mr-question-type{margin-top:8px;text-align:center;background:linear-gradient(90deg,#133e81,#5a238b,#133e81);color:#fff}
+.mr-question-card{background:#071a3a;border:1px solid #168dff;color:#f7fbff;box-shadow:inset 0 0 18px #148dff1b}
+.mr-question-card>small{color:#79dfff}
+.mr-question-card>p{font-size:clamp(15px,1.5vw,21px);text-align:center;color:#fff}
+.mr-question-card button{border:2px solid #289dff;border-radius:12px;background:linear-gradient(145deg,#174a85,#09224a);color:#fff;text-align:center;box-shadow:0 0 10px #078dff44}
+.mr-question-card button:hover{border-color:#ffe13b;background:linear-gradient(145deg,#1359a2,#173b70)}
+.mr-question-card button:disabled{opacity:.55}
+.mr-question-empty{min-height:150px}
+.mr-game-status{color:#9bdfff}
+@media(max-width:1100px){
+ .mr-game-head{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mr-game-grid{grid-template-columns:160px minmax(0,1fr)}
+ .mr-question-side{left:calc(160px + (100% - 160px)/2)}
+ .mr-game-levels.mr-corner-controls{right:10px;width:92px}
+ .mr-game-levels.mr-corner-controls .mr-level{min-height:72px}
+ .mr-question-side{width:min(700px,78%)}
+}
+@media(max-width:760px){
+ .mr-landing{padding:0}
+ .mr-landing-frame{border-radius:0}
+ .mr-landing-nav{height:auto;min-height:60px;padding:10px 13px;align-items:flex-start}
+ .mr-landing-nav nav{gap:10px;flex-wrap:wrap;justify-content:flex-end}
+ .mr-landing-nav nav>a{font-size:10px}
+ .mr-landing-hero{grid-template-columns:1fr;min-height:0}
+ .mr-landing-copy h1.mr-brand-hero{white-space:normal;font-size:clamp(36px,10vw,58px)}
+ .mr-landing-race{min-height:380px}
+ .mr-landing-scene{inset:16% 0 0}
+ .mr-landing-features{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mr-game{margin:-8px;border-radius:0}
+ .mr-game-head{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px;gap:6px}
+ .mr-logo{grid-column:1/-1;text-align:center}
+ .mr-game-grid{display:flex;flex-direction:column;padding:8px;min-height:0}
+ .mr-game-rank{order:2;max-height:260px;overflow:auto}
+ .mr-game-center{order:1;min-height:590px}
+ .mr-game-scene,.mr-game-scene .racing-canvas{min-height:390px}
+ .mr-game-levels.mr-corner-controls{right:8px;bottom:8px;width:74px;gap:6px}
+ .mr-game-levels.mr-corner-controls .mr-level{min-height:66px;font-size:9px}
+ .mr-question-side{position:relative;order:3;left:auto;bottom:auto;transform:none;width:100%;max-height:none;margin-top:8px}
+ .mr-game-boost{font-size:10px}
+}
+
+
+/* Responsive application shells: phone, tablet and laptop */
+.mr-teacher-shell{min-height:100vh}
+.mr-teacher-sidebar{position:sticky;top:0;align-self:start;height:100vh;min-height:100vh;overflow-y:auto;overscroll-behavior:contain}
+.mr-teacher-nav{display:grid;gap:7px}
+.mr-teacher-sidebar .sidebar-link{white-space:nowrap}
+.mr-teacher-sidebar>button,.mr-teacher-sidebar form{margin-top:20px}
+.mr-admin-shell{background:radial-gradient(ellipse at 80% 0,#26175b 0,#080d24 48%,#030817 100%);color:#f6f4ff}
+.mr-admin-sidebar{position:sticky;top:0;align-self:start;height:100vh;min-height:100vh;overflow-y:auto;background:linear-gradient(180deg,#100d31,#080d25);box-shadow:8px 0 28px #0005}
+.mr-admin-nav a{display:flex;align-items:center;min-height:40px;padding:9px 11px;border:1px solid transparent;border-radius:9px;color:#ded8ff;font-weight:800;transition:.18s}
+.mr-admin-nav a:hover{border-color:#a855f766;background:linear-gradient(90deg,#43217c,#17204a);color:white;box-shadow:inset 3px 0 #d66bff,0 0 15px #9b45ff2b}
+.mr-admin-main{min-width:0}
+.mr-student-header nav a{white-space:nowrap}
+.mr-student-shell main{width:100%}
+.mr-live{min-width:0}
+.mr-live-head>*{min-width:0}
+.mr-live-head .mr-meta{max-width:100%;overflow-wrap:anywhere}
+.mr-neon-panel,.glass,.stat-card{min-width:0}
+.mr-table{white-space:nowrap}
+.mr-question-card button{min-width:0;overflow-wrap:anywhere}
+.mr-auth-page{background:radial-gradient(ellipse at 50% 10%,#123c83 0,#07132d 45%,#030817 100%);padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.mr-auth-card{border:1px solid #278eff;box-shadow:0 0 30px #078dff3a,0 20px 55px #0008,inset 0 0 25px #128bff12}
+.mr-auth-card h1{color:#fff;text-shadow:0 0 15px #178dff44}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #55e7ff;outline-offset:3px}
+button:disabled{cursor:not-allowed}
+@media(max-width:1023px){
+ .mr-teacher-shell{display:block!important}
+ .mr-teacher-sidebar{position:relative;top:auto;height:auto;min-height:0;overflow:visible;padding:12px 14px!important;border-right:0!important;border-bottom:1px solid #20baff66}
+ .mr-teacher-sidebar>a:first-child{padding:4px 4px 10px!important}
+ .mr-teacher-nav{display:flex!important;gap:7px!important;margin-top:10px!important;padding:2px 1px 7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#247ec8 #07152d}
+ .mr-teacher-nav .sidebar-link{flex:0 0 auto;min-height:38px;padding:8px 11px;font-size:12px;border:1px solid #2774b755;background:#0a1c3a}
+ .mr-teacher-sidebar>button,.mr-teacher-sidebar form{margin-top:9px}
+ .mr-admin-shell{display:block!important}
+ .mr-admin-sidebar{position:relative;top:auto;height:auto;min-height:0;overflow:visible;padding:13px!important;border-right:0!important;border-bottom:1px solid #b34cff66}
+ .mr-admin-nav{display:flex!important;gap:7px!important;margin-top:10px!important;padding:2px 1px 7px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#a855f7 #100b2a}
+ .mr-admin-nav a{flex:0 0 auto;min-height:38px;padding:8px 12px;border:1px solid #8b5cf655;background:#170f3b;white-space:nowrap}
+ .mr-admin-sidebar>button,.mr-admin-sidebar form{margin-top:9px}
+ .mr-stat-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .mr-teacher-grid{grid-template-columns:minmax(0,1fr)}
+ .mr-teacher-arena{height:clamp(300px,42vh,460px)}
+}
+@media(max-width:760px){
+ .mr-landing-nav{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+ .mr-landing-nav nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+ .mr-landing-nav nav>a{flex:0 0 auto;height:auto;padding:6px 2px}
+ .mr-landing-nav nav>a.mr-landing-login{padding:8px 13px}
+ .mr-landing-copy{padding:12px 6px}
+ .mr-landing-copy h1.mr-brand-hero{letter-spacing:-1.5px}
+ .mr-landing-description{font-size:15px}
+ .mr-landing-ctas a{flex:1 1 145px}
+ .mr-landing-race{min-height:350px}
+ .mr-landing-lower{grid-template-columns:1fr!important}
+ .mr-teacher-shell>div>header{padding:12px 14px!important}
+ .mr-teacher-shell>div>main{padding:12px!important}
+ .mr-admin-main{padding:12px!important}
+ .mr-stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mr-stat-strip>div{padding:8px}
+ .mr-stat-strip b{font-size:18px}
+ .mr-live-head{align-items:flex-start}
+ .mr-live-head>div:last-child{width:100%}
+ .mr-live-head .mr-meta{font-size:10px}
+ .mr-section-head{align-items:flex-start;flex-wrap:wrap}
+ .mr-teacher-arena{height:340px}
+ .mr-neon-panel{padding:9px}
+ .mr-control-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mr-game-head{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mr-game-stat{border-radius:12px}
+ .mr-game-stat b{font-size:16px}
+ .mr-game-title h1{font-size:13px}
+ .mr-game-center{min-height:560px}
+ .mr-game-scene,.mr-game-scene .racing-canvas{min-height:360px}
+ .mr-game-levels.mr-corner-controls{width:68px}
+ .mr-game-levels.mr-corner-controls .mr-level{min-height:62px}
+ .mr-question-card{padding:11px}
+ .mr-question-card>p{font-size:16px}
+ .mr-question-card button{padding:10px 5px;font-size:12px}
+ .mr-game-status{flex-wrap:wrap;text-align:center}
+ .mr-auth-card{padding:22px!important}
+}
+@media(max-width:420px){
+ .mr-stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mr-game-head{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:7px}
+ .mr-game-stat{padding:6px 4px}
+ .mr-game-stat small{font-size:8px}
+ .mr-game-stat b{font-size:14px}
+ .mr-game-center{min-height:525px}
+ .mr-game-scene,.mr-game-scene .racing-canvas{min-height:330px}
+ .mr-game-levels.mr-corner-controls{width:60px;right:5px;bottom:5px}
+ .mr-game-levels.mr-corner-controls .mr-level{min-height:56px;padding:5px 2px}
+ .mr-game-levels.mr-corner-controls .mr-level span,.mr-game-levels.mr-corner-controls .mr-level small{font-size:7px}
+ .mr-question-card>p{font-size:14px}
+ .mr-question-card button{font-size:11px}
+ .mr-rank-row{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* Teacher control-room components */
+.mr-dashboard-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mr-dashboard-heading h1{letter-spacing:.02em;text-shadow:0 0 18px #138dff44}
+.mr-dashboard-stat{display:flex;align-items:center;gap:14px;min-height:104px;padding:15px 17px}
+.mr-dashboard-stat-icon{display:grid;place-items:center;width:48px;height:48px;flex:none;border:1px solid #26baff;border-radius:13px;background:linear-gradient(145deg,#0b4c83,#101c4c);color:#2ce3ff;box-shadow:0 0 17px #078dff44}
+.mr-dashboard-stat .stat-value{display:block;margin-top:3px;font-size:clamp(23px,2.2vw,31px);color:#fff}
+.mr-dashboard-stat.gold .mr-dashboard-stat-icon{border-color:#ffc83d;color:#ffd943;box-shadow:0 0 17px #ffc83d44}
+.mr-dashboard-stat.violet .mr-dashboard-stat-icon{border-color:#b34cff;color:#d17bff;box-shadow:0 0 17px #b34cff44}
+.mr-dashboard-stat.green .mr-dashboard-stat-icon{border-color:#22e887;color:#54f6a1;box-shadow:0 0 17px #22e88744}
+.mr-event-row{display:flex;align-items:center;gap:12px;min-width:0;padding:13px;border:1px solid #2689e4;border-radius:12px;background:linear-gradient(100deg,#0b2c59,#091a39);box-shadow:inset 0 0 15px #168dff10;transition:transform .18s,border-color .18s}
+.mr-event-row:hover{transform:translateY(-1px);border-color:#30dfff;box-shadow:0 0 18px #078dff30}
+.mr-event-trophy{display:grid;place-items:center;width:42px;height:42px;flex:none;border:1px solid #ffc83d;border-radius:11px;background:#53390d55;color:#ffd43b}
+.mr-event-status{flex:none;border-radius:999px;padding:5px 9px;background:#163b61;color:#a9dcff;font-size:10px;font-weight:900;text-transform:uppercase}
+.mr-event-status.active,.mr-event-status.running{background:#064d38;color:#70ffc0}
+.mr-event-status.finished,.mr-event-status.completed{background:#183e70;color:#9bd2ff}
+.mr-event-status.paused{background:#5a3c0d;color:#ffe18a}
+.mr-event-open{display:inline-flex;align-items:center;gap:5px;flex:none;border:1px solid #22cfff;border-radius:8px;padding:7px 9px;background:linear-gradient(120deg,#075ca0,#143e83);color:white;font-size:10px;font-weight:1000;box-shadow:0 0 12px #078dff30}
+.mr-quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.mr-quick-grid a{display:grid;grid-template-columns:28px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:2px 8px;min-width:0;padding:12px;border:1px solid #277bc8;border-radius:11px;background:linear-gradient(145deg,#102e5e,#091a37);transition:.18s}
+.mr-quick-grid a:hover{border-color:#2de2ff;box-shadow:0 0 17px #078dff3a;transform:translateY(-1px)}
+.mr-quick-grid svg{grid-row:1/3;width:22px;height:22px;color:#39ddff}
+.mr-quick-grid b{font-size:12px}
+.mr-quick-grid small{color:#9dbce7;font-size:10px}
+.mr-empty-state{display:grid;justify-items:center;gap:9px;padding:30px 15px;text-align:center;color:#9edbff}
+.mr-empty-state>b{color:white;font-family:Orbitron,Arial,sans-serif;font-size:12px}
+.mr-empty-state>p{max-width:360px;color:#a8c2e6;font-size:12px}
+.mr-event-form label{min-width:0}
+.mr-event-form input,.mr-event-form select,.mr-event-form textarea{min-width:0}
+.mr-event-form textarea{min-height:74px;resize:vertical}
+.mr-live-head{border-color:#228cff;background:linear-gradient(100deg,#07172f,#0b2c5d 58%,#08162e);box-shadow:0 0 22px #078dff24}
+.mr-live-logo{border:1px solid #27cfff;box-shadow:0 0 15px #078dff44}
+.mr-stat-strip>div{border-color:#2189e7;box-shadow:inset 0 0 15px #148dff12}
+.mr-neon-panel{border-color:#258dff;background:linear-gradient(145deg,#102c59,#07152f);box-shadow:0 0 18px #078dff20,inset 0 1px #ffffff0c}
+.mr-section-head h2{color:#f5faff;text-shadow:0 0 9px #168dff55}
+.mr-teacher-arena{border-color:#268fff;box-shadow:0 0 18px #078dff30}
+.mr-rank-no{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:linear-gradient(145deg,#164f91,#10214b);box-shadow:0 0 9px #078dff33}
+.mr-rank-row:first-of-type .mr-rank-no{background:linear-gradient(145deg,#ffdf4b,#d68b00);color:#14172a}
+.mr-control-grid button{min-height:40px}
+@media(max-width:760px){
+ .mr-dashboard-heading{align-items:stretch}
+ .mr-dashboard-heading>.neon-button{width:100%}
+ .mr-dashboard-stat{min-height:88px;padding:11px}
+ .mr-dashboard-stat-icon{width:40px;height:40px}
+ .mr-event-row{flex-wrap:wrap;gap:9px}
+ .mr-event-row>div:nth-child(2){flex:1 1 calc(100% - 55px)}
+ .mr-event-open{margin-left:auto}
+ .mr-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mr-event-form{grid-template-columns:minmax(0,1fr)}
+ .mr-event-form>*{grid-column:1/-1!important}
+}
+@media(max-width:390px){
+ .mr-quick-grid{grid-template-columns:1fr}
+ .mr-event-status{font-size:9px}
+ .mr-event-open{padding:6px 7px}
+}
+
+
+.mr-teacher-nav .sidebar-link.active,.mr-admin-nav a.active,.mr-student-nav-link.active{border-color:#25d9ff;background:linear-gradient(90deg,#0c4c85,#172b60);color:#fff;box-shadow:inset 3px 0 #36e5ff,0 0 17px #168fff35}
+.mr-admin-nav a.active{border-color:#cf78ff;background:linear-gradient(90deg,#51228a,#251b58);box-shadow:inset 3px 0 #e18bff,0 0 17px #a94dff35}
+.mr-student-nav-link{display:inline-flex;align-items:center;min-height:36px;padding:8px 10px;border:1px solid transparent;border-radius:8px;color:#d7e9ff;font-weight:800;white-space:nowrap}
+.mr-student-nav-link:hover{background:#0c3557;color:#7deaff}
+.mr-student-header nav{min-width:0;overflow-x:auto;scrollbar-width:thin}
+@media(max-width:1023px){
+ .mr-student-header nav{display:none}
+}
+
+
+/* Role selection — three distinct, validated entry points */
+.mr-roles-page{background:radial-gradient(ellipse at 50% 8%,#142f79 0,#07132e 48%,#030817 100%);color:#f7faff}
+.mr-roles-back{display:inline-flex;align-items:center;gap:7px;border:1px solid #278dff66;border-radius:999px;padding:8px 12px;color:#c8eaff;font-size:11px;font-weight:900}
+.mr-roles-panel{border:1px solid #248fff;border-radius:22px;padding:clamp(18px,4vw,38px);background:linear-gradient(145deg,#0a1d42ed,#07132ff5);box-shadow:0 0 36px #078dff44,inset 0 0 28px #128dff12}
+.mr-role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.mr-role-card{display:flex;min-width:0;min-height:250px;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:1px solid #2cbaff;border-radius:18px;padding:22px 17px;text-align:center;background:linear-gradient(160deg,#073c70,#071a3b 65%,#07142d);box-shadow:0 0 20px #078dff35,inset 0 0 22px #21cfff12;transition:transform .18s,box-shadow .18s,border-color .18s}
+.mr-role-card:hover{transform:translateY(-4px);border-color:#65edff;box-shadow:0 0 28px #078dff70,inset 0 0 25px #21cfff20}
+.mr-role-card .mr-role-icon{display:grid;place-items:center;width:78px;height:78px;border:1px solid #2cdfff;border-radius:18px;background:#0c4b83;color:#38e5ff;box-shadow:0 0 24px #078dff70}
+.mr-role-card h2{font:900 20px Orbitron,Arial,sans-serif}
+.mr-role-card p{max-width:240px;min-height:50px;color:#c4d8f2;font-size:13px;line-height:1.45}
+.mr-role-card>span{display:flex;align-items:center;gap:8px;margin-top:4px;border:1px solid #27cfff;border-radius:999px;padding:9px 13px;background:#082a51;color:#e9faff;font-size:10px;font-weight:1000;letter-spacing:.04em}
+.mr-role-card.teacher{border-color:#bb55ff;background:linear-gradient(160deg,#4a167c,#21134c 65%,#0a1430);box-shadow:0 0 20px #b34cff35}
+.mr-role-card.teacher .mr-role-icon{border-color:#db82ff;background:#4c1c78;color:#e9a5ff;box-shadow:0 0 24px #b34cff66}
+.mr-role-card.teacher>span{border-color:#d477ff;background:#32135b}
+.mr-role-card.admin{border-color:#ffd43d;background:linear-gradient(160deg,#71500b,#34250c 65%,#11172b);box-shadow:0 0 20px #ffc83d35}
+.mr-role-card.admin .mr-role-icon{border-color:#ffe36a;background:#64450b;color:#ffe36a;box-shadow:0 0 24px #ffc83d66}
+.mr-role-card.admin>span{border-color:#ffdc58;background:#49320b;color:#fff4c4}
+.mr-roles-security{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:24px;color:#9edaff;font-size:11px;text-align:center}
+@media(max-width:820px){.mr-role-grid{grid-template-columns:1fr}.mr-role-card{min-height:190px}.mr-role-card p{min-height:0}}
+@media(min-width:821px) and (max-width:1100px){.mr-role-grid{gap:10px}.mr-role-card{padding:18px 10px}.mr-role-card h2{font-size:17px}}
+
+
+/* === Approved reference: full-screen Math Racing Grand Prix landing === */
+.mr-ref-home{position:relative;isolation:isolate;width:100%;min-height:100svh;overflow:hidden;background:#020718;color:#fff;font-family:Rajdhani,Arial,sans-serif}
+.mr-ref-frame{position:relative;width:100%;height:100svh;min-height:720px;overflow:hidden;background:radial-gradient(ellipse at 76% 44%,#a74472 0,#432b70 22%,#102b67 48%,#020a20 78%);border:0;box-shadow:inset 0 0 0 2px #087fff,inset 0 0 24px #008dff88}
+.mr-ref-frame:before{content:"";position:absolute;z-index:8;inset:0;pointer-events:none;border:5px solid transparent;border-radius:0;clip-path:polygon(0 5%,3.8% 0,100% 0,100% 100%,4% 100%,0 95%,0 5%);box-shadow:inset 0 0 18px #00cfff}
+.mr-ref-frame:after{content:"";position:absolute;z-index:7;left:0;top:0;bottom:0;width:42%;pointer-events:none;background:linear-gradient(90deg,#02091fee 0%,#03102df2 58%,#061632d9 82%,transparent 100%);clip-path:polygon(0 0,100% 0,100% 100%,7% 100%,0 94%)}
+.mr-ref-header{position:absolute;z-index:12;top:22px;left:4.2%;right:2%;display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.mr-ref-brand{display:flex;flex-direction:column;gap:8px;text-decoration:none;min-width:0}
+.mr-ref-brandline{display:flex;align-items:center;gap:7px;padding:8px 15px 9px;border:3px solid #087dff;border-radius:13px;background:linear-gradient(110deg,#03091d,#0a1b3b);box-shadow:0 0 14px #087fff,inset 0 0 12px #087fff55;transform:skewX(-10deg);font:italic 1000 clamp(22px,3vw,48px)/1 Orbitron,Arial,sans-serif;letter-spacing:-2px;white-space:nowrap}
+.mr-ref-brandline>*{transform:skewX(10deg)}
+.mr-ref-brandline .mr-ref-checker{display:block;width:36px;height:27px;margin-right:5px;background:conic-gradient(#fff 25%,#10172b 0 50%,#fff 0 75%,#10172b 0) 0 0/14px 14px;filter:drop-shadow(0 0 5px #6adfff)}
+.mr-ref-brandline b{color:#f5f8ff}
+.mr-ref-brandline strong{color:#ff243d}
+.mr-ref-brand small{padding-left:44px;color:#fff;font:italic 800 clamp(11px,1.25vw,19px)/1 Rajdhani,sans-serif;text-shadow:0 2px 7px #000}
+.mr-ref-header-actions{display:flex;align-items:center;gap:12px}
+.mr-ref-header-actions a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:154px;height:62px;padding:0 23px;border-radius:999px;text-decoration:none;font:1000 clamp(16px,1.55vw,25px)/1 Rajdhani,sans-serif;transition:transform .18s,filter .18s;white-space:nowrap}
+.mr-ref-header-actions a:hover,.mr-ref-ctas a:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.mr-ref-register{border:3px solid #fff06c;background:linear-gradient(110deg,#ffb900,#ffe52a);color:#080b16;box-shadow:0 0 18px #ffca00, inset 0 0 8px #fff9}
+.mr-ref-login{border:3px solid #00dfff;background:linear-gradient(110deg,#0759fa,#1527d7);color:white;box-shadow:0 0 18px #008dff, inset 0 0 8px #ffffff30}
+.mr-ref-hero{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,43%) minmax(0,57%);width:100%;height:100%;min-height:0}
+.mr-ref-copy{position:relative;z-index:9;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:0;padding:126px 0 32px 4.2%;background:linear-gradient(90deg,#030a20f5 0%,#06132ceF 76%,#06132c55 100%);clip-path:polygon(0 0,100% 0,100% 100%,8% 100%,0 94%)}
+.mr-ref-copy h1{display:flex;flex-direction:column;gap:0;margin:0;color:#fff;font:italic 1000 clamp(43px,4.7vw,79px)/.91 Orbitron,Arial,sans-serif;letter-spacing:-3.2px;text-transform:uppercase;text-shadow:0 4px 0 #182039,0 8px 18px #000b}
+.mr-ref-copy h1 span{display:block;white-space:nowrap}
+.mr-ref-copy h1 .cyan{color:#09e5ef;text-shadow:0 3px 0 #075c88,0 0 22px #00eaff99,0 8px 18px #000b}
+.mr-ref-copy h1 .gold{color:#ffe11a;background:linear-gradient(95deg,#ffe500 0%,#ffca00 52%,#ff65d8 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #704200) drop-shadow(0 0 13px #ffb90066)}
+.mr-ref-description{max-width:590px;margin:24px 18px 0 0;color:#f3f5ff;font:italic 700 clamp(17px,1.65vw,27px)/1.3 Rajdhani,Arial,sans-serif;text-shadow:0 2px 6px #000b}
+.mr-ref-ctas{display:flex;flex-wrap:nowrap;align-items:center;gap:12px;margin-top:34px}
+.mr-ref-ctas a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:74px;padding:0 clamp(14px,1.8vw,28px);border-radius:999px;text-decoration:none;white-space:nowrap;font:1000 clamp(14px,1.45vw,23px)/1 Rajdhani,Arial,sans-serif;transition:transform .18s,filter .18s}
+.mr-ref-cta-register{border:3px solid #fff07a;background:linear-gradient(110deg,#ffbd00,#ffe52a);color:#090d17;box-shadow:0 0 10px #fff,0 0 23px #ffc400,inset 0 0 10px #fff8}
+.mr-ref-cta-arena{border:3px solid #1bdcff;background:linear-gradient(105deg,#075cf5 0%,#5428ec 52%,#b500ed 100%);color:white;box-shadow:0 0 13px #04aaff,0 0 23px #6b2cff,inset 0 0 9px #ffffff44}
+.mr-ref-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;width:min(100%,650px);margin-top:42px}
+.mr-ref-features article{display:grid;grid-template-columns:45px minmax(0,1fr);grid-template-rows:48px 28px;align-items:center;justify-items:center;min-width:0;min-height:116px;padding:10px 7px 8px;border:3px solid #00aaff;border-radius:22px;background:linear-gradient(145deg,#071b3feF,#03102cee);box-shadow:0 0 12px #007bff,0 0 23px #006dff55,inset 0 0 15px #008dff33}
+.mr-ref-features article svg{grid-column:1;grid-row:1;color:#10f0ef;filter:drop-shadow(0 0 8px #00dfff)}
+.mr-ref-features article strong{grid-column:2;grid-row:1;color:#18e8f1;font:1000 clamp(26px,2.8vw,48px)/1 Orbitron,Arial,sans-serif;text-shadow:0 0 12px #00eaff77}
+.mr-ref-features article b{grid-column:1/3;grid-row:2;color:#fff;text-align:center;font:1000 clamp(12px,1.2vw,18px)/1 Rajdhani,Arial,sans-serif;white-space:nowrap}
+.mr-ref-features article:nth-child(2) svg{color:#f4f7ff;filter:drop-shadow(0 0 8px #9bbfff)}
+.mr-ref-features article:nth-child(3) svg{color:#ffd21b;filter:drop-shadow(0 0 8px #ffb900)}
+.mr-ref-features article:nth-child(3) strong{color:#1be8f2}
+.mr-ref-arena{position:absolute;z-index:2;inset:0 0 0 34%;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 58% 40%,#ffac56 0,#d84d6e 16%,#56347c 35%,#142c68 60%,#030d28 100%)}
+.mr-ref-arena:before{content:"";position:absolute;z-index:0;inset:0;background:linear-gradient(180deg,#091f54aa 0%,#642c6b55 30%,#ff804433 47%,transparent 63%),radial-gradient(ellipse at 53% 47%,#ffce7b99 0,transparent 22%),linear-gradient(90deg,#07132c66,transparent 38%);pointer-events:none}
+.mr-ref-scene{position:absolute;z-index:1;inset:0;overflow:hidden}
+.mr-ref-scene>.racing-canvas,.mr-ref-scene>div{width:100%!important;height:100%!important;min-height:0!important;border:0!important;border-radius:0!important;background:transparent!important}
+.mr-ref-scene canvas{background:transparent!important}
+.mr-ref-scene .racer-tag{display:none!important}
+.mr-ref-finish-sign{position:absolute;z-index:5;top:20%;left:48%;display:flex;align-items:center;justify-content:center;gap:15px;min-width:260px;padding:8px 22px;border:4px solid #ffbd38;border-radius:18px;background:linear-gradient(180deg,#092452,#06112c);box-shadow:0 0 10px #fff,0 0 22px #ffb52a, inset 0 0 13px #168dff;transform:translateX(-50%) skewX(-8deg);font:italic 1000 clamp(25px,3vw,48px)/1 Orbitron,Arial,sans-serif;color:white;text-shadow:0 0 14px #249dff}
+.mr-ref-finish-sign span{font-style:normal;font-size:.8em;color:white}
+.mr-ref-racer-labels{position:absolute;z-index:6;inset:0;pointer-events:none}
+.mr-ref-racer-label{position:absolute;display:grid;grid-template-columns:42px minmax(70px,auto);grid-template-rows:30px 7px;align-items:center;column-gap:8px;min-width:130px;padding:5px 10px 6px 5px;border:2px solid #087fff;border-radius:999px;background:linear-gradient(100deg,#07152ff5,#092d60f2);box-shadow:0 0 9px #009dff,0 0 19px #087dff88;color:white}
+.mr-ref-racer-label>b{grid-column:1;grid-row:1/3;display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:linear-gradient(145deg,#ffe62b,#ffad00);color:#171522;font:1000 21px Orbitron,Arial,sans-serif;box-shadow:0 0 10px #ffc400}
+.mr-ref-racer-label>span{grid-column:2;grid-row:1;font:900 clamp(12px,1.25vw,19px)/1 Rajdhani,Arial,sans-serif;white-space:nowrap}
+.mr-ref-racer-label>i{grid-column:2;grid-row:2;display:block;width:100%;height:7px;overflow:hidden;border-radius:99px;background:#244a77}
+.mr-ref-racer-label>i span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#00ff38,#6bff17);box-shadow:0 0 9px #16ff46}
+.mr-ref-racer-label.r1{left:76%;top:29%}
+.mr-ref-racer-label.r2{left:66%;top:38%}
+.mr-ref-racer-label.r3{left:55%;top:49%}
+.mr-ref-racer-label.r4{left:49%;top:41%}
+.mr-ref-racer-label.r5{left:39%;top:57%}
+.mr-ref-arena-glow{position:absolute;z-index:4;inset:0;pointer-events:none;background:linear-gradient(90deg,#06132c66 0%,transparent 24%),linear-gradient(0deg,#06132c66 0%,transparent 22%)}
+@media(min-width:1500px){
+ .mr-ref-copy{padding-left:4.2%}
+ .mr-ref-copy h1{font-size:clamp(70px,4.8vw,84px)}
+ .mr-ref-description{max-width:620px}
+ .mr-ref-features{margin-top:44px}
+}
+@media(max-width:1200px) and (min-width:761px){
+ .mr-ref-header{top:14px;left:3%;right:2%}
+ .mr-ref-brandline{font-size:clamp(20px,2.5vw,32px);padding:7px 11px}
+ .mr-ref-header-actions a{height:48px;min-width:115px;padding:0 14px;font-size:16px}
+ .mr-ref-hero{grid-template-columns:44% 56%}
+ .mr-ref-copy{padding:108px 0 24px 4%}
+ .mr-ref-copy h1{font-size:clamp(36px,4.6vw,56px);letter-spacing:-2px}
+ .mr-ref-description{font-size:clamp(15px,1.65vw,20px);margin-top:16px}
+ .mr-ref-ctas{gap:7px;margin-top:20px}
+ .mr-ref-ctas a{min-height:52px;padding:0 12px;font-size:clamp(11px,1.35vw,16px);gap:6px}
+ .mr-ref-ctas svg{width:17px;height:17px}
+ .mr-ref-features{gap:6px;margin-top:25px;width:96%}
+ .mr-ref-features article{grid-template-columns:28px 1fr;grid-template-rows:34px 22px;min-height:80px;border-radius:14px;border-width:2px;padding:6px 4px}
+ .mr-ref-features article svg{width:23px;height:23px}
+ .mr-ref-features article strong{font-size:clamp(19px,2.3vw,28px)}
+ .mr-ref-features article b{font-size:clamp(9px,1.1vw,13px)}
+ .mr-ref-finish-sign{top:22%;min-width:190px;font-size:27px}
+ .mr-ref-racer-label{grid-template-columns:30px minmax(50px,auto);grid-template-rows:23px 5px;min-width:100px;padding:3px 7px 4px 3px;column-gap:5px}
+ .mr-ref-racer-label>b{width:28px;height:28px;font-size:14px}
+ .mr-ref-racer-label>span{font-size:11px}
+ .mr-ref-racer-label>i{height:5px}
+}
+@media(max-width:760px){
+ .mr-ref-home{overflow:visible;min-height:100svh}
+ .mr-ref-frame{height:auto;min-height:100svh;overflow:hidden;padding-bottom:18px}
+ .mr-ref-frame:after{width:100%;height:600px;bottom:auto;background:linear-gradient(180deg,#030a20f5,#06132cdd 70%,transparent);clip-path:none}
+ .mr-ref-header{position:relative;top:auto;left:auto;right:auto;align-items:center;padding:14px 14px 10px;gap:8px}
+ .mr-ref-brandline{font-size:clamp(17px,4.5vw,25px);padding:6px 9px;gap:4px;letter-spacing:-1px;border-width:2px}
+ .mr-ref-brandline .mr-ref-checker{width:27px;height:21px;margin-right:2px;background-size:10px 10px}
+ .mr-ref-brand small{padding-left:16px;font-size:10px}
+ .mr-ref-header-actions{gap:6px}
+ .mr-ref-header-actions a{height:39px;min-width:0;padding:0 10px;gap:5px;border-width:2px;font-size:12px}
+ .mr-ref-header-actions svg{width:15px;height:15px}
+ .mr-ref-hero{display:flex;height:auto;min-height:0;flex-direction:column;gap:0}
+ .mr-ref-copy{order:0;clip-path:none;padding:23px 18px 16px;background:linear-gradient(180deg,#06132c 0%,#06132ceF 100%)}
+ .mr-ref-copy h1{font-size:clamp(35px,9vw,57px);letter-spacing:-1.6px;line-height:.95}
+ .mr-ref-description{max-width:570px;margin:14px 0 0;font-size:clamp(15px,4vw,19px);line-height:1.3}
+ .mr-ref-ctas{width:100%;gap:8px;margin-top:18px}
+ .mr-ref-ctas a{flex:1 1 0;min-width:0;min-height:50px;padding:0 8px;gap:6px;font-size:clamp(10px,2.9vw,14px);white-space:normal;text-align:center}
+ .mr-ref-ctas svg{width:17px;height:17px;flex:none}
+ .mr-ref-features{width:100%;gap:7px;margin-top:18px}
+ .mr-ref-features article{grid-template-columns:27px 1fr;grid-template-rows:30px 20px;min-height:65px;padding:5px 3px;border-radius:12px;border-width:2px}
+ .mr-ref-features article svg{width:21px;height:21px}
+ .mr-ref-features article strong{font-size:clamp(18px,5vw,26px)}
+ .mr-ref-features article b{font-size:clamp(8px,2.2vw,11px)}
+ .mr-ref-arena{position:relative;inset:auto;order:1;width:100%;height:clamp(390px,112vw,570px);min-height:390px;margin-top:4px;border-top:2px solid #10bfff;border-bottom:2px solid #10bfff}
+ .mr-ref-scene{inset:0}
+ .mr-ref-finish-sign{top:8%;left:50%;min-width:175px;padding:6px 12px;gap:8px;border-width:3px;border-radius:12px;font-size:22px}
+ .mr-ref-racer-label{grid-template-columns:27px minmax(44px,auto);grid-template-rows:20px 4px;min-width:86px;padding:3px 6px 3px 3px;column-gap:4px;border-width:1px}
+ .mr-ref-racer-label>b{width:25px;height:25px;font-size:12px}
+ .mr-ref-racer-label>span{font-size:10px}
+ .mr-ref-racer-label>i{height:4px}
+ .mr-ref-racer-label.r1{left:70%;top:24%}
+ .mr-ref-racer-label.r2{left:59%;top:34%}
+ .mr-ref-racer-label.r3{left:48%;top:46%}
+ .mr-ref-racer-label.r4{left:36%;top:56%}
+ .mr-ref-racer-label.r5{left:23%;top:66%}
+ .mr-ref-arena-glow{background:linear-gradient(0deg,#06132c77,transparent 20%)}
+}
+@media(max-width:390px){
+ .mr-ref-header{padding-left:9px;padding-right:9px}
+ .mr-ref-brandline{font-size:16px}
+ .mr-ref-brand small{font-size:8px;padding-left:12px}
+ .mr-ref-header-actions a{padding:0 8px;font-size:11px}
+ .mr-ref-copy{padding-left:13px;padding-right:13px}
+ .mr-ref-copy h1{font-size:clamp(32px,8.8vw,38px)}
+ .mr-ref-ctas a{font-size:9px;gap:4px}
+ .mr-ref-features{gap:5px}
+ .mr-ref-features article b{font-size:8px}
+ .mr-ref-racer-label{min-width:78px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mr-ref-header-actions a,.mr-ref-ctas a{transition:none}
+}
+
+
+/* The 3D finish gantry itself carries the finish banner. */
+ .mr-ref-scene .mr-ref-finish-banner{font-size:clamp(19px,2.25vw,36px)!important;letter-spacing:4px!important;padding:8px 22px!important;border:3px solid #ffbd38!important;border-radius:12px!important;background:linear-gradient(180deg,#0b2a61,#06122d)!important;box-shadow:0 0 9px #fff,0 0 20px #ffbd38,0 0 32px #ff7b1b!important;text-shadow:0 0 12px #288fff}
+@media(max-width:760px){.mr-ref-scene .mr-ref-finish-banner{font-size:clamp(15px,4vw,24px)!important;letter-spacing:2px!important;padding:5px 12px!important}}
+
+
+/* Labels are projected by the 3D camera and stay anchored to their own bikes. */
+.mr-ref-scene .mr-ref-racer-label{
+  position:relative!important;left:auto!important;top:auto!important;
+  display:grid;grid-template-columns:42px minmax(72px,auto);grid-template-rows:30px 7px;
+  min-width:136px;padding:5px 11px 6px 5px;column-gap:8px;
+  border:2px solid #078dff;border-radius:999px;
+  background:linear-gradient(105deg,#07152ff5,#092d60f5);
+  box-shadow:0 0 10px #009dff,0 0 22px #087dff99,inset 0 0 9px #168dff33;
+  color:#fff;pointer-events:none;white-space:nowrap;
+}
+.mr-ref-scene .mr-ref-racer-label>b{
+  grid-column:1;grid-row:1/3;display:grid;place-items:center;
+  width:39px;height:39px;border-radius:50%;
+  background:linear-gradient(145deg,#ffe72c,#ffad00);color:#151827;
+  font:1000 21px Orbitron,Arial,sans-serif;box-shadow:0 0 12px #ffc400;
+}
+.mr-ref-scene .mr-ref-racer-label>span{
+  grid-column:2;grid-row:1;color:#fff;
+  font:900 18px Rajdhani,Arial,sans-serif;line-height:1;white-space:nowrap;
+}
+.mr-ref-scene .mr-ref-racer-label>i{
+  grid-column:2;grid-row:2;display:block;width:100%;height:7px;
+  overflow:hidden;border-radius:99px;background:#244a77;
+}
+.mr-ref-scene .mr-ref-racer-label>i span{
+  display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#00f52f,#6cff19);
+  box-shadow:0 0 9px #16ff46;
+}
+@media(max-width:760px){
+  .mr-ref-scene .mr-ref-racer-label{grid-template-columns:26px minmax(42px,auto);grid-template-rows:19px 4px;min-width:84px;padding:3px 6px 3px 3px;column-gap:4px;border-width:1px}
+  .mr-ref-scene .mr-ref-racer-label>b{width:24px;height:24px;font-size:12px}
+  .mr-ref-scene .mr-ref-racer-label>span{font-size:10px}
+  .mr-ref-scene .mr-ref-racer-label>i{height:4px}
+}
+
+.mr-ref-scene .mr-ref-racer-label.leader:before{
+  content:"♛";position:absolute;right:12px;top:-24px;
+  color:#ffe04b;font:900 22px Arial,sans-serif;
+  text-shadow:0 0 8px #ffb900,0 0 16px #ff8a00;
+}
+
+
+/* === Laptop viewport correction: keep the complete hero visible above the fold === */
+/* The frame tint belongs behind the hero; the old z-index covered and dimmed
+   all hero copy because the hero itself creates a stacking context. */
+.mr-ref-frame:after{z-index:1!important}
+.mr-ref-hero{z-index:2!important}
+@media(min-width:761px){
+  .mr-ref-frame{height:100svh!important;min-height:0!important}
+  .mr-ref-header{top:18px!important}
+  .mr-ref-copy{
+    justify-content:flex-start!important;
+    padding:142px 0 14px 4.2%!important;
+    min-height:0!important;
+  }
+  .mr-ref-copy h1{
+    font-size:clamp(54px,4.05vw,70px)!important;
+    line-height:.91!important;
+    letter-spacing:-2.8px!important;
+  }
+  .mr-ref-description{
+    max-width:560px!important;
+    margin-top:17px!important;
+    font-size:clamp(18px,1.42vw,24px)!important;
+    line-height:1.24!important;
+  }
+  .mr-ref-ctas{margin-top:22px!important;gap:10px!important}
+  .mr-ref-ctas a{
+    min-height:64px!important;
+    padding-left:clamp(13px,1.45vw,23px)!important;
+    padding-right:clamp(13px,1.45vw,23px)!important;
+    font-size:clamp(14px,1.28vw,21px)!important;
+  }
+  .mr-ref-features{margin-top:26px!important;gap:9px!important;max-width:630px!important}
+  .mr-ref-features article{
+    min-height:96px!important;
+    grid-template-rows:39px 25px!important;
+    padding:7px 5px!important;
+    border-radius:19px!important;
+  }
+  .mr-ref-features article strong{font-size:clamp(25px,2.5vw,42px)!important}
+  .mr-ref-features article b{font-size:clamp(11px,1.05vw,16px)!important}
+}
+@media(min-width:761px) and (max-height:820px){
+  .mr-ref-copy{padding-top:112px!important}
+  .mr-ref-copy h1{font-size:clamp(48px,3.7vw,62px)!important}
+  .mr-ref-description{margin-top:12px!important;font-size:clamp(16px,1.25vw,20px)!important}
+  .mr-ref-ctas{margin-top:16px!important}
+  .mr-ref-ctas a{min-height:54px!important}
+  .mr-ref-features{margin-top:18px!important}
+  .mr-ref-features article{min-height:82px!important;grid-template-rows:32px 21px!important}
+}
+@media(min-width:761px) and (max-height:700px){
+  .mr-ref-copy{padding-top:96px!important}
+  .mr-ref-copy h1{font-size:clamp(42px,3.25vw,54px)!important}
+  .mr-ref-description{margin-top:9px!important;font-size:16px!important}
+  .mr-ref-ctas{margin-top:12px!important}
+  .mr-ref-ctas a{min-height:48px!important}
+  .mr-ref-features{margin-top:12px!important}
+  .mr-ref-features article{min-height:70px!important;grid-template-rows:27px 18px!important}
+}
+
+
+/* Reference-proportional desktop layout.
+   The supplied 1677x938 composition is the design canvas; viewport dimensions
+   scale typography, spacing and controls together so laptop browser chrome
+   does not trigger an unrelated, overly compressed layout. */
+@media(min-width:761px){
+  .mr-ref-hero{grid-template-columns:minmax(0,42%) minmax(0,58%)!important}
+  .mr-ref-copy{
+    padding-top:clamp(96px,min(15.1vh,8.45vw),142px)!important;
+    padding-bottom:clamp(10px,min(1.5vh,1vw),14px)!important;
+    padding-left:4.2%!important;
+  }
+  .mr-ref-copy h1{
+    font-size:clamp(42px,min(4.55vw,8.1vh),78px)!important;
+    line-height:.91!important;
+    letter-spacing:clamp(-3.2px,-.19vw,-2px)!important;
+  }
+  .mr-ref-description{
+    width:min(37vw,620px)!important;
+    max-width:min(37vw,620px)!important;
+    margin-top:clamp(16px,min(2.55vh,1.45vw),24px)!important;
+    font-size:clamp(16px,min(1.68vw,2.95vh),28px)!important;
+    line-height:1.3!important;
+  }
+  .mr-ref-ctas{
+    gap:clamp(7px,min(.72vw,12px),12px)!important;
+    margin-top:clamp(12px,min(3.6vh,2.1vw),34px)!important;
+  }
+  .mr-ref-ctas a{
+    min-height:clamp(48px,min(7.9vh,4.4vw),74px)!important;
+    padding-left:clamp(10px,min(1.65vw,28px),28px)!important;
+    padding-right:clamp(10px,min(1.65vw,28px),28px)!important;
+    gap:clamp(5px,min(.6vw,10px),10px)!important;
+    font-size:clamp(12px,min(1.45vw,2.45vh),23px)!important;
+  }
+  .mr-ref-ctas svg{width:clamp(16px,min(1.4vw,23px),23px)!important;height:clamp(16px,min(1.4vw,23px),23px)!important}
+  .mr-ref-features{
+    width:min(100%,38.8vw)!important;
+    max-width:650px!important;
+    gap:clamp(6px,min(.66vw,11px),11px)!important;
+    margin-top:clamp(12px,min(4.5vh,2.5vw),42px)!important;
+  }
+  .mr-ref-features article{
+    min-height:clamp(70px,min(12.4vh,6.9vw),116px)!important;
+    grid-template-columns:clamp(27px,min(2.7vw,45px),45px) minmax(0,1fr)!important;
+    grid-template-rows:clamp(27px,min(2.87vw,5.1vh),48px) clamp(18px,min(1.67vw,3vh),28px)!important;
+    padding:clamp(5px,min(.6vw,10px),10px) clamp(3px,min(.42vw,7px),7px)!important;
+    border-width:clamp(2px,min(.18vw,3px),3px)!important;
+    border-radius:clamp(12px,min(1.32vw,22px),22px)!important;
+  }
+  .mr-ref-features article svg{width:clamp(21px,min(2.03vw,34px),34px)!important;height:clamp(21px,min(2.03vw,34px),34px)!important}
+  .mr-ref-features article strong{font-size:clamp(23px,min(2.8vw,4.9vh),48px)!important}
+  .mr-ref-features article b{font-size:clamp(10px,min(1.2vw,1.92vh),18px)!important}
+  .mr-ref-header{top:clamp(14px,min(2.35vh,1.32vw),22px)!important}
+  .mr-ref-brandline{
+    font-size:clamp(26px,min(2.87vw,5.1vh),48px)!important;
+    padding:clamp(6px,min(.48vw,8px),8px) clamp(10px,min(.9vw,15px),15px)!important;
+  }
+  .mr-ref-brandline .mr-ref-checker{
+    width:clamp(25px,min(2.15vw,36px),36px)!important;
+    height:clamp(19px,min(1.62vw,27px),27px)!important;
+  }
+  .mr-ref-brand small{
+    font-size:clamp(10px,min(1.14vw,2.03vh),19px)!important;
+    padding-left:clamp(24px,min(2.63vw,44px),44px)!important;
+  }
+  .mr-ref-header-actions{gap:clamp(6px,min(.72vw,12px),12px)!important}
+  .mr-ref-header-actions a{
+    height:clamp(44px,min(6.6vh,3.7vw),62px)!important;
+    min-width:clamp(112px,min(9.2vw,154px),154px)!important;
+    padding:0 clamp(12px,min(1.38vw,23px),23px)!important;
+    font-size:clamp(14px,min(1.55vw,2.66vh),25px)!important;
+  }
+  .mr-ref-header-actions svg{width:clamp(16px,min(1.25vw,21px),21px)!important;height:clamp(16px,min(1.25vw,21px),21px)!important}
+}
+
+
+/* Final desktop alignment against the reference's independent header/copy gutters. */
+@media(min-width:761px){
+  .mr-ref-copy{padding-left:3.3vw!important}
+  .mr-ref-copy h1{transform:scaleX(1.08);transform-origin:left center}
+  .mr-ref-ctas a{
+    padding-left:clamp(12px,min(1.8vw,2.65vh),30px)!important;
+    padding-right:clamp(12px,min(1.8vw,2.65vh),30px)!important;
+    font-size:clamp(13px,min(1.6vw,2.7vh),24px)!important;
+  }
+}
+
+
+/* Exact reference-artwork landing page. All visible artwork is a single,
+   proportion-preserving image; transparent links preserve real navigation. */
+.mr-exact-home{
+  position:fixed;inset:0;z-index:1000;
+  display:grid;place-items:center;overflow:hidden;
+  background:#02091c;
+}
+.mr-exact-artwork{
+  position:relative;
+  width:min(100vw,178.78465vh);
+  aspect-ratio:1677 / 938;
+  max-height:100svh;
+  flex:none;
+  overflow:hidden;
+}
+.mr-exact-reference{
+  display:block;width:100%;height:100%;object-fit:fill;
+  user-select:none;-webkit-user-drag:none;
+}
+.mr-exact-hotspot{
+  position:absolute;display:block;z-index:2;
+  border:0;border-radius:999px;background:transparent;
+  outline-offset:3px;
+}
+.mr-exact-hotspot:focus-visible{
+  outline:3px solid #fff;
+  box-shadow:0 0 0 6px #00cfff,0 0 22px #00cfff;
+}
+.mr-exact-top-register{left:75.37%;top:2.35%;width:10.74%;height:6.9%}
+.mr-exact-top-login{left:86.70%;top:2.35%;width:10.70%;height:6.9%}
+.mr-exact-main-register{left:3.20%;top:63.0%;width:19.75%;height:8.9%}
+.mr-exact-enter-arena{left:23.25%;top:63.0%;width:18.55%;height:8.9%}
+@media(max-aspect-ratio:1677/938){
+  .mr-exact-artwork{width:100vw;max-height:none}
+  .mr-exact-home{overflow:auto;align-items:start}
+}
+
+
+/* Responsive reference-artwork presentation: preserve every pixel of the approved composition. */
+.mr-exact-home{
+  isolation:isolate;
+  background:#02091c;
+}
+.mr-exact-home::before{
+  content:"";
+  position:fixed;
+  inset:-28px;
+  z-index:-1;
+  pointer-events:none;
+  background-image:url("/math-racing-reference.png");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  filter:blur(24px) brightness(.42) saturate(1.12);
+  transform:scale(1.04);
+}
+.mr-exact-artwork{
+  width:min(100vw,178.78465vh);
+  max-height:100svh;
+}
+.mr-exact-reference{
+  object-fit:contain;
+}
+@media(max-aspect-ratio:1677/938){
+  .mr-exact-home{
+    min-height:100svh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    align-items:start;
+  }
+  .mr-exact-artwork{
+    width:100vw;
+    max-height:none;
+    margin-inline:auto;
+  }
+  .mr-exact-reference{
+    width:100%;
+    height:auto;
+    object-fit:contain;
+  }
+}
+@media(max-width:600px){
+  .mr-exact-home::before{
+    background-position:center top;
+    filter:blur(30px) brightness(.34) saturate(1.18);
+  }
+}
+
+
+/* Full-bleed reference stage: the complete artwork stays pixel-for-pixel intact.
+   A blurred copy fills only the aspect-ratio surplus on wide and tall screens. */
+.mr-exact-home{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  isolation:isolate;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  background:#02091c;
+}
+.mr-exact-home::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:-34px;
+  pointer-events:none;
+  background-image:url("/math-racing-reference.png");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  filter:blur(28px) brightness(.48) saturate(1.18);
+  transform:scale(1.06);
+}
+.mr-exact-artwork{
+  position:relative;
+  z-index:1;
+  width:min(100vw,178.78465vh);
+  aspect-ratio:1677 / 938;
+  max-height:100svh;
+  flex:none;
+  overflow:hidden;
+}
+.mr-exact-reference{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:fill;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.mr-exact-motion{
+  position:absolute;
+  z-index:2;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+.mr-motion-wheel{
+  position:absolute;
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  border:2px dashed rgba(180,235,255,.58);
+  border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.0) 0deg 22deg,rgba(180,235,255,.34) 23deg 25deg,rgba(255,255,255,0) 26deg 45deg);
+  box-shadow:0 0 8px rgba(0,190,255,.55),inset 0 0 8px rgba(0,190,255,.28);
+  opacity:.7;
+  animation:mr-wheel-spin .32s linear infinite,mr-wheel-flash 1.25s ease-in-out infinite alternate;
+  mix-blend-mode:screen;
+}
+.mr-motion-wheel--red{border-color:#ff9d9d;box-shadow:0 0 9px #ff3535,inset 0 0 8px #ff3535}
+.mr-motion-wheel--blue{border-color:#8edfff;box-shadow:0 0 9px #168cff,inset 0 0 8px #168cff}
+.mr-motion-wheel--green{border-color:#9dff9e;box-shadow:0 0 9px #27ff65,inset 0 0 8px #27ff65}
+.mr-motion-wheel--yellow{border-color:#ffe29a;box-shadow:0 0 9px #ffb52e,inset 0 0 8px #ffb52e}
+.mr-motion-wheel--purple{border-color:#f2a5ff;box-shadow:0 0 9px #c12dff,inset 0 0 8px #c12dff}
+.mr-motion-streak{
+  position:absolute;
+  display:block;
+  width:1.1%;
+  height:13%;
+  border-radius:999px;
+  opacity:0;
+  filter:blur(2px);
+  transform:rotate(19deg);
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.9),transparent);
+  animation:mr-speed-streak 1.35s linear infinite;
+}
+.mr-motion-streak--one{left:85%;top:40%;height:12%;background:linear-gradient(180deg,transparent,#ff4545,transparent);animation-delay:-.2s}
+.mr-motion-streak--two{left:77%;top:51%;height:15%;background:linear-gradient(180deg,transparent,#36baff,transparent);animation-delay:-.75s}
+.mr-motion-streak--three{left:70%;top:63%;height:16%;background:linear-gradient(180deg,transparent,#42ff78,transparent);animation-delay:-.45s}
+.mr-motion-streak--four{left:60%;top:75%;height:17%;background:linear-gradient(180deg,transparent,#ffcb3d,transparent);animation-delay:-1.05s}
+.mr-motion-streak--five{left:47%;top:84%;height:15%;background:linear-gradient(180deg,transparent,#e94dff,transparent);animation-delay:-.6s}
+.mr-exact-hotspot{
+  position:absolute;
+  z-index:3;
+  display:block;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  outline-offset:3px;
+}
+.mr-exact-hotspot:focus-visible{
+  outline:3px solid #fff;
+  box-shadow:0 0 0 6px #00cfff,0 0 22px #00cfff;
+}
+.mr-exact-top-register{left:75.37%;top:2.35%;width:10.74%;height:6.9%}
+.mr-exact-top-login{left:86.70%;top:2.35%;width:10.70%;height:6.9%}
+.mr-exact-main-register{left:3.20%;top:63.0%;width:19.75%;height:8.9%}
+.mr-exact-enter-arena{left:23.25%;top:63.0%;width:18.55%;height:8.9%}
+@keyframes mr-wheel-spin{to{rotate:360deg}}
+@keyframes mr-wheel-flash{from{opacity:.35}to{opacity:.78}}
+@keyframes mr-speed-streak{
+  0%{opacity:0;translate:0 -18px;scale:.65 1}
+  25%{opacity:.75}
+  100%{opacity:0;translate:0 55px;scale:1.15 1.2}
+}
+@media(max-aspect-ratio:1677/938){
+  .mr-exact-home{
+    display:block;
+    overflow-x:hidden;
+    overflow-y:auto;
+    min-height:100svh;
+  }
+  .mr-exact-artwork{
+    width:100vw;
+    max-height:none;
+    margin-inline:auto;
+  }
+  .mr-exact-reference{
+    width:100%;
+    height:auto;
+    object-fit:contain;
+  }
+}
+@media(max-width:600px){
+  .mr-exact-home::before{
+    background-position:center top;
+    filter:blur(30px) brightness(.42) saturate(1.2);
+  }
+  .mr-motion-wheel{border-width:1px;opacity:.48}
+  .mr-motion-streak{width:1.6%;filter:blur(1.5px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .mr-motion-wheel,.mr-motion-streak{animation:none!important}
+}
+
+
+/* Final viewport fit: remove the side gutters on wide laptop/desktop screens.
+   Tall screens keep the original 1677:938 artwork ratio and natural page scroll. */
+@media (min-aspect-ratio: 1677/938) {
+  .mr-exact-home {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .mr-exact-artwork {
+    width: 100vw;
+    height: 100svh;
+    max-height: 100svh;
+    aspect-ratio: auto;
+  }
+  .mr-exact-reference {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+}
+
+/* Rider cut-outs use the approved artwork itself, so the bike paint, suit,
+   number plates and lighting remain identical to the reference. The fixed
+   blurred underlay softens the original pixels while the foreground leans. */
+.mr-motion-rider {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+  backdrop-filter: blur(7px) brightness(.62) saturate(.88);
+  -webkit-backdrop-filter: blur(7px) brightness(.62) saturate(.88);
+  clip-path: var(--rider-clip);
+}
+.mr-motion-rider > i {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-image: url("/math-racing-reference.png");
+  background-repeat: no-repeat;
+  background-size: 100vw 55.93vw;
+  background-position: var(--rider-bg-x) var(--rider-bg-y);
+  clip-path: var(--rider-clip);
+  transform-origin: 50% 76%;
+  will-change: transform;
+  animation: mr-rider-lean 1.65s ease-in-out infinite;
+  filter: drop-shadow(0 4px 5px rgba(0,0,0,.45));
+}
+.mr-motion-rider--red {
+  left:81.7%;top:36.2%;width:6.6%;height:16%;
+  --rider-bg-x:-81.7vw;--rider-bg-y:-20.25vw;
+  --rider-clip:polygon(39% 5%,58% 0%,75% 7%,88% 18%,98% 35%,94% 52%,88% 67%,82% 83%,70% 99%,52% 100%,39% 91%,31% 78%,22% 66%,17% 48%,22% 30%,31% 17%);
+}
+.mr-motion-rider--blue {
+  left:74.2%;top:41.5%;width:7.5%;height:18.7%;
+  --rider-bg-x:-74.2vw;--rider-bg-y:-23.25vw;
+  --rider-clip:polygon(43% 5%,62% 0%,79% 8%,91% 22%,100% 42%,96% 60%,88% 76%,78% 94%,63% 100%,49% 96%,37% 84%,25% 68%,13% 51%,17% 33%,28% 17%);
+}
+.mr-motion-rider--green {
+  left:66.2%;top:49.6%;width:8.4%;height:20.8%;
+  --rider-bg-x:-66.2vw;--rider-bg-y:-27.75vw;
+  --rider-clip:polygon(42% 4%,58% 0%,75% 8%,88% 22%,99% 39%,96% 57%,88% 74%,80% 92%,67% 100%,51% 98%,40% 88%,31% 72%,19% 57%,16% 39%,27% 22%);
+}
+.mr-motion-rider--yellow {
+  left:57.5%;top:57%;width:9.9%;height:20.8%;
+  --rider-bg-x:-57.5vw;--rider-bg-y:-31.88vw;
+  --rider-clip:polygon(36% 2%,51% 0%,67% 8%,81% 19%,96% 34%,100% 51%,93% 66%,82% 82%,69% 100%,53% 98%,39% 89%,27% 75%,14% 62%,4% 48%,0% 31%,17% 18%);
+}
+.mr-motion-rider--purple {
+  left:43.5%;top:67.7%;width:12.5%;height:32%;
+  --rider-bg-x:-43.5vw;--rider-bg-y:-37.87vw;
+  --rider-clip:polygon(40% 1%,57% 0%,71% 7%,83% 17%,96% 29%,100% 43%,95% 59%,87% 74%,76% 89%,63% 100%,45% 100%,31% 93%,19% 81%,8% 65%,0% 48%,4% 30%,18% 15%);
+}
+@keyframes mr-rider-lean {
+  0%,100% { transform:translate3d(-.7%,0,0) rotate(-2.8deg) scale(1.005); }
+  25% { transform:translate3d(.8%,-.15%,0) rotate(2.7deg) scale(1.012); }
+  50% { transform:translate3d(-.5%,0,0) rotate(-2.4deg) scale(1.006); }
+  75% { transform:translate3d(.7%,-.1%,0) rotate(2.5deg) scale(1.01); }
+}
+.mr-motion-rider--red > i { animation-delay:-.15s; }
+.mr-motion-rider--blue > i { animation-delay:-.52s; }
+.mr-motion-rider--green > i { animation-delay:-.88s; }
+.mr-motion-rider--yellow > i { animation-delay:-1.22s; }
+.mr-motion-rider--purple > i { animation-delay:-.35s; }
+
+@media (min-aspect-ratio:1677/938) {
+  .mr-motion-rider--red { --rider-bg-y:-36.2svh; }
+  .mr-motion-rider--blue { --rider-bg-y:-41.5svh; }
+  .mr-motion-rider--green { --rider-bg-y:-49.6svh; }
+  .mr-motion-rider--yellow { --rider-bg-y:-57svh; }
+  .mr-motion-rider--purple { --rider-bg-y:-67.7svh; }
+  .mr-motion-rider > i { background-size:100vw 100svh; }
+}
+@media (max-width:600px) {
+  .mr-motion-rider { backdrop-filter:blur(3px) brightness(.78); -webkit-backdrop-filter:blur(3px) brightness(.78); }
+  .mr-motion-rider > i { animation-duration:1.9s; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .mr-motion-rider > i { animation:none!important; transform:none!important; }
+}
+
+
+/* === FINAL LAPTOP FIT + VISIBLE RIDER LEAN ===
+   Keep the artwork's native 1677:938 proportions. On wide laptop screens,
+   enlarge it to the full viewport width and crop only the vertical surplus.
+   This removes the side gutters without horizontally stretching the artwork. */
+@media (min-aspect-ratio: 1677/938) {
+  .mr-exact-home {
+    display: grid !important;
+    place-items: center !important;
+    overflow: hidden !important;
+    width: 100vw !important;
+    height: 100svh !important;
+  }
+  .mr-exact-artwork {
+    width: 100vw !important;
+    height: calc(100vw * 938 / 1677) !important;
+    max-height: none !important;
+    aspect-ratio: 1677 / 938 !important;
+    transform: translateY(calc((100svh - (100vw * 938 / 1677)) / 2)) !important;
+  }
+  .mr-exact-reference {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: fill !important;
+  }
+  .mr-motion-rider > i {
+    background-size: 100vw 55.9332vw !important;
+  }
+}
+/* The artwork already contains the wheels; animate the complete rider cut-outs,
+   not decorative rings placed over stationary motorcycles. */
+.mr-motion-wheel { display: none !important; }
+.mr-motion-rider {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform-origin: 50% 76%;
+}
+.mr-motion-rider > i {
+  animation: mr-rider-weave 2.15s ease-in-out infinite !important;
+  transform-origin: 50% 76% !important;
+  will-change: transform;
+}
+@keyframes mr-rider-weave {
+  0%, 100% { transform: translate3d(-1.6%, 0, 0) rotate(-8deg) scale(1.015); }
+  50% { transform: translate3d(1.6%, -0.8%, 0) rotate(8deg) scale(1.025); }
+}
+.mr-motion-rider--red > i { animation-delay: -.12s !important; }
+.mr-motion-rider--blue > i { animation-delay: -.55s !important; }
+.mr-motion-rider--green > i { animation-delay: -1.0s !important; }
+.mr-motion-rider--yellow > i { animation-delay: -1.45s !important; }
+.mr-motion-rider--purple > i { animation-delay: -1.85s !important; }
+@media (max-aspect-ratio: 1677/938) {
+  .mr-exact-artwork {
+    width: 100vw !important;
+    height: auto !important;
+    transform: none !important;
+  }
+  .mr-motion-rider > i {
+    background-size: 100vw 55.9332vw !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mr-motion-rider > i { animation: none !important; transform: none !important; }
+}
+
+/* Chromium-safe fixed ratio sizing (avoid CSS calc multiplication). */
+@media (min-aspect-ratio: 1677/938) {
+  .mr-exact-artwork {
+    height: 55.9332vw !important;
+    transform: translateY(calc((100svh - 55.9332vw) / 2)) !important;
+  }
+}
+
+/* === RESPONSIVE FINAL COMPOSITION ===
+   The reference is always shown at its full native ratio and fills the
+   viewport width. A softened copy of the same art fills any surplus area,
+   so no black/empty gutters appear and no part of the approved design is cut. */
+.mr-exact-home {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100svh !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  background: #02091c !important;
+}
+.mr-exact-home::before {
+  position: absolute !important;
+  inset: -34px !important;
+  background-image: url("/math-racing-reference.png") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  filter: blur(28px) brightness(.48) saturate(1.18) !important;
+  transform: scale(1.06) !important;
+  pointer-events: none !important;
+}
+.mr-exact-artwork {
+  position: relative !important;
+  z-index: 1 !important;
+  width: 100vw !important;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: 1677 / 938 !important;
+  overflow: hidden !important;
+  transform: none !important;
+}
+.mr-exact-reference {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: fill !important;
+}
+.mr-motion-rider > i {
+  background-size: 100vw 55.9332vw !important;
+  animation: mr-rider-race-weave 2.35s ease-in-out infinite !important;
+  will-change: transform;
+}
+.mr-motion-rider--red > i { background-position: -81.7vw -20.25vw !important; animation-delay: -.10s !important; }
+.mr-motion-rider--blue > i { background-position: -74.2vw -23.25vw !important; animation-delay: -.56s !important; }
+.mr-motion-rider--green > i { background-position: -66.2vw -27.75vw !important; animation-delay: -1.02s !important; }
+.mr-motion-rider--yellow > i { background-position: -57.5vw -31.88vw !important; animation-delay: -1.48s !important; }
+.mr-motion-rider--purple > i { background-position: -43.5vw -37.87vw !important; animation-delay: -1.94s !important; }
+@keyframes mr-rider-race-weave {
+  0%, 100% { transform: translate3d(-6%, 0, 0) rotate(-7deg) scale(1.015); }
+  50% { transform: translate3d(6%, -1%, 0) rotate(7deg) scale(1.025); }
+}
+.mr-motion-wheel { display: none !important; }
+@media (max-width: 600px) {
+  .mr-exact-home::before { filter: blur(22px) brightness(.42) saturate(1.12) !important; }
+  .mr-motion-rider > i { animation-duration: 2.7s !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mr-motion-rider > i { animation: none !important; transform: none !important; }
+  .mr-motion-streak { animation: none !important; opacity: .25 !important; }
+}
+
+
+/* ================================================================
+   MATH RACING — VERIFIED RESPONSIVE COMPOSITION + COMPLETE RIDER LEAN
+   Keep the source artwork at its exact 1677:938 ratio. The blurred
+   duplicate fills only the viewport surplus; the foreground is never
+   cropped, stretched, or enlarged past the viewport height.
+   ================================================================ */
+.mr-exact-home {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100svh !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  background: #02091c !important;
+}
+.mr-exact-home::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  inset: -36px !important;
+  pointer-events: none !important;
+  background-image: url("/math-racing-reference.png") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  filter: blur(30px) brightness(.46) saturate(1.12) !important;
+  transform: scale(1.06) !important;
+}
+.mr-exact-artwork {
+  position: relative !important;
+  z-index: 1 !important;
+  container-type: inline-size !important;
+  width: min(100vw, 178.78465svh) !important;
+  height: auto !important;
+  max-width: 100vw !important;
+  max-height: none !important;
+  aspect-ratio: 1677 / 938 !important;
+  flex: none !important;
+  margin: 0 auto !important;
+  overflow: visible !important;
+  transform: none !important;
+}
+.mr-exact-reference {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+}
+.mr-exact-motion {
+  position: absolute !important;
+  z-index: 2 !important;
+  inset: 0 !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+/* Do not clip the moving child twice. The old parent clip-path was
+   cutting the rider again while the inner image was leaning. */
+.mr-motion-rider {
+  overflow: visible !important;
+  clip-path: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: none !important;
+  pointer-events: none !important;
+}
+.mr-motion-rider::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -1.5% !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  clip-path: var(--rider-clip) !important;
+  -webkit-backdrop-filter: blur(9px) brightness(.43) saturate(.85) !important;
+  backdrop-filter: blur(9px) brightness(.43) saturate(.85) !important;
+}
+.mr-motion-rider > i {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  background-image: url("/math-racing-reference.png") !important;
+  background-repeat: no-repeat !important;
+  background-size: 100cqw 55.9332cqw !important;
+  background-position: var(--rider-bg-x) var(--rider-bg-y) !important;
+  clip-path: var(--rider-clip) !important;
+  -webkit-clip-path: var(--rider-clip) !important;
+  transform-origin: 50% 78% !important;
+  will-change: transform !important;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.38)) !important;
+  animation: mr-complete-rider-lean 2.55s ease-in-out infinite !important;
+}
+.mr-motion-rider--red {
+  --rider-bg-x: -81.7cqw !important;
+  --rider-bg-y: -20.25cqw !important;
+}
+.mr-motion-rider--blue {
+  --rider-bg-x: -74.2cqw !important;
+  --rider-bg-y: -23.25cqw !important;
+}
+.mr-motion-rider--green {
+  --rider-bg-x: -66.2cqw !important;
+  --rider-bg-y: -27.75cqw !important;
+}
+.mr-motion-rider--yellow {
+  --rider-bg-x: -57.5cqw !important;
+  --rider-bg-y: -31.88cqw !important;
+}
+.mr-motion-rider--purple {
+  --rider-bg-x: -43.5cqw !important;
+  --rider-bg-y: -37.87cqw !important;
+}
+@keyframes mr-complete-rider-lean {
+  0%, 100% { transform: translate3d(-1.8%, 0, 0) rotate(-4.2deg) scale(1.01); }
+  50% { transform: translate3d(1.8%, -.45%, 0) rotate(4.2deg) scale(1.015); }
+}
+.mr-motion-rider--red > i { animation-delay: -.12s !important; }
+.mr-motion-rider--blue > i { animation-delay: -.62s !important; }
+.mr-motion-rider--green > i { animation-delay: -1.12s !important; }
+.mr-motion-rider--yellow > i { animation-delay: -1.62s !important; }
+.mr-motion-rider--purple > i { animation-delay: -2.12s !important; }
+.mr-motion-wheel { display: none !important; }
+@media (max-width: 600px) {
+  .mr-exact-home::before {
+    filter: blur(22px) brightness(.42) saturate(1.1) !important;
+  }
+  .mr-motion-rider > i {
+    animation-duration: 3s !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mr-motion-rider > i {
+    animation: none !important;
+    transform: none !important;
+  }
+  .mr-motion-streak {
+    animation: none !important;
+    opacity: .18 !important;
+  }
+}
+
+
+/* Rider bounds corrected against the 1677x938 source: the yellow bike and
+   foreground purple bike need taller/wider extraction windows. */
+.mr-motion-rider--red {
+  left: 81.7% !important; top: 36.2% !important; width: 6.6% !important; height: 16.2% !important;
+  --rider-bg-x: -81.7cqw !important; --rider-bg-y: -20.25cqw !important;
+}
+.mr-motion-rider--blue {
+  left: 73.8% !important; top: 41.5% !important; width: 8.0% !important; height: 19.0% !important;
+  --rider-bg-x: -73.8cqw !important; --rider-bg-y: -23.25cqw !important;
+}
+.mr-motion-rider--green {
+  left: 65.6% !important; top: 49.6% !important; width: 9.0% !important; height: 21.0% !important;
+  --rider-bg-x: -65.6cqw !important; --rider-bg-y: -27.75cqw !important;
+}
+.mr-motion-rider--yellow {
+  left: 56.4% !important; top: 57.0% !important; width: 11.0% !important; height: 29.0% !important;
+  --rider-bg-x: -56.4cqw !important; --rider-bg-y: -31.88cqw !important;
+}
+.mr-motion-rider--purple {
+  left: 42.4% !important; top: 66.2% !important; width: 14.2% !important; height: 33.8% !important;
+  --rider-bg-x: -42.4cqw !important; --rider-bg-y: -37.05cqw !important;
+}
+/* Wider silhouette masks retain the full tires, fairings, arms and helmets. */
+.mr-motion-rider--red, .mr-motion-rider--blue,
+.mr-motion-rider--green, .mr-motion-rider--yellow,
+.mr-motion-rider--purple {
+  --rider-clip: polygon(
+    40% 0%, 60% 0%, 78% 7%, 92% 20%, 100% 39%,
+    98% 61%, 88% 82%, 72% 96%, 52% 100%,
+    32% 95%, 14% 82%, 2% 62%, 0% 40%, 9% 20%, 24% 7%
+  ) !important;
+}
+.mr-motion-rider::before {
+  inset: -2.5% !important;
+  clip-path: var(--rider-clip) !important;
+}
+.mr-motion-rider > i {
+  z-index: 1 !important;
+  clip-path: var(--rider-clip) !important;
+  -webkit-clip-path: var(--rider-clip) !important;
+  animation-name: mr-complete-rider-lean !important;
+  animation-duration: 2.7s !important;
+}
+
+/* Keep each extracted foreground crop registered to its enlarged source window. */
+.mr-motion-rider--red > i { background-position: -81.7cqw -20.25cqw !important; }
+.mr-motion-rider--blue > i { background-position: -73.8cqw -23.25cqw !important; }
+.mr-motion-rider--green > i { background-position: -65.6cqw -27.75cqw !important; }
+.mr-motion-rider--yellow > i { background-position: -56.4cqw -31.88cqw !important; }
+.mr-motion-rider--purple > i { background-position: -42.4cqw -37.05cqw !important; }
+
+
+/* ================================================================
+   MATH RACING — FINAL VIEWPORT + RIDER MOTION CORRECTION
+   Fit the whole 1677:938 artwork inside the *visible* browser viewport.
+   Fill any unused viewport area with a brightened, blurred copy of the
+   same artwork; never crop the logo, header buttons, finish gate or bikes.
+   ================================================================ */
+.mr-exact-home {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  background: #02091c !important;
+}
+.mr-exact-home::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  inset: -32px !important;
+  pointer-events: none !important;
+  background-image: url("/math-racing-reference.png") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  filter: blur(22px) brightness(.62) saturate(1.28) !important;
+  transform: scale(1.05) !important;
+}
+.mr-exact-artwork {
+  position: relative !important;
+  z-index: 1 !important;
+  container-type: inline-size !important;
+  width: min(100vw, 178.78465dvh) !important;
+  height: auto !important;
+  max-width: 100vw !important;
+  max-height: 100dvh !important;
+  aspect-ratio: 1677 / 938 !important;
+  flex: none !important;
+  margin: 0 auto !important;
+  overflow: visible !important;
+  transform: none !important;
+}
+.mr-exact-reference {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+}
+.mr-exact-motion {
+  position: absolute !important;
+  z-index: 2 !important;
+  inset: 0 !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+.mr-motion-wheel { display: none !important; }
+
+/* Each animated layer uses a full rider-and-bike source window. The blur
+   underlay masks the stationary copy while the complete crop leans as one
+   object around the rear-wheel contact area. */
+.mr-motion-rider {
+  position: absolute !important;
+  z-index: 2 !important;
+  display: block !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  clip-path: var(--rider-clip) !important;
+  -webkit-clip-path: var(--rider-clip) !important;
+  transform-origin: 50% 84% !important;
+  animation: mr-whole-bike-weave 2.65s ease-in-out infinite !important;
+  will-change: transform;
+}
+.mr-motion-rider::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -1.5% !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  clip-path: var(--rider-clip) !important;
+  -webkit-clip-path: var(--rider-clip) !important;
+  backdrop-filter: blur(13px) brightness(.38) saturate(.78) !important;
+  -webkit-backdrop-filter: blur(13px) brightness(.38) saturate(.78) !important;
+}
+.mr-motion-rider > i {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  display: block !important;
+  background-image: url("/math-racing-reference.png") !important;
+  background-repeat: no-repeat !important;
+  background-size: 100cqw 55.9332cqw !important;
+  background-position: var(--rider-bg-x) var(--rider-bg-y) !important;
+  clip-path: var(--rider-clip) !important;
+  -webkit-clip-path: var(--rider-clip) !important;
+  transform-origin: 50% 84% !important;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)) !important;
+  will-change: transform;
+}
+.mr-motion-rider--red {
+  left: 80.2% !important; top: 36.0% !important; width: 10.2% !important; height: 18.4% !important;
+  --rider-bg-x: -80.2cqw !important; --rider-bg-y: -20.13cqw !important;
+  --rider-clip: polygon(42% 0%,61% 3%,77% 13%,91% 27%,100% 43%,96% 60%,87% 77%,76% 94%,61% 100%,45% 98%,31% 89%,19% 76%,8% 61%,3% 45%,12% 28%,26% 12%) !important;
+}
+.mr-motion-rider--blue {
+  left: 71.4% !important; top: 41.0% !important; width: 13.0% !important; height: 20.8% !important;
+  --rider-bg-x: -71.4cqw !important; --rider-bg-y: -22.93cqw !important;
+  --rider-clip: polygon(39% 0%,59% 3%,77% 13%,91% 29%,100% 46%,95% 64%,85% 82%,70% 98%,54% 100%,39% 94%,25% 82%,12% 67%,2% 49%,8% 30%,23% 13%) !important;
+}
+.mr-motion-rider--green {
+  left: 64.0% !important; top: 49.0% !important; width: 13.5% !important; height: 24.5% !important;
+  --rider-bg-x: -64.0cqw !important; --rider-bg-y: -27.41cqw !important;
+  --rider-clip: polygon(39% 0%,58% 3%,76% 13%,91% 28%,100% 45%,96% 64%,86% 82%,72% 97%,55% 100%,39% 94%,24% 82%,11% 66%,1% 48%,8% 29%,23% 12%) !important;
+}
+.mr-motion-rider--yellow {
+  left: 53.5% !important; top: 57.0% !important; width: 17.0% !important; height: 31.5% !important;
+  --rider-bg-x: -53.5cqw !important; --rider-bg-y: -31.88cqw !important;
+  --rider-clip: polygon(38% 0%,55% 2%,72% 10%,87% 23%,98% 39%,100% 56%,92% 73%,79% 89%,65% 100%,49% 99%,34% 91%,20% 78%,8% 63%,0% 46%,11% 28%,25% 12%) !important;
+}
+.mr-motion-rider--purple {
+  left: 40.0% !important; top: 66.0% !important; width: 20.0% !important; height: 34.0% !important;
+  --rider-bg-x: -40.0cqw !important; --rider-bg-y: -36.91cqw !important;
+  --rider-clip: polygon(38% 0%,56% 1%,73% 9%,88% 22%,99% 39%,100% 56%,92% 73%,79% 89%,64% 100%,47% 100%,31% 93%,17% 81%,5% 65%,0% 47%,9% 29%,24% 12%) !important;
+}
+@keyframes mr-whole-bike-weave {
+  0%, 100% { transform: translate3d(-1.7%, 0, 0) rotate(-5.5deg); }
+  50% { transform: translate3d(1.7%, -.35%, 0) rotate(5.5deg); }
+}
+.mr-motion-rider--red { animation-delay: -.10s !important; }
+.mr-motion-rider--blue { animation-delay: -.60s !important; }
+.mr-motion-rider--green { animation-delay: -1.10s !important; }
+.mr-motion-rider--yellow { animation-delay: -1.60s !important; }
+.mr-motion-rider--purple { animation-delay: -2.10s !important; }
+
+@media (max-width: 600px) {
+  .mr-exact-home::before {
+    filter: blur(20px) brightness(.68) saturate(1.3) !important;
+    background-position: center center !important;
+  }
+  .mr-motion-rider { animation-duration: 3.1s !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mr-motion-rider { animation: none !important; transform: none !important; }
+  .mr-motion-streak { animation: none !important; opacity: .16 !important; }
+}
+
+
+/* ================================================================
+   HOTFIX — remove the dark cutout mask that was turning the front
+   three riders into black silhouettes. Keep the source pixels bright,
+   animate only each rider crop, and add a restrained rear-lamp pulse.
+   ================================================================ */
+.mr-motion-rider::before {
+  content: none !important;
+  display: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.mr-motion-rider {
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+  overflow: visible !important;
+  transform-origin: 50% 82% !important;
+}
+.mr-motion-rider > i {
+  clip-path: var(--rider-clip) !important;
+  -webkit-clip-path: var(--rider-clip) !important;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.28)) !important;
+  animation: mr-whole-bike-weave-fixed 2.8s ease-in-out infinite !important;
+}
+@keyframes mr-whole-bike-weave-fixed {
+  0%, 100% { transform: translate3d(-8%, 0, 0) rotate(-4.2deg); }
+  50% { transform: translate3d(8%, -.25%, 0) rotate(4.2deg); }
+}
+.mr-motion-rider--red > i { animation-delay: -.08s !important; }
+.mr-motion-rider--blue > i { animation-delay: -.58s !important; }
+.mr-motion-rider--green > i { animation-delay: -1.08s !important; }
+.mr-motion-rider--yellow > i { animation-delay: -1.58s !important; }
+.mr-motion-rider--purple > i { animation-delay: -2.08s !important; }
+
+/* Brake-light glow is confined to the tail section of each moving rider. */
+.mr-motion-rider > i::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 39% !important;
+  bottom: 15% !important;
+  width: 22% !important;
+  height: 13% !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
+  background: radial-gradient(ellipse, rgba(255,35,48,.98) 0%, rgba(255,35,48,.62) 30%, rgba(255,25,42,0) 76%) !important;
+  filter: blur(2px) !important;
+  opacity: .12 !important;
+  animation: mr-brake-lamp-pulse 1.15s steps(2,end) infinite !important;
+}
+@keyframes mr-brake-lamp-pulse {
+  0%, 42% { opacity: .12; }
+  43%, 100% { opacity: 1; }
+}
+.mr-motion-rider--red > i::after { animation-delay: -.1s !important; }
+.mr-motion-rider--blue > i::after { animation-delay: -.32s !important; }
+.mr-motion-rider--green > i::after { animation-delay: -.54s !important; }
+.mr-motion-rider--yellow > i::after { animation-delay: -.76s !important; }
+.mr-motion-rider--purple > i::after { animation-delay: -.98s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .mr-motion-rider > i,
+  .mr-motion-rider > i::after {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+
+/* === FINAL TAIL-LAMP PASS: preserve the approved artwork, pulse only at
+   the five existing rear lamps, and keep rider weave restrained. === */
+.mr-motion-rider > i {
+  animation: mr-whole-bike-weave-fixed 2.8s ease-in-out infinite !important;
+}
+@keyframes mr-whole-bike-weave-fixed {
+  0%, 100% { transform: translate3d(-2%, 0, 0) rotate(-2deg); }
+  50% { transform: translate3d(2%, -.15%, 0) rotate(2deg); }
+}
+
+/* Each glow is registered to the rear lamp in the reference artwork.
+   It is a soft light bloom, not a replacement bulb or a dark cutout. */
+.mr-motion-rider > i::after {
+  content: "" !important;
+  position: absolute !important;
+  left: var(--mr-lamp-x, 42%) !important;
+  top: var(--mr-lamp-y, 40%) !important;
+  bottom: auto !important;
+  width: var(--mr-lamp-w, 22%) !important;
+  height: var(--mr-lamp-h, 13%) !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
+  background: radial-gradient(ellipse,
+    rgba(255, 52, 62, .88) 0%,
+    rgba(255, 32, 48, .48) 34%,
+    rgba(255, 25, 42, 0) 76%) !important;
+  mix-blend-mode: screen !important;
+  filter: blur(2px) !important;
+  opacity: .12 !important;
+  animation: mr-real-brake-pulse 1.35s ease-in-out infinite !important;
+}
+@keyframes mr-real-brake-pulse {
+  0%, 38% { opacity: .12; filter: blur(2px); }
+  48%, 72% { opacity: .82; filter: blur(3px); }
+  82%, 100% { opacity: .18; filter: blur(2px); }
+}
+
+/* Positions are local to each complete rider crop, not to the track. */
+.mr-motion-rider--red {
+  --mr-lamp-x: 39% !important; --mr-lamp-y: 37% !important;
+  --mr-lamp-w: 24% !important; --mr-lamp-h: 15% !important;
+}
+.mr-motion-rider--blue {
+  --mr-lamp-x: 49% !important; --mr-lamp-y: 43% !important;
+  --mr-lamp-w: 22% !important; --mr-lamp-h: 14% !important;
+}
+.mr-motion-rider--green {
+  --mr-lamp-x: 46% !important; --mr-lamp-y: 37% !important;
+  --mr-lamp-w: 23% !important; --mr-lamp-h: 14% !important;
+}
+.mr-motion-rider--yellow {
+  --mr-lamp-x: 49% !important; --mr-lamp-y: 34% !important;
+  --mr-lamp-w: 23% !important; --mr-lamp-h: 14% !important;
+}
+.mr-motion-rider--purple {
+  --mr-lamp-x: 42% !important; --mr-lamp-y: 40% !important;
+  --mr-lamp-w: 22% !important; --mr-lamp-h: 14% !important;
+}
+.mr-motion-rider--red > i::after { animation-delay: -.08s !important; }
+.mr-motion-rider--blue > i::after { animation-delay: -.34s !important; }
+.mr-motion-rider--green > i::after { animation-delay: -.60s !important; }
+.mr-motion-rider--yellow > i::after { animation-delay: -.86s !important; }
+.mr-motion-rider--purple > i::after { animation-delay: -1.12s !important; }
+
+@media (max-width: 600px) {
+  .mr-motion-rider > i { animation-duration: 3.1s !important; }
+  .mr-motion-rider > i::after { filter: blur(1.5px) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mr-motion-rider > i { animation: none !important; transform: none !important; }
+  .mr-motion-rider > i::after { animation: none !important; opacity: .4 !important; }
+}

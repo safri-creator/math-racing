@@ -56,7 +56,7 @@ test("certificate issuance and QR verification are server-side",async()=>{
 
 test("username login is rate-limited and service-role credentials stay server-side",async()=>{
  const edge=await read("supabase/functions/login-with-identifier/index.ts");
- const login=await read("src/app/login/page.tsx");
+ const login=await read("src/components/auth/LoginForm.tsx");
  has(edge,"auth.signInWithPassword");
  has(edge,'from("login_attempts")');
  has(edge,'.eq("succeeded",false)');
@@ -124,4 +124,130 @@ test("a student cannot replace an unanswered active question by switching catego
  has(student,"async function getQuestion(level:string,force=false)");
  has(student,"(question&&!force)");
  has(student,"Boolean(question)||player?.status!==\"playing\"");
+});
+
+
+test("role-specific sign-in checks the database role before opening a dashboard",async()=>{
+ const form=await read("src/components/auth/LoginForm.tsx");
+ const routes=await read("src/app/login/[role]/page.tsx");
+ has(form,"profile.role !== expectedRole");
+ has(form,"await sb.auth.signOut()");
+ has(routes,'role === "student"');
+ has(routes,'role === "teacher"');
+ has(routes,'role === "admin"');
+});
+
+test("teacher Live Race provides an event picker when opened from the sidebar",async()=>{
+ const live=await read("src/app/teacher/live/LivePageClient.tsx");
+ has(live,'aria-label="Pilih event untuk dipantau"');
+ has(live,'router.replace("/teacher/live?event=" + data[0].id)');
+});
+
+
+test("landing page uses the approved full reference artwork and keeps all entry routes functional",async()=>{
+ const page=await read("src/app/page.tsx");
+ const css=await read("src/app/globals.css");
+ const artwork=await read("public/math-racing-reference.png");
+ has(page,'src="/math-racing-reference.png"');
+ has(page,'href="/register"');
+ has(page,'href="/roles"');
+ has(page,'aria-label="Daftar"');
+ has(page,'aria-label="Login"');
+ has(page,'aria-label="Daftar sekarang"');
+ has(page,'aria-label="Masuk ke arena"');
+ has(css,"aspect-ratio:1677 / 938");
+ has(css,".mr-exact-top-register");
+ has(css,".mr-exact-top-login");
+ has(css,".mr-exact-main-register");
+ has(css,".mr-exact-enter-arena");
+ assert.ok(artwork.length>1000000,"full-resolution reference image must be committed");
+});
+
+test("landing reference image preserves the original 1677x938 canvas and accessible hotspots",async()=>{
+ const page=await read("src/app/page.tsx");
+ const css=await read("src/app/globals.css");
+ has(page,"fetchPriority=\"high\"");
+ has(page,'alt="MATH RACING — Race Your Brain, Be The Champion"');
+ has(css,".mr-exact-hotspot:focus-visible");
+ has(css,"object-fit:fill");
+ has(css,"width:min(100vw,178.78465vh)");
+});
+
+test("3D homepage arena has sunset sky, crowd, illuminated chevrons and a full finish gantry",async()=>{
+ const scene=await read("src/components/racing/RacingScene.tsx");
+ has(scene,"function ArenaSky()");
+ has(scene,"function StadiumCrowd()");
+ has(scene,"<StadiumCrowd />");
+ has(scene,"Long colored light reflections on the wet asphalt");
+ has(scene,"LED cyan chevrons along both track barriers");
+ has(scene,"Championship flags above the grandstands");
+ has(scene,"finish-check-");
+ has(scene,"mr-ref-finish-banner");
+});
+
+test("showcase leaderboard labels are anchored to each 3D motorcycle, not fixed screen coordinates",async()=>{
+ const page=await read("src/app/page.tsx");
+ const scene=await read("src/components/racing/RacingScene.tsx");
+ assert.ok(!page.includes("mr-ref-racer-labels"),"fixed-position overlay labels must not be used");
+ has(scene,'className={"mr-ref-racer-label " + (rank === 1 ? "leader" : "")}');
+ has(scene,'<Html position={[0, 2.55, -0.12]} center>');
+ has(scene,"Math.max(0, Math.min(100, progress))");
+});
+
+
+test("desktop homepage stays fully visible at laptop heights and the hero is not dimmed by the frame overlay",async()=>{
+ const css=await read("src/app/globals.css");
+ has(css,".mr-ref-frame:after{z-index:1!important}");
+ has(css,".mr-ref-hero{z-index:2!important}");
+ has(css,".mr-ref-frame{height:100svh!important;min-height:0!important}");
+ has(css,"@media(min-width:761px) and (max-height:820px)");
+ has(css,".mr-ref-features article{");
+});
+
+test("3D showcase sky remains visible beyond the scene fog and riders are spread toward the foreground",async()=>{
+ const scene=await read("src/components/racing/RacingScene.tsx");
+ has(scene,"depthWrite={false} fog={false}");
+ has(scene,"const z = -12 - (Math.min(100, Math.max(0, progress)) - 40) * 2.2;");
+ has(scene,"new THREE.Vector3(0, 7.0, 21)");
+ has(scene,"new THREE.Vector3(0, 1.05, -40)");
+});
+
+
+test("desktop hero scales proportionally to the 1677x938 reference at common laptop viewport heights",async()=>{
+ const css=await read("src/app/globals.css");
+ has(css,"grid-template-columns:minmax(0,42%) minmax(0,58%)!important");
+ has(css,"font-size:clamp(42px,min(4.55vw,8.1vh),78px)!important");
+ has(css,"font-size:clamp(16px,min(1.68vw,2.95vh),28px)!important");
+ has(css,"min-height:clamp(48px,min(7.9vh,4.4vw),74px)!important");
+ has(css,"min-height:clamp(70px,min(12.4vh,6.9vw),116px)!important");
+ has(css,"height:clamp(44px,min(6.6vh,3.7vw),62px)!important");
+});
+
+
+test("3D arena track renders immediately without waiting for remote HDR or motorcycle assets",async()=>{
+ const scene=await read("src/components/racing/RacingScene.tsx");
+ const core=scene.slice(scene.indexOf("{/* Keep the core arena synchronous"),scene.indexOf("</Canvas>"));
+ has(core,"<Track />");
+ has(core,"<CameraRig riders={defaults} showcase={showcase} />");
+ has(core,"<Suspense fallback={null}><Environment preset=\"night\" /></Suspense>");
+ assert.ok(!core.startsWith("<Suspense fallback={null}>"),"the entire scene must not be wrapped in a remote-asset suspense boundary");
+ has(core,"<Suspense fallback={<Bike {...r} showcase />}>");
+});
+
+
+test("showcase 3D composition keeps the proven camera, sky and procedural rider fallback",async()=>{
+ const scene=await read("src/components/racing/RacingScene.tsx");
+ has(scene,"new THREE.SphereGeometry(150, 48, 32)");
+ has(scene,"const z = -12 - (Math.min(100, Math.max(0, progress)) - 40) * 2.2;");
+ has(scene,"scale={1.95}");
+ has(scene,"fov: showcase ? 44 : 60");
+ has(scene,"fov={showcase ? 44 : 60}");
+ has(scene,"new THREE.Vector3(0, 1.05, -40)");
+});
+
+test("desktop hero copy gutter and CTA width follow the reference image margins",async()=>{
+ const css=await read("src/app/globals.css");
+ has(css,".mr-ref-copy{padding-left:3.3vw!important}");
+ has(css,"transform:scaleX(1.08);transform-origin:left center");
+ has(css,"font-size:clamp(13px,min(1.6vw,2.7vh),24px)!important");
 });

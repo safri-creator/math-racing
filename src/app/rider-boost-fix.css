@@ -1,0 +1,88 @@
+/* MATH RACING — pixel-registered brake lamp for motorcycle #46.
+   The reference artwork itself remains unchanged and fully static. */
+.mr-exact-motion {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 3 !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+
+.mr-brake-light {
+  position: absolute !important;
+  display: block !important;
+  z-index: 4 !important;
+  width: 3.25% !important;
+  height: 3.05% !important;
+  min-width: 18px !important;
+  min-height: 14px !important;
+  transform: translate(-50%, -50%) !important;
+  border-radius: 34% 34% 38% 38% / 40% 40% 32% 32% !important;
+  pointer-events: none !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  /* The dark phase hides the always-lit lamp baked into the reference image. */
+  background:
+    radial-gradient(ellipse at 50% 45%,
+      rgba(15, 8, 12, 1) 0%,
+      rgba(17, 8, 13, .99) 58%,
+      rgba(19, 8, 13, .90) 78%,
+      rgba(19, 8, 13, 0) 100%) !important;
+  box-shadow: inset 0 0 4px rgba(0,0,0,.72) !important;
+  filter: brightness(.72) !important;
+  animation: mr-brake-46-real-blink .95s steps(1, end) infinite !important;
+  animation-play-state: running !important;
+  will-change: background, box-shadow, filter !important;
+}
+
+/* A single red LED pulse: clearly OFF, then bright red with a compact halo. */
+@keyframes mr-brake-46-real-blink {
+  0%, 49.9% {
+    background:
+      radial-gradient(ellipse at 50% 45%,
+        rgba(13, 7, 11, 1) 0%,
+        rgba(16, 7, 12, .99) 58%,
+        rgba(19, 8, 13, .88) 80%,
+        rgba(19, 8, 13, 0) 100%);
+    box-shadow: inset 0 0 4px rgba(0,0,0,.78);
+    filter: brightness(.72);
+  }
+  50%, 100% {
+    background:
+      radial-gradient(ellipse at 50% 43%,
+        rgba(255, 255, 242, 1) 0%,
+        rgba(255, 112, 104, 1) 18%,
+        rgba(255, 34, 48, 1) 43%,
+        rgba(239, 0, 29, .92) 61%,
+        rgba(255, 0, 28, .22) 82%,
+        rgba(255, 0, 28, 0) 100%);
+    box-shadow:
+      0 0 4px 2px rgba(255, 30, 42, .98),
+      0 0 10px 4px rgba(255, 20, 38, .82),
+      0 0 17px 7px rgba(255, 0, 35, .42);
+    filter: brightness(1.38) saturate(1.12);
+  }
+}
+
+/* No other rider, light, track, text, or page element is animated by this file. */
+.mr-brake-light--yellow {
+  animation: mr-brake-46-real-blink .95s steps(1, end) infinite !important;
+  animation-play-state: running !important;
+}
+
+@media (max-width: 600px) {
+  .mr-brake-light {
+    width: 3.25% !important;
+    height: 3.05% !important;
+    min-width: 13px !important;
+    min-height: 10px !important;
+  }
+}
+
+/* Keep the specifically requested brake signal active even under reduced-motion settings. */
+@media (prefers-reduced-motion: reduce) {
+  .mr-brake-light--yellow {
+    animation: mr-brake-46-real-blink .95s steps(1, end) infinite !important;
+    animation-play-state: running !important;
+  }
+}
