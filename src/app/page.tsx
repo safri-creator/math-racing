@@ -1,8 +1,8 @@
 import Link from "next/link";
 
-// The approved artwork already contains all five motorcycles.
-// Only the rear brake lamp of yellow motorcycle #46 receives a light overlay.
-const brakeLights = [{ id: "yellow", x: 61.85, y: 69.1 }];
+// The approved artwork remains the single, static landing-page image.
+// This one overlay is registered to the original rear lamp on motorcycle #46.
+const brakeLights = [{ id: "yellow", x: 61.36, y: 69.4 }];
 
 export default function LandingPage() {
   return (
