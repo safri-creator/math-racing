@@ -1933,3 +1933,69 @@ button:disabled{cursor:not-allowed}
   .mr-motion-rider { animation: none !important; transform: none !important; }
   .mr-motion-streak { animation: none !important; opacity: .16 !important; }
 }
+
+
+/* ================================================================
+   HOTFIX — remove the dark cutout mask that was turning the front
+   three riders into black silhouettes. Keep the source pixels bright,
+   animate only each rider crop, and add a restrained rear-lamp pulse.
+   ================================================================ */
+.mr-motion-rider::before {
+  content: none !important;
+  display: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.mr-motion-rider {
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+  overflow: visible !important;
+  transform-origin: 50% 82% !important;
+}
+.mr-motion-rider > i {
+  clip-path: var(--rider-clip) !important;
+  -webkit-clip-path: var(--rider-clip) !important;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,.28)) !important;
+  animation: mr-whole-bike-weave-fixed 2.8s ease-in-out infinite !important;
+}
+@keyframes mr-whole-bike-weave-fixed {
+  0%, 100% { transform: translate3d(-8%, 0, 0) rotate(-4.2deg); }
+  50% { transform: translate3d(8%, -.25%, 0) rotate(4.2deg); }
+}
+.mr-motion-rider--red > i { animation-delay: -.08s !important; }
+.mr-motion-rider--blue > i { animation-delay: -.58s !important; }
+.mr-motion-rider--green > i { animation-delay: -1.08s !important; }
+.mr-motion-rider--yellow > i { animation-delay: -1.58s !important; }
+.mr-motion-rider--purple > i { animation-delay: -2.08s !important; }
+
+/* Brake-light glow is confined to the tail section of each moving rider. */
+.mr-motion-rider > i::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 39% !important;
+  bottom: 15% !important;
+  width: 22% !important;
+  height: 13% !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
+  background: radial-gradient(ellipse, rgba(255,35,48,.98) 0%, rgba(255,35,48,.62) 30%, rgba(255,25,42,0) 76%) !important;
+  filter: blur(2px) !important;
+  opacity: .12 !important;
+  animation: mr-brake-lamp-pulse 1.15s steps(2,end) infinite !important;
+}
+@keyframes mr-brake-lamp-pulse {
+  0%, 42% { opacity: .12; }
+  43%, 100% { opacity: 1; }
+}
+.mr-motion-rider--red > i::after { animation-delay: -.1s !important; }
+.mr-motion-rider--blue > i::after { animation-delay: -.32s !important; }
+.mr-motion-rider--green > i::after { animation-delay: -.54s !important; }
+.mr-motion-rider--yellow > i::after { animation-delay: -.76s !important; }
+.mr-motion-rider--purple > i::after { animation-delay: -.98s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .mr-motion-rider > i,
+  .mr-motion-rider > i::after {
+    animation: none !important;
+    transform: none !important;
+  }
+}
