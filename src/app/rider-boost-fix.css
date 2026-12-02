@@ -1,66 +1,66 @@
 /* MATH RACING — preserve the approved reference artwork pixel-for-pixel.
    The only animated element on this landing page is motorcycle #46's rear lamp. */
 .mr-exact-motion {
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 3 !important;
-  overflow: visible !important;
-  pointer-events: none !important;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
 }
 
 .mr-brake-light {
-  position: absolute !important;
-  display: block !important;
-  z-index: 4 !important;
-  width: 1.8% !important;
-  height: 1.2% !important;
-  min-width: 8px !important;
-  min-height: 5px !important;
-  transform: translate(-50%, -50%) !important;
-  border-radius: 50% !important;
-  pointer-events: none !important;
+  position: absolute;
+  display: block;
+  z-index: 4;
+  width: 1.8%;
+  height: 1.2%;
+  min-width: 8px;
+  min-height: 5px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
   background: radial-gradient(ellipse at center,
     rgba(255,255,255,1) 0%,
     rgba(255,55,65,1) 28%,
     rgba(255,0,30,.9) 58%,
-    rgba(255,0,25,0) 100%) !important;
-  mix-blend-mode: screen !important;
-  opacity: .08 !important;
-  filter: blur(1px) !important;
-  box-shadow: 0 0 2px 1px rgba(255,35,48,.25) !important;
-  will-change: opacity, filter, box-shadow !important;
-  animation: mr-brake-46-clear-blink .72s steps(1, end) infinite !important;
-  animation-play-state: running !important;
+    rgba(255,0,25,0) 100%);
+  mix-blend-mode: screen;
+  opacity: .08;
+  filter: blur(1px);
+  box-shadow: 0 0 2px 1px rgba(255,35,48,.25);
+  will-change: opacity, filter, box-shadow;
+  animation: mr-brake-46-clear-blink .72s steps(1, end) infinite;
+  animation-play-state: running;
 }
 
 /* A clear OFF/ON flash so the blink is visible even on bright artwork. */
 @keyframes mr-brake-46-clear-blink {
   0%, 47% {
-    opacity: .06 !important;
-    filter: brightness(.65) blur(.6px) !important;
-    box-shadow: 0 0 1px 0 rgba(255,20,35,.12) !important;
+    opacity: .06;
+    filter: brightness(.65) blur(.6px);
+    box-shadow: 0 0 1px 0 rgba(255,20,35,.12);
   }
   48%, 100% {
-    opacity: 1 !important;
-    filter: brightness(2.1) blur(1.25px) !important;
+    opacity: 1;
+    filter: brightness(2.1) blur(1.25px);
     box-shadow:
       0 0 7px 3px rgba(255,35,48,1),
       0 0 16px 7px rgba(255,20,38,.9),
-      0 0 25px 10px rgba(255,0,35,.55) !important;
+      0 0 25px 10px rgba(255,0,35,.55);
   }
 }
 
 /* Only the yellow #46 motorcycle has a lamp overlay. */
 .mr-brake-light--yellow {
-  animation-delay: 0s !important;
+  animation-delay: 0s;
 }
 
 @media (max-width: 600px) {
   .mr-brake-light {
-    width: 2.2% !important;
-    height: 1.45% !important;
-    min-width: 6px !important;
-    min-height: 4px !important;
+    width: 2.2%;
+    height: 1.45%;
+    min-width: 6px;
+    min-height: 4px;
   }
 }
 
@@ -69,7 +69,7 @@
    No other part of the page receives an animation. */
 @media (prefers-reduced-motion: reduce) {
   .mr-brake-light {
-    animation: mr-brake-46-clear-blink .72s steps(1, end) infinite !important;
-    animation-play-state: running !important;
+    animation: mr-brake-46-clear-blink .72s steps(1, end) infinite;
+    animation-play-state: running;
   }
 }
