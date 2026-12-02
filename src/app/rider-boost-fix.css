@@ -1,36 +1,36 @@
 /* MATH RACING — preserve the approved reference artwork pixel-for-pixel.
    The only animated element on this landing page is motorcycle #46's rear lamp. */
 .mr-exact-motion {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  overflow: visible;
-  pointer-events: none;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 3 !important;
+  overflow: visible !important;
+  pointer-events: none !important;
 }
 
 .mr-brake-light {
-  position: absolute;
-  display: block;
-  z-index: 4;
-  width: 1.8%;
-  height: 1.2%;
-  min-width: 8px;
-  min-height: 5px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  pointer-events: none;
+  position: absolute !important;
+  display: block !important;
+  z-index: 4 !important;
+  width: 1.8% !important;
+  height: 1.2% !important;
+  min-width: 8px !important;
+  min-height: 5px !important;
+  transform: translate(-50%, -50%) !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
   background: radial-gradient(ellipse at center,
     rgba(255,255,255,1) 0%,
     rgba(255,55,65,1) 28%,
     rgba(255,0,30,.9) 58%,
-    rgba(255,0,25,0) 100%);
-  mix-blend-mode: screen;
-  opacity: .08;
-  filter: blur(1px);
-  box-shadow: 0 0 2px 1px rgba(255,35,48,.25);
-  will-change: opacity, filter, box-shadow;
-  animation: mr-brake-46-clear-blink .72s steps(1, end) infinite;
-  animation-play-state: running;
+    rgba(255,0,25,0) 100%) !important;
+  mix-blend-mode: screen !important;
+  opacity: .08 !important;
+  filter: blur(1px) !important;
+  box-shadow: 0 0 2px 1px rgba(255,35,48,.25) !important;
+  will-change: opacity, filter, box-shadow !important;
+  animation: mr-brake-46-clear-blink .72s steps(1, end) infinite !important;
+  animation-play-state: running !important;
 }
 
 /* A clear OFF/ON flash so the blink is visible even on bright artwork. */
@@ -52,24 +52,22 @@
 
 /* Only the yellow #46 motorcycle has a lamp overlay. */
 .mr-brake-light--yellow {
-  animation-delay: 0s;
+  animation-delay: 0s !important;
 }
 
 @media (max-width: 600px) {
   .mr-brake-light {
-    width: 2.2%;
-    height: 1.45%;
-    min-width: 6px;
-    min-height: 4px;
+    width: 2.2% !important;
+    height: 1.45% !important;
+    min-width: 6px !important;
+    min-height: 4px !important;
   }
 }
 
-/* The user explicitly requires this brake-light blink; do not let the
-   operating-system reduced-motion preference disable this one lamp.
-   No other part of the page receives an animation. */
+/* Keep this one requested lamp blinking even when reduced-motion is enabled. */
 @media (prefers-reduced-motion: reduce) {
   .mr-brake-light {
-    animation: mr-brake-46-clear-blink .72s steps(1, end) infinite;
-    animation-play-state: running;
+    animation: mr-brake-46-clear-blink .72s steps(1, end) infinite !important;
+    animation-play-state: running !important;
   }
 }
