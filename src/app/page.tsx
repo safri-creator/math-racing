@@ -2,7 +2,7 @@ import Link from "next/link";
 
 // The approved artwork already contains all five motorcycles.
 // Only the rear brake lamp of yellow motorcycle #46 receives a light overlay.
-const brakeLights = [{ id: "yellow", x: 60.75, y: 68.75 }];
+const brakeLights = [{ id: "yellow", x: 61.85, y: 69.1 }];
 
 export default function LandingPage() {
   return (
