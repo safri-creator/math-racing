@@ -1,92 +1,79 @@
-/* MATH RACING — clean exhaust flames; keep the reference artwork untouched. */
-.mr-motion-cleanup--yellow {
-  display: none !important;
-}
-
-/* Move the complete rider crop and its exhaust together, without a second
-   moving layer or any filled mask over the road. */
-.mr-motion-rider {
-  isolation: isolate !important;
-  overflow: visible !important;
-  clip-path: none !important;
-  -webkit-clip-path: none !important;
-  animation: mr-rider-and-exhaust-weave 2.9s ease-in-out infinite !important;
-  will-change: transform;
-}
-.mr-motion-rider > i {
-  animation: none !important;
-  transform: none !important;
-  z-index: 1 !important;
-}
-@keyframes mr-rider-and-exhaust-weave {
-  0%, 100% { transform: translate3d(-.55%, 0, 0) rotate(-.65deg); }
-  50% { transform: translate3d(.55%, -.12%, 0) rotate(.65deg); }
-}
-
-/* A compact, tapered flame sits behind the rear wheel. Its pointed end faces
-   the exhaust outlet; the shape stays outside the rider's body silhouette. */
-.mr-motion-rider::before {
-  content: "" !important;
-  display: block !important;
+/* MATH RACING — keep the approved reference artwork pixel-clean.
+   Only add independent red brake-light glows; no rider crops, masks,
+   pseudo-element exhausts, or overlays that can create colored patches. */
+.mr-exact-motion {
   position: absolute !important;
-  z-index: 0 !important;
-  left: -1% !important;
-  top: 76% !important;
-  width: 57% !important;
-  height: 19% !important;
+  inset: 0 !important;
+  z-index: 3 !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+}
+
+.mr-brake-light {
+  position: absolute !important;
+  display: block !important;
+  z-index: 4 !important;
+  width: 2.15% !important;
+  height: 1.35% !important;
+  min-width: 8px !important;
+  min-height: 5px !important;
+  transform: translate(-50%, -50%) !important;
   border-radius: 50% !important;
   pointer-events: none !important;
-  clip-path: polygon(
-    100% 48%, 85% 34%, 77% 2%, 65% 31%,
-    52% 8%, 48% 39%, 29% 22%, 38% 53%,
-    0% 69%, 37% 73%, 27% 100%, 61% 79%,
-    77% 96%, 84% 67%
-  ) !important;
-  background:
-    radial-gradient(ellipse at 84% 50%,
-      rgba(255,255,220,.98) 0%,
-      rgba(255,224,92,.98) 13%,
-      rgba(255,137,24,.94) 34%,
-      rgba(255,62,12,.66) 58%,
-      rgba(255,28,8,0) 82%) !important;
-  filter: drop-shadow(0 0 4px rgba(255,130,24,.9))
-          drop-shadow(0 0 9px rgba(255,55,8,.55)) !important;
-  opacity: .72 !important;
+  background: radial-gradient(ellipse at center,
+    rgba(255,255,245,1) 0%,
+    rgba(255,65,70,.98) 24%,
+    rgba(255,15,35,.78) 52%,
+    rgba(255,0,25,0) 100%) !important;
   mix-blend-mode: screen !important;
-  transform-origin: 100% 50% !important;
-  animation: mr-exhaust-flame-flicker .22s steps(2,end) infinite alternate !important;
-}
-@keyframes mr-exhaust-flame-flicker {
-  0% { opacity: .48; transform: scaleX(.88) scaleY(.88) skewY(-3deg); filter: blur(.25px) drop-shadow(0 0 3px rgba(255,130,24,.8)); }
-  100% { opacity: .9; transform: scaleX(1.08) scaleY(1.12) skewY(3deg); filter: blur(.65px) drop-shadow(0 0 7px rgba(255,130,24,1)); }
+  opacity: .28 !important;
+  filter: blur(1px) !important;
+  box-shadow:
+    0 0 5px 2px rgba(255,35,48,.78),
+    0 0 12px 4px rgba(255,20,38,.48) !important;
+  animation: mr-independent-brake-blink 1.05s steps(2, end) infinite !important;
 }
 
-/* Stagger the five exhausts so they do not flicker in unison. */
-.mr-motion-rider--red { animation-delay: -.12s !important; }
-.mr-motion-rider--blue { animation-delay: -.62s !important; }
-.mr-motion-rider--green { animation-delay: -1.12s !important; }
-.mr-motion-rider--yellow { animation-delay: -1.62s !important; }
-.mr-motion-rider--purple { animation-delay: -2.12s !important; }
-.mr-motion-rider--red::before { animation-delay: -.04s !important; }
-.mr-motion-rider--blue::before { animation-delay: -.09s !important; }
-.mr-motion-rider--green::before { animation-delay: -.14s !important; }
-.mr-motion-rider--yellow::before { animation-delay: -.19s !important; }
-.mr-motion-rider--purple::before { animation-delay: -.24s !important; }
+@keyframes mr-independent-brake-blink {
+  0%, 38% {
+    opacity: .18;
+    filter: brightness(.9) blur(1px);
+    box-shadow: 0 0 3px 1px rgba(255,35,48,.45);
+  }
+  44%, 76% {
+    opacity: 1;
+    filter: brightness(1.8) blur(1.25px);
+    box-shadow:
+      0 0 7px 3px rgba(255,35,48,.95),
+      0 0 17px 7px rgba(255,20,38,.72),
+      0 0 25px 10px rgba(255,0,35,.35);
+  }
+  82%, 100% {
+    opacity: .25;
+    filter: brightness(1) blur(1px);
+    box-shadow: 0 0 4px 2px rgba(255,35,48,.5);
+  }
+}
+
+.mr-brake-light--red { animation-delay: -.08s !important; }
+.mr-brake-light--blue { animation-delay: -.29s !important; }
+.mr-brake-light--green { animation-delay: -.50s !important; }
+.mr-brake-light--yellow { animation-delay: -.71s !important; }
+.mr-brake-light--purple { animation-delay: -.92s !important; }
 
 @media (max-width: 600px) {
-  .mr-motion-rider::before {
-    width: 54% !important;
-    height: 16% !important;
-    top: 78% !important;
-    filter: drop-shadow(0 0 3px rgba(255,130,24,.8)) !important;
+  .mr-brake-light {
+    width: 2.7% !important;
+    height: 1.7% !important;
+    min-width: 6px !important;
+    min-height: 4px !important;
+    filter: blur(.8px) !important;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .mr-motion-rider,
-  .mr-motion-rider > i,
-  .mr-motion-rider::before {
+  .mr-brake-light {
     animation: none !important;
-    transform: none !important;
+    opacity: .75 !important;
   }
-  .mr-motion-rider::before { opacity: .55 !important; }
 }
