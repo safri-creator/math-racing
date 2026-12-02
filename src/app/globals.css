@@ -1999,3 +1999,77 @@ button:disabled{cursor:not-allowed}
     transform: none !important;
   }
 }
+
+
+/* === FINAL TAIL-LAMP PASS: preserve the approved artwork, pulse only at
+   the five existing rear lamps, and keep rider weave restrained. === */
+.mr-motion-rider > i {
+  animation: mr-whole-bike-weave-fixed 2.8s ease-in-out infinite !important;
+}
+@keyframes mr-whole-bike-weave-fixed {
+  0%, 100% { transform: translate3d(-2%, 0, 0) rotate(-2deg); }
+  50% { transform: translate3d(2%, -.15%, 0) rotate(2deg); }
+}
+
+/* Each glow is registered to the rear lamp in the reference artwork.
+   It is a soft light bloom, not a replacement bulb or a dark cutout. */
+.mr-motion-rider > i::after {
+  content: "" !important;
+  position: absolute !important;
+  left: var(--mr-lamp-x, 42%) !important;
+  top: var(--mr-lamp-y, 40%) !important;
+  bottom: auto !important;
+  width: var(--mr-lamp-w, 22%) !important;
+  height: var(--mr-lamp-h, 13%) !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
+  background: radial-gradient(ellipse,
+    rgba(255, 52, 62, .88) 0%,
+    rgba(255, 32, 48, .48) 34%,
+    rgba(255, 25, 42, 0) 76%) !important;
+  mix-blend-mode: screen !important;
+  filter: blur(2px) !important;
+  opacity: .12 !important;
+  animation: mr-real-brake-pulse 1.35s ease-in-out infinite !important;
+}
+@keyframes mr-real-brake-pulse {
+  0%, 38% { opacity: .12; filter: blur(2px); }
+  48%, 72% { opacity: .82; filter: blur(3px); }
+  82%, 100% { opacity: .18; filter: blur(2px); }
+}
+
+/* Positions are local to each complete rider crop, not to the track. */
+.mr-motion-rider--red {
+  --mr-lamp-x: 39% !important; --mr-lamp-y: 37% !important;
+  --mr-lamp-w: 24% !important; --mr-lamp-h: 15% !important;
+}
+.mr-motion-rider--blue {
+  --mr-lamp-x: 49% !important; --mr-lamp-y: 43% !important;
+  --mr-lamp-w: 22% !important; --mr-lamp-h: 14% !important;
+}
+.mr-motion-rider--green {
+  --mr-lamp-x: 46% !important; --mr-lamp-y: 37% !important;
+  --mr-lamp-w: 23% !important; --mr-lamp-h: 14% !important;
+}
+.mr-motion-rider--yellow {
+  --mr-lamp-x: 49% !important; --mr-lamp-y: 34% !important;
+  --mr-lamp-w: 23% !important; --mr-lamp-h: 14% !important;
+}
+.mr-motion-rider--purple {
+  --mr-lamp-x: 42% !important; --mr-lamp-y: 40% !important;
+  --mr-lamp-w: 22% !important; --mr-lamp-h: 14% !important;
+}
+.mr-motion-rider--red > i::after { animation-delay: -.08s !important; }
+.mr-motion-rider--blue > i::after { animation-delay: -.34s !important; }
+.mr-motion-rider--green > i::after { animation-delay: -.60s !important; }
+.mr-motion-rider--yellow > i::after { animation-delay: -.86s !important; }
+.mr-motion-rider--purple > i::after { animation-delay: -1.12s !important; }
+
+@media (max-width: 600px) {
+  .mr-motion-rider > i { animation-duration: 3.1s !important; }
+  .mr-motion-rider > i::after { filter: blur(1.5px) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mr-motion-rider > i { animation: none !important; transform: none !important; }
+  .mr-motion-rider > i::after { animation: none !important; opacity: .4 !important; }
+}
