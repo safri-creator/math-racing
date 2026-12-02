@@ -26,3 +26,10 @@
 .mr-motion-wheel,.mr-motion-streak{display:none!important;animation:none!important}
 @media(max-width:600px){.mr-motion-rider>i{animation-duration:calc(var(--mr-motion-time,3s) + .45s)!important}.mr-motion-rider>i::after{box-shadow:0 0 3px 1px rgba(255,32,45,.75),0 0 8px 3px rgba(255,20,38,.55),0 0 14px 5px rgba(255,0,35,.25)!important}}
 @media(prefers-reduced-motion:reduce){.mr-motion-rider>i,.mr-motion-rider>i::after{animation:none!important;transform:none!important}.mr-motion-rider>i::after{opacity:.65!important}}
+
+/* Keep the stationary-pixel masks registered to the exact same rider silhouettes. */
+.mr-motion-cleanup--red{--mr-shape-red:polygon(50% 0%,67% 3%,81% 13%,93% 28%,100% 48%,95% 65%,86% 81%,73% 95%,56% 100%,42% 95%,28% 85%,18% 71%,12% 54%,15% 37%,28% 18%,41% 6%)!important}
+.mr-motion-cleanup--blue{--mr-shape-blue:polygon(51% 0%,68% 5%,83% 17%,95% 35%,100% 54%,95% 69%,84% 84%,68% 97%,53% 100%,39% 94%,25% 83%,13% 68%,5% 51%,7% 34%,20% 17%,36% 5%)!important}
+.mr-motion-cleanup--green{--mr-shape-green:polygon(47% 0%,63% 5%,79% 17%,93% 34%,100% 51%,96% 67%,87% 82%,73% 95%,56% 100%,42% 96%,27% 85%,14% 70%,4% 53%,4% 37%,18% 19%,34% 6%)!important}
+.mr-motion-cleanup--yellow{--mr-shape-yellow:polygon(43% 0%,59% 4%,74% 14%,88% 28%,98% 43%,100% 57%,96% 70%,87% 83%,75% 94%,62% 100%,48% 98%,34% 91%,21% 79%,10% 64%,2% 48%,5% 32%,19% 15%,31% 5%)!important}
+.mr-motion-cleanup--purple{--mr-shape-purple:polygon(48% 0%,63% 2%,77% 10%,89% 22%,97% 37%,100% 52%,96% 67%,87% 81%,76% 93%,64% 100%,51% 100%,38% 95%,26% 86%,15% 74%,6% 60%,0% 45%,4% 31%,17% 16%,32% 5%)!important}
