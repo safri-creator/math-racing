@@ -35,3 +35,36 @@
 .mr-motion-cleanup--green{--mr-shape-green:polygon(47% 0%,63% 5%,79% 17%,93% 34%,100% 51%,96% 67%,87% 82%,73% 95%,56% 100%,42% 96%,27% 85%,14% 70%,4% 53%,4% 37%,18% 19%,34% 6%)!important}
 .mr-motion-cleanup--yellow{--mr-shape-yellow:polygon(43% 0%,59% 4%,74% 14%,88% 28%,98% 43%,100% 57%,96% 70%,87% 83%,75% 94%,62% 100%,48% 98%,34% 91%,21% 79%,10% 64%,2% 48%,5% 32%,19% 15%,31% 5%)!important}
 .mr-motion-cleanup--purple{--mr-shape-purple:polygon(48% 0%,63% 2%,77% 10%,89% 22%,97% 37%,100% 52%,96% 67%,87% 81%,76% 93%,64% 100%,51% 100%,38% 95%,26% 86%,15% 74%,6% 60%,0% 45%,4% 31%,17% 16%,32% 5%)!important}
+
+
+/* FIX: the yellow-bike cleanup mask previously covered empty track below
+   the rear tyre, producing the visible blue triangular patch. Keep the mask
+   tightly wrapped around the helmet, arms, fairing and rear tyre silhouette. */
+.mr-motion-cleanup--yellow,
+.mr-motion-rider--yellow {
+  --mr-shape-yellow: polygon(
+    43% 0%, 56% 2%, 68% 9%, 79% 18%, 89% 29%,
+    97% 41%, 100% 53%, 96% 64%, 90% 75%,
+    82% 85%, 72% 93%, 62% 98%, 54% 100%,
+    45% 100%, 38% 98%, 31% 94%, 24% 88%,
+    18% 80%, 13% 71%, 8% 62%, 3% 52%,
+    0% 44%, 7% 35%, 16% 27%, 25% 17%, 34% 7%
+  ) !important;
+}
+.mr-motion-cleanup--yellow {
+  background: rgba(1,5,17,.10) !important;
+  backdrop-filter: blur(1px) brightness(.62) saturate(.88) !important;
+  -webkit-backdrop-filter: blur(1px) brightness(.62) saturate(.88) !important;
+}
+
+/* A restrained amber exhaust bloom sits behind the rear tyre; it never
+   creates a filled shape over the road or the rider. */
+.mr-motion-rider--yellow::before {
+  left: 15% !important;
+  top: 78% !important;
+  width: 48% !important;
+  height: 9% !important;
+  opacity: .28 !important;
+  filter: blur(5px) !important;
+  border-radius: 50% !important;
+}
