@@ -20,6 +20,9 @@ export default function LandingPage() {
         />
         <div className="mr-exact-motion" aria-hidden="true">
           {racers.map((racer) => (
+            <span key={`cleanup-${racer.id}`} className={`mr-motion-cleanup mr-motion-cleanup--${racer.id}`} />
+          ))}
+          {racers.map((racer) => (
             <span key={racer.id} className={`mr-motion-rider mr-motion-rider--${racer.id}`}>
               <i />
             </span>
