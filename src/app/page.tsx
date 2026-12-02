@@ -1,12 +1,8 @@
 import Link from "next/link";
 
-const brakeLights = [
-  { id: "red", x: 93.6, y: 45.0 },
-  { id: "blue", x: 87.3, y: 54.2 },
-  { id: "green", x: 79.0, y: 65.8 },
-  { id: "yellow", x: 67.8, y: 75.2 },
-  { id: "purple", x: 53.0, y: 86.3 },
-];
+// The approved artwork already contains all five motorcycles.
+// Only the rear brake lamp of yellow motorcycle #46 receives a light overlay.
+const brakeLights = [{ id: "yellow", x: 60.75, y: 68.75 }];
 
 export default function LandingPage() {
   return (
