@@ -26,3 +26,6 @@
 .mr-motion-rider--red{animation-delay:0s!important}.mr-motion-rider--blue{animation-delay:-1.4s!important}.mr-motion-rider--green{animation-delay:-.7s!important}.mr-motion-rider--yellow{animation-delay:-2.1s!important}.mr-motion-rider--purple{animation-delay:-2.8s!important}
 @media(max-width:600px){.mr-motion-rider{animation-duration:3.2s!important}.mr-motion-cleanup{backdrop-filter:blur(7px) brightness(.22) saturate(.35)!important;-webkit-backdrop-filter:blur(7px) brightness(.22) saturate(.35)!important}}
 @media(prefers-reduced-motion:reduce){.mr-motion-rider{animation:none!important;transform:none!important}.mr-motion-rider::after{animation:none!important;opacity:1!important}}
+
+/* Only rider cutouts animate; road streaks and wheel overlays remain fixed/off. */
+.mr-motion-streak,.mr-motion-wheel{animation:none!important;opacity:0!important;display:none!important}
