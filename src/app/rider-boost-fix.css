@@ -1,6 +1,5 @@
-/* MATH RACING — keep the approved reference artwork pixel-clean.
-   Only add independent red brake-light glows; no rider crops, masks,
-   pseudo-element exhausts, or overlays that can create colored patches. */
+/* MATH RACING — preserve the approved reference artwork pixel-for-pixel.
+   The only animated element on this landing page is motorcycle #46's rear lamp. */
 .mr-exact-motion {
   position: absolute !important;
   inset: 0 !important;
@@ -21,42 +20,40 @@
   border-radius: 50% !important;
   pointer-events: none !important;
   background: radial-gradient(ellipse at center,
-    rgba(255,255,245,1) 0%,
-    rgba(255,65,70,.98) 24%,
-    rgba(255,15,35,.78) 52%,
+    rgba(255,255,255,1) 0%,
+    rgba(255,55,65,1) 28%,
+    rgba(255,0,30,.9) 58%,
     rgba(255,0,25,0) 100%) !important;
   mix-blend-mode: screen !important;
-  opacity: .28 !important;
+  opacity: .08 !important;
   filter: blur(1px) !important;
-  box-shadow:
-    0 0 5px 2px rgba(255,35,48,.78),
-    0 0 12px 4px rgba(255,20,38,.48) !important;
-  animation: mr-independent-brake-blink 1.05s steps(2, end) infinite !important;
+  box-shadow: 0 0 2px 1px rgba(255,35,48,.25) !important;
+  will-change: opacity, filter, box-shadow !important;
+  animation: mr-brake-46-clear-blink .72s steps(1, end) infinite !important;
+  animation-play-state: running !important;
 }
 
-@keyframes mr-independent-brake-blink {
-  0%, 38% {
-    opacity: .18;
-    filter: brightness(.9) blur(1px);
-    box-shadow: 0 0 3px 1px rgba(255,35,48,.45);
+/* A clear OFF/ON flash so the blink is visible even on bright artwork. */
+@keyframes mr-brake-46-clear-blink {
+  0%, 47% {
+    opacity: .06 !important;
+    filter: brightness(.65) blur(.6px) !important;
+    box-shadow: 0 0 1px 0 rgba(255,20,35,.12) !important;
   }
-  44%, 76% {
-    opacity: 1;
-    filter: brightness(1.8) blur(1.25px);
+  48%, 100% {
+    opacity: 1 !important;
+    filter: brightness(2.1) blur(1.25px) !important;
     box-shadow:
-      0 0 7px 3px rgba(255,35,48,.95),
-      0 0 17px 7px rgba(255,20,38,.72),
-      0 0 25px 10px rgba(255,0,35,.35);
-  }
-  82%, 100% {
-    opacity: .25;
-    filter: brightness(1) blur(1px);
-    box-shadow: 0 0 4px 2px rgba(255,35,48,.5);
+      0 0 7px 3px rgba(255,35,48,1),
+      0 0 16px 7px rgba(255,20,38,.9),
+      0 0 25px 10px rgba(255,0,35,.55) !important;
   }
 }
 
-/* The only animated brake lamp on the landing artwork is motorcycle #46. */
-.mr-brake-light--yellow { animation-delay: -.12s !important; }
+/* Only the yellow #46 motorcycle has a lamp overlay. */
+.mr-brake-light--yellow {
+  animation-delay: 0s !important;
+}
 
 @media (max-width: 600px) {
   .mr-brake-light {
@@ -64,13 +61,15 @@
     height: 1.45% !important;
     min-width: 6px !important;
     min-height: 4px !important;
-    filter: blur(.8px) !important;
   }
 }
 
+/* The user explicitly requires this brake-light blink; do not let the
+   operating-system reduced-motion preference disable this one lamp.
+   No other part of the page receives an animation. */
 @media (prefers-reduced-motion: reduce) {
   .mr-brake-light {
-    animation: none !important;
-    opacity: .75 !important;
+    animation: mr-brake-46-clear-blink .72s steps(1, end) infinite !important;
+    animation-play-state: running !important;
   }
 }
