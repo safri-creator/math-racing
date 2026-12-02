@@ -13,8 +13,8 @@
   position: absolute !important;
   display: block !important;
   z-index: 4 !important;
-  width: 2.15% !important;
-  height: 1.35% !important;
+  width: 1.8% !important;
+  height: 1.2% !important;
   min-width: 8px !important;
   min-height: 5px !important;
   transform: translate(-50%, -50%) !important;
@@ -55,16 +55,13 @@
   }
 }
 
-.mr-brake-light--red { animation-delay: -.08s !important; }
-.mr-brake-light--blue { animation-delay: -.29s !important; }
-.mr-brake-light--green { animation-delay: -.50s !important; }
-.mr-brake-light--yellow { animation-delay: -.71s !important; }
-.mr-brake-light--purple { animation-delay: -.92s !important; }
+/* The only animated brake lamp on the landing artwork is motorcycle #46. */
+.mr-brake-light--yellow { animation-delay: -.12s !important; }
 
 @media (max-width: 600px) {
   .mr-brake-light {
-    width: 2.7% !important;
-    height: 1.7% !important;
+    width: 2.2% !important;
+    height: 1.45% !important;
     min-width: 6px !important;
     min-height: 4px !important;
     filter: blur(.8px) !important;
